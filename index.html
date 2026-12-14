@@ -1,0 +1,747 @@
+<title>이탈리아 겨울 13박</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: Italian transit signage. Each mode gets its real-world colour chip (autostrada green, ski-pass blue, vaporetto teal, Roma metro A/B, Milano M1/M3). One column of cities, each with time-ruled day timelines. */
+:root {
+  --ground: #f5f5f3;
+  --surface: #ffffff;
+  --ink: #1c1a19;
+  --muted: #625c58;
+  --line: #dcd8d4;
+  --accent: #c8102e;
+  --car: #00703c;
+  --ski: #2a6fb5;
+  --vap: #0f7f86;
+  --line-a: #e5661c;
+  --line-b: #1d4f9c;
+  --m1: #d22630;
+  --m3: #e8b100;
+  --book: #0c6b45;
+  --warn: #a8530c;
+  --warn-bg: #fbf0e5;
+  --tint: #f2eeeb;
+  --f-display: "Titillium Web", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #141211; --surface: #1d1a19; --ink: #ece8e5; --muted: #a59d97; --line: #332e2b;
+    --accent: #e0334f; --car: #17955a; --ski: #4b8bd0; --vap: #23a0a8; --line-a: #f07a35; --line-b: #4a7cd0;
+    --m1: #e5414b; --m3: #f2c230; --book: #2fa06f; --warn: #f0a060; --warn-bg: #2c2017; --tint: #262120;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #141211; --surface: #1d1a19; --ink: #ece8e5; --muted: #a59d97; --line: #332e2b;
+  --accent: #e0334f; --car: #17955a; --ski: #4b8bd0; --vap: #23a0a8; --line-a: #f07a35; --line-b: #4a7cd0;
+  --m1: #e5414b; --m3: #f2c230; --book: #2fa06f; --warn: #f0a060; --warn-bg: #2c2017; --tint: #262120;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground); color: var(--ink);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+a { color: var(--line-b); }
+.label { font-family: var(--f-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { color: var(--muted); max-width: 68ch; }
+
+/* Hero */
+.hero { padding-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; }
+.hero .sub { font-family: var(--f-display); color: var(--muted); font-size: 1.05rem; }
+.flights { display: flex; flex-wrap: wrap; gap: 10px; }
+.flight { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; display: flex; gap: 12px; align-items: baseline; font-size: .9rem; }
+.flight b { font-family: var(--f-display); font-variant-numeric: tabular-nums; }
+
+/* City strip */
+.cities { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.cities a { text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; }
+.cities a:hover, .cities a:focus-visible { border-color: var(--accent); outline: none; }
+.cities .d { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); }
+.cities .t { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.cities .w { font-size: .78rem; color: var(--muted); }
+
+/* Chips */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-display); font-weight: 600; font-size: .8rem; white-space: nowrap; vertical-align: 1px; padding: 1px 8px; border-radius: 4px; color: #fff; }
+.chip.car { background: var(--car); }
+.chip.ski { background: var(--ski); }
+.chip.vap { background: var(--vap); }
+.chip.walk { background: transparent; color: var(--muted); border: 1.5px solid var(--muted); }
+.st { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-display); font-weight: 600; font-size: .82rem; white-space: nowrap; vertical-align: 1px; }
+.st i { font-style: normal; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; color: #fff; display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.st.a i { background: var(--line-a); }
+.st.b i { background: var(--line-b); }
+.st.m1 i { background: var(--m1); }
+.st.m2 i { background: #2a9d4b; }
+.st.m3 i { background: var(--m3); color: #1c1a19; }
+.tag { display: inline-block; font-family: var(--f-display); font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 4px; white-space: nowrap; vertical-align: 2px; }
+.tag.book { background: var(--book); color: #fff; }
+.tag.pay { border: 1.5px solid var(--muted); color: var(--muted); }
+.tag.free { border: 1.5px solid var(--book); color: var(--book); }
+
+/* City + day sections */
+.city { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 20px; }
+.city-head { display: flex; flex-direction: column; gap: 6px; border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.city-head .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.city-head h2 { font-size: 1.9rem; }
+.city-head .n { font-family: var(--f-display); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.base { font-size: .9rem; color: var(--muted); max-width: 70ch; }
+.base b { color: var(--ink); }
+
+.day { display: flex; flex-direction: column; gap: 10px; }
+.day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.day-head .d { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.day-head h3 { font-size: 1.15rem; }
+.day-head .w { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.why { color: var(--muted); font-size: .88rem; max-width: 72ch; }
+
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.tl li { display: grid; grid-template-columns: 82px 1fr; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.tl li:last-child { border-bottom: 0; }
+.tl time { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl .body { display: flex; flex-direction: column; gap: 3px; }
+.tl .what { font-weight: 700; }
+.tl .how { color: var(--muted); font-size: .88rem; }
+.tl li.move { background: var(--tint); }
+.tl li.move .what { font-weight: 500; }
+.tl li.meal time { color: var(--warn); }
+
+.note { background: var(--warn-bg); border-left: 3px solid var(--warn); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: .9rem; }
+.note b { color: var(--warn); }
+
+/* Tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--f-display); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+.prio { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+td.nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+section.ref { display: flex; flex-direction: column; gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Guide view */
+.guide-view { display: none; }
+body.guide .wrap { display: none; }
+body.guide .guide-view { display: block; }
+.to-guide { align-self: flex-start; font-family: var(--f-display); font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 7px 14px; border-radius: 6px; }
+.to-guide:hover, .to-guide:focus-visible { background: var(--ink); color: var(--ground); outline: none; }
+a.more { font-family: var(--f-display); font-weight: 600; font-size: .82rem; text-decoration: none; color: var(--line-b); margin-right: 12px; }
+a.more:hover { text-decoration: underline; }
+.more-row { display: flex; flex-wrap: wrap; }
+body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.g-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line); padding-block: 12px; display: flex; align-items: center; gap: 16px; }
+.g-bar a { font-family: var(--f-display); font-weight: 700; text-decoration: none; color: var(--ink); }
+.g-bar .label { margin-left: auto; }
+.g-wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; padding-top: 28px; }
+.g-index { display: flex; flex-direction: column; gap: 14px; }
+.g-index .grp { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+.g-index .grp b { font-family: var(--f-display); }
+.g-index .links { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-index .links a { text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 2px 9px; font-size: .86rem; }
+.g-index .links a:hover, .g-index .links a:focus-visible { border-color: var(--accent); outline: none; }
+.g-city { display: flex; flex-direction: column; gap: 18px; }
+.g-city > h2 { border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+.g { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.g:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.g-head h3 { font-size: 1.3rem; }
+.g-head .it { color: var(--muted); font-family: var(--f-display); font-style: italic; }
+.g-head .when { margin-left: auto; font-family: var(--f-display); font-weight: 700; color: var(--accent); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.g p { max-width: 70ch; }
+.g h4 { margin: 0; font-family: var(--f-display); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.g ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: .92rem; }
+.g dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.g dl div { display: flex; flex-direction: column; gap: 2px; }
+.g dt { font-family: var(--f-display); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.g dd { margin: 0; font-size: .88rem; }
+.g .back { font-family: var(--f-display); font-weight: 600; font-size: .85rem; text-decoration: none; color: var(--line-b); align-self: flex-start; }
+
+@media (max-width: 760px) {
+  .g dl { grid-template-columns: 1fr; }
+  .g-index .grp { grid-template-columns: 1fr; gap: 4px; }
+  .g-head .when { margin-left: 0; width: 100%; }
+  .cities { grid-template-columns: repeat(3, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+  .tl li { grid-template-columns: 56px 1fr; gap: 10px; padding: 10px 12px; }
+  .day-head .w { margin-left: 0; width: 100%; }
+}
+@media (max-width: 420px) { .cities { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>이탈리아 겨울 13박</h1>
+    <p class="sub">2027년 1월 25일 (월) ~ 2월 7일 (일) · 렌터카 일주</p>
+  </div>
+  <div class="flights">
+    <div class="flight"><span class="label">도착</span><b>1/25 20:45</b><span>말펜사 · LH719</span></div>
+    <div class="flight"><span class="label">출국</span><b>2/7 13:20 탑승</b><span>말펜사 · LH9449 → LH718 16:00</span></div>
+    <div class="flight"><span class="label">렌터카</span><b>1/26 11:00 인수</b><span>말펜사에서 인수 · 2/7 말펜사 반납</span></div>
+  </div>
+  <p class="lede">돌로미티에서 스키를 타고, 베네치아를 거쳐 남쪽 로마까지 내려갔다가, 볼로냐를 거쳐 밀라노로 돌아오는 일정입니다. 토스카나와 볼로냐는 하루씩 들르는 경유지입니다. 박물관과 명소는 요일별 휴관일을 피해 배치했습니다.</p>
+  <nav class="cities" aria-label="도시별 바로가기">
+    <a href="#dolomiti"><span class="d">1/26–29</span><span class="t">돌로미티</span><span class="w">3박 · 스키</span></a>
+    <a href="#venezia"><span class="d">1/29–31</span><span class="t">베네치아</span><span class="w">2박</span></a>
+    <a href="#toscana"><span class="d">1/31</span><span class="t">토스카나</span><span class="w">1박 · 경유</span></a>
+    <a href="#roma"><span class="d">2/1–4</span><span class="t">로마</span><span class="w">3박</span></a>
+    <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
+    <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
+  </nav>
+  <a class="to-guide" href="#guide">명소 가이드 보기 →</a>
+</header>
+
+<!-- DOLOMITI -->
+<section class="city" id="dolomiti">
+  <div class="city-head">
+    <div class="row"><h2>돌로미티</h2><span class="n">1/26 – 1/29 · 3박</span></div>
+    <p class="base"><b>숙소: Hotel Miramonti Corvara</b> (Strada Sassongher 34, 코르바라). 코르바라의 중심 리프트인 보에 곤돌라까지 약 700m이고, 호텔 앞에서 스키버스가 다닙니다. 셀라론다를 바로 시작할 수 있고, 라가주오이와 히든 밸리도 가깝습니다.</p>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/26</span><h3>말펜사 → 코르바라</h3><span class="w">화요일</span></div>
+    <p class="why">1/25 숙소는 <b>Idea Hotel Milano Malpensa Airport</b>(소마 롬바르도, 공항에서 약 1km)입니다. 렌터카는 1/26 11:00에 T1에서 받습니다. 호텔 셔틀은 시간과 요금이 자주 바뀌니 체크인할 때 10:30 셔틀을 예약하세요. 11시에 출발하면 코르바라에 해 진 뒤(일몰 약 17:00)에 도착하므로, 마지막 산길 구간(SS244 발 바디아)은 어두울 때 달리게 됩니다. 스키 장비는 첫날 아침에 빌립니다.</p>
+    <ol class="tl">
+      <li><time>09:00</time><div class="body"><span class="what">호텔에서 느긋하게 아침 식사, 체크아웃</span><span class="how">전날 밤늦게 도착했으니 쉬어 가세요</span></div></li>
+      <li class="move"><time>11:00</time><div class="body"><span class="what">말펜사 T1에서 렌터카 인수</span><span class="how">겨울 타이어와 체인이 있는지, Telepass가 달려 있는지 확인하세요. 1월 하순 남티롤은 겨울 장비가 의무입니다</span></div></li>
+      <li class="move"><time>11:45</time><div class="body"><span class="what">코르바라로 출발 <span class="chip car">약 420km · 5시간 + 휴식</span></span><span class="how">A4 베로나 → A22 브렌네로 방면 → Bressanone/Brixen 출구 → SS49 → SS244 발 바디아 → 코르바라. 13:30쯤 가르다 호수 근처 휴게소에서 점심. 브레사노네에서 나오기 전에 주유하세요</span></div></li>
+      <li><time>17:45</time><div class="body"><span class="what">코르바라 도착, 체크인</span><span class="how">눈이 오면 1시간 이상 늦어질 수 있으니 출발 전에 호텔에 도착 예정 시간을 알려 두세요</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">저녁: 남티롤 음식</span><span class="how">빵 경단(카네델리), 슐츠크라펜(시금치 만두), 스펙(훈제 햄). 장비 대여점이 19:00 전후까지 열면 저녁 전에 장비를 맞춰 두세요</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/27</span><h3>셀라론다 일주</h3><span class="w">수요일 · 종일 스키</span></div>
+    <p class="why">셀라 산군을 리프트와 슬로프로 한 바퀴 도는 약 40km 코스이고, 4개 계곡을 지납니다. 중급(빨강, 파랑 슬로프) 이상이면 탈 수 있습니다. 날씨가 가장 좋은 날에 타세요. 1/28과 바꿔도 됩니다.</p>
+    <ol class="tl">
+      <li><time>08:00</time><div class="body"><span class="what">스키 장비 대여, Dolomiti Superski 3일권 수령 (전날 못 한 경우)</span><span class="how">장비와 리프트권을 온라인으로 미리 예약해 두면 줄을 서지 않고 바로 받습니다</span></div></li>
+      <li><time>08:45</time><div class="body"><span class="what">호텔에서 보에 곤돌라까지 걷거나 스키버스 → 셀라론다 시작 <span class="chip ski">시계 방향 · 주황 표지</span></span><span class="how">코르바라 → 캄폴롱고 고개 → 아라바 → 포르도이 고개 → 셀라 고개 → 가르데나 고개 → 코르바라</span></div></li>
+      <li class="meal"><time>12:30</time><div class="body"><span class="what">산장(리푸지오)에서 점심</span><span class="how">포르도이 고개나 셀라 고개 근처 산장. 테라스에서 보는 경치가 이 여행의 하이라이트 중 하나입니다</span></div></li>
+      <li><time>15:30</time><div class="body"><span class="what">코르바라 복귀</span><span class="how">마지막 리프트를 놓치면 택시로 돌아와야 하니, 늦어도 14:30에는 가르데나 고개를 넘으세요</span></div></li>
+      <li class="meal"><time>17:00</time><div class="body"><span class="what">아프레스키, 사우나</span><span class="how">스키 후 휴식. 숙소에 스파가 있는지 확인하세요</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/28</span><h3>라가주오이와 히든 밸리</h3><span class="w">목요일 · 종일 스키</span></div>
+    <ol class="tl">
+      <li class="move"><time>08:30</time><div class="body"><span class="what">아르멘타롤라에서 셔틀버스나 택시로 팔차레고 고개까지</span><span class="how">산 카시아노 근처 아르멘타롤라에서 출발</span></div></li>
+      <li><time>09:15</time><div class="body"><span class="what">라가주오이 케이블카 (해발 2,750m) <span class="chip ski">히든 밸리</span></span><span class="how">절벽 사이를 지나는 약 8km 파랑·빨강 슬로프입니다. 마지막에는 <b>말이 끄는 견인줄</b>을 잡고 아르멘타롤라로 돌아옵니다</span></div></li>
+      <li class="meal"><time>12:30</time><div class="body"><span class="what">점심: 산 카시아노, 피츠 시아메르 일대 산장</span><span class="how"></span></div></li>
+      <li><time>14:00</time><div class="body"><span class="what">알타 바디아 슬로프 자유 스키</span><span class="how">상급자라면 월드컵 코스 그란 리사(라 빌라)에 도전해 보세요</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">돌로미티의 마지막 저녁</span><span class="how">알타 바디아는 미쉐린 레스토랑이 많기로 유명합니다. 원하는 곳이 있으면 미리 예약하세요</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/29</span><h3>오전 스키 → 베네치아</h3><span class="w">금요일</span></div>
+    <ol class="tl">
+      <li><time>08:45</time><div class="body"><span class="what">코르바라 주변 오전 스키 <span class="chip ski">~11:30</span></span><span class="how">보에, 발롱 쪽 슬로프. 짐은 아침에 미리 차에 실어 두세요</span></div></li>
+      <li><time>11:45</time><div class="body"><span class="what">장비 반납, 체크아웃 (샤워 가능한지 숙소에 확인)</span><span class="how"></span></div></li>
+      <li class="move"><time>13:00</time><div class="body"><span class="what">메스트레로 출발 <span class="chip car">약 180km · 3시간 15분</span></span><span class="how">캄폴롱고 고개 → 팔차레고 고개 → 코르티나 담페초 → SS51 → A27 → 메스트레. 산길 구간은 해가 있을 때 지나가야 합니다</span></div></li>
+      <li class="move"><time>16:15</time><div class="body"><span class="what">Hotel Paris (메스트레) 도착, 주차 <span class="tag book">주차 미리 요청</span></span><span class="how">호텔 주차장은 하루 약 €15이고 몇 대밖에 못 세웁니다. 자리가 없으면 근처 유료 주차장을 쓰세요. 차는 1/31 아침까지 세워 둡니다</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- VENEZIA -->
+<section class="city" id="venezia">
+  <div class="city-head">
+    <div class="row"><h2>베네치아</h2><span class="n">1/29 – 1/31 · 2박</span></div>
+    <p class="base"><b>숙소: Hotel Paris</b> (Viale Venezia 11, 메스트레). 육지 쪽 메스트레역에서 100m 거리입니다. 베네치아 본섬(산타 루치아역)까지는 기차로 약 10분 걸리고, 기차는 자정 가까이까지 다닙니다. 수상버스는 1/29에는 1회권(약 €9.5), 1/30에는 24시간권(약 €25)을 사세요. 2027년 카니발 개막이 1월 말이라 일정이 겹칠 수 있으니 공식 일정을 확인하세요.</p>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/29</span><h3>대운하와 바카로 저녁</h3><span class="w">금요일 · 일몰 약 17:10</span></div>
+    <ol class="tl">
+      <li class="move"><time>16:30</time><div class="body"><span class="what">메스트레역 → 산타 루치아역 (기차 약 10분)</span><span class="how">기차표는 역 자동발매기나 Trenitalia 앱에서 사세요</span></div></li>
+      <li><time>16:50</time><div class="body"><span class="what">페로비아에서 수상버스 1번을 타고 대운하 따라 리알토까지 <span class="chip vap">수상버스 1번 · 완행</span></span><span class="how">해 질 녘 대운하가 가장 아름답습니다. 뱃머리 바깥 좌석에 앉으세요</span></div></li>
+      <li><time>17:30</time><div class="body"><span class="what">리알토 다리</span><span class="how"></span></div></li>
+      <li class="meal"><time>19:00</time><div class="body"><span class="what">바카로 순례 (베네치아식 선술집)</span><span class="how">작은 안주(치케티)에 와인 한 잔(옴브라)을 곁들여 2~3곳 돌아보세요. 리알토와 칸나레조 일대. 기차로 메스트레 숙소에 돌아갑니다</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">1/30</span><h3>산 마르코와 부라노</h3><span class="w">토요일</span></div>
+    <p class="why">리알토 시장은 화요일부터 토요일까지 오전에만 열리고, 산 마르코 대성당은 일요일 오전에 관광객을 받지 않습니다. 그래서 둘 다 토요일에 넣었습니다.</p>
+    <ol class="tl">
+      <li class="move"><time>07:30</time><div class="body"><span class="what">메스트레 → 산타 루치아 (기차) → 수상버스로 리알토 <span class="chip vap">24시간권</span></span><span class="how"></span></div></li>
+      <li><time>08:00</time><div class="body"><span class="what">리알토 수산시장, 과일·채소 시장</span><span class="how">근처 바에서 아침 식사</span></div></li>
+      <li><time>09:30</time><div class="body"><span class="what">산 마르코 대성당 <span class="tag book">시간 지정 예약</span></span><span class="how">황금 모자이크. 시간이 되면 팔라 도로(황금 제단)와 테라스도 보세요</span></div></li>
+      <li><time>10:45</time><div class="body"><span class="what">두칼레 궁전, 탄식의 다리 <span class="tag book">예약</span></span><span class="how">약 2시간</span></div></li>
+      <li class="meal"><time>13:00</time><div class="body"><span class="what">점심</span><span class="how">오징어 먹물 리소토, 정어리 절임(사르데 인 사오르)</span></div></li>
+      <li class="move"><time>14:00</time><div class="body"><span class="what">부라노로 <span class="chip vap">폰다멘테 노베에서 12번 · 약 45분</span></span><span class="how">알록달록한 집들. 해가 낮게 깔리는 오후에 사진이 잘 나옵니다</span></div></li>
+      <li class="move"><time>16:30</time><div class="body"><span class="what">본섬으로 복귀 (시간이 되면 무라노에 잠시 들르기)</span><span class="how"></span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">산 마르코 광장 야경 → 저녁</span><span class="how">카페 플로리안은 음악 공연 요금이 따로 붙습니다</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TOSCANA -->
+<section class="city" id="toscana">
+  <div class="city-head">
+    <div class="row"><h2>토스카나</h2><span class="n">1/31 · 1박 · 경유</span></div>
+    <p class="base"><b>숙소: Albergo Ristorante San Biagio</b> (Via San Bartolomeo 2, 몬테풀차노). 성벽 아래 산 비아조 성당 근처에 있고, 호텔 안에 레스토랑이 있어 저녁을 숙소에서 먹으면 됩니다. 피엔차에서 차로 약 20분, A1 고속도로까지 약 20분 걸립니다.</p>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">1/31</span><h3>시에나와 발도르차</h3><span class="w">일요일 · 일몰 약 17:15</span></div>
+    <ol class="tl">
+      <li class="move"><time>08:00</time><div class="body"><span class="what">메스트레 호텔에서 시에나로 출발 <span class="chip car">약 320km · 3시간 20분</span></span><span class="how">A4 → A13 → A1 → Firenze Impruneta 출구 → 피렌체–시에나 연결도로 → 산타 카테리나 주차장</span></div></li>
+      <li><time>11:30</time><div class="body"><span class="what">캄포 광장 → 점심 (굵은 수제 파스타 피치)</span><span class="how">시에나 성 안은 전부 ZTL입니다. 성 밖 주차장에서 에스컬레이터로 올라가세요</span></div></li>
+      <li><time>13:30</time><div class="body"><span class="what">시에나 대성당</span><span class="how">일요일은 오후에만 열고 시간이 짧습니다</span></div></li>
+      <li class="move"><time>15:00</time><div class="body"><span class="what">발도르차 드라이브 <span class="chip car">SR2 카시아 가도 · 약 1시간 15분</span></span><span class="how">산 퀴리코의 사이프러스 언덕 → 비탈레타 예배당 → 피엔차</span></div></li>
+      <li><time>17:00</time><div class="body"><span class="what">피엔차 성벽길에서 일몰</span><span class="how"></span></div></li>
+      <li class="move"><time>17:30</time><div class="body"><span class="what">몬테풀차노 숙소로 <span class="chip car">SP146 · 약 20분</span></span><span class="how">시골길은 가로등이 없고 안개가 낄 수 있으니 해가 지면 바로 숙소로 가세요</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">저녁: 호텔 레스토랑</span><span class="how">몬테풀차노 와인 비노 노빌레를 곁들여 보세요</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ROMA -->
+<section class="city" id="roma">
+  <div class="city-head">
+    <div class="row"><h2>로마</h2><span class="n">2/1 – 2/4 · 3박</span></div>
+    <p class="base"><b>숙소: Grand Hotel Tiberio</b> (Via Lattanzio 51, 바티칸 서쪽 주택가). ZTL 밖이고, 5인승 이하 차량은 무료로 주차할 수 있습니다. 주차장이 차면 차 키를 프런트에 맡깁니다. 지하철 A선 Cipro역까지 약 1km, 바티칸까지 걸어서 약 20분입니다. 차는 2/4 아침까지 세워 두세요.</p>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">2/1</span><h3>고대 로마</h3><span class="w">월요일 · 보르게세와 산탄젤로 성 휴관</span></div>
+    <ol class="tl">
+      <li class="move"><time>07:30</time><div class="body"><span class="what">몬테풀차노 → 로마 <span class="chip car">약 190km · 2시간 20분</span></span><span class="how">A1 Valdichiana 진입 → A1 로마 방면 → 순환도로(GRA) → Via Aurelia 출구 → 호텔. 순환도로 바깥쪽에서 들어가므로 ZTL을 지나지 않습니다</span></div></li>
+      <li class="move"><time>10:15</time><div class="body"><span class="what">호텔에 주차하고 짐 맡기기 → 콜로세움으로 이동</span><span class="how">호텔에서 <span class="st a"><i>A</i>Cipro</span>까지 걸어서 12분 → <span class="st a"><i>A</i>Termini</span> 환승 → <span class="st b"><i>B</i>Colosseo</span>. 약 40분</span></div></li>
+      <li><time>11:00</time><div class="body"><span class="what">콜로세움 <span class="tag book">예약 필수</span> → 팔라티노 언덕 → 포로 로마노</span><span class="how">Full Experience 티켓을 사면 아레나나 지하 구역까지 볼 수 있습니다. 약 3시간 30분</span></div></li>
+      <li class="meal"><time>14:30</time><div class="body"><span class="what">늦은 점심: 몬티 지구</span><span class="how">지금이 제철인 로마식 아티초크</span></div></li>
+      <li><time>16:00</time><div class="body"><span class="what">캄피돌리오 광장, 포로 전망 테라스</span><span class="how">테라스는 무료입니다. 카피톨리니 박물관은 원하면 들어가세요</span></div></li>
+      <li><time>17:00</time><div class="body"><span class="what">비토리아노 옥상 테라스에서 일몰</span><span class="how">유리 엘리베이터(Roma dal Cielo)</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">저녁: 카르보나라, 카초 에 페페</span><span class="how">몬티 또는 테스타초</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">2/2</span><h3>바티칸</h3><span class="w">화요일</span></div>
+    <ol class="tl">
+      <li><time>07:30</time><div class="body"><span class="what">바티칸 박물관 얼리 엔트리 <span class="tag book">예약 필수</span></span><span class="how">호텔에서 걸어서 약 20분 (07:00 출발). 시스티나 예배당부터 보세요</span></div></li>
+      <li><time>11:30</time><div class="body"><span class="what">성 베드로 대성당과 쿠폴라 <span class="tag free">대성당 무료</span></span><span class="how">쿠폴라는 551계단입니다. 수요일 오전에는 교황 일반알현 때문에 입장이 제한될 수 있어 이 날로 잡았습니다</span></div></li>
+      <li class="meal"><time>13:30</time><div class="body"><span class="what">점심: Pizzarium</span><span class="how"><span class="st a"><i>A</i>Cipro</span> 바로 앞. 조각 피자집</span></div></li>
+      <li><time>15:00</time><div class="body"><span class="what">산탄젤로 성 → 다리 → 나보나 광장</span><span class="how">옥상 테라스에서 보는 전망</span></div></li>
+      <li><time>17:15</time><div class="body"><span class="what">판테온 <span class="tag pay">약 €5</span></span><span class="how">근처 Sant'Eustachio 카페</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">저녁: 트라스테베레</span><span class="how">돌아올 때는 택시(FreeNow, itTaxi 앱)</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">2/3</span><h3>바로크 로마</h3><span class="w">수요일</span></div>
+    <ol class="tl">
+      <li><time>07:30</time><div class="body"><span class="what">트레비 분수 <span class="tag pay">약 €2</span></span><span class="how">호텔에서 택시로 약 20분, 또는 <span class="st a"><i>A</i>Cipro</span> → <span class="st a"><i>A</i>Barberini</span>. 이른 아침이라 사람이 거의 없습니다. 아침은 크림빵(마리토초)</span></div></li>
+      <li><time>09:00</time><div class="body"><span class="what">보르게세 미술관 <span class="tag book">예약 필수</span></span><span class="how">베르니니와 카라바조. 관람 시간은 정확히 2시간입니다</span></div></li>
+      <li><time>11:15</time><div class="body"><span class="what">핀초 언덕 전망대 → 포폴로 광장 → 점심</span><span class="how"></span></div></li>
+      <li><time>14:00</time><div class="body"><span class="what">스페인 계단, 콘도티 거리</span><span class="how"><span class="st a"><i>A</i>Spagna</span>. 계단에 앉으면 벌금이 나옵니다</span></div></li>
+      <li><time>15:30</time><div class="body"><span class="what">산 루이지 데이 프란체시 성당 → 캄포 데 피오리 → 유대인 지구</span><span class="how">카라바조 그림 3점(무료). 유대인 지구에서는 아티초크 튀김</span></div></li>
+      <li class="meal"><time>20:00</time><div class="body"><span class="what">로마의 마지막 저녁</span><span class="how">원하는 레스토랑이 있으면 미리 예약하세요</span></div></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <div class="day-head"><span class="d">2/4</span><h3>아피아 가도 → 볼로냐</h3><span class="w">목요일</span></div>
+    <ol class="tl">
+      <li class="move"><time>08:15</time><div class="body"><span class="what">체크아웃 후 차로 아피아 가도 <span class="chip car">약 40~50분</span></span><span class="how">순환도로(GRA)를 타고 남쪽으로 돌아가면 ZTL을 완전히 피할 수 있습니다. 산 칼리스토 카타콤베 방문객 주차장에 세우세요</span></div></li>
+      <li><time>09:15</time><div class="body"><span class="what">산 칼리스토 카타콤베 <span class="tag pay">가이드 투어</span></span><span class="how">수요일 휴관, 목요일 개관</span></div></li>
+      <li><time>10:30</time><div class="body"><span class="what">아피아 안티카 옛길 산책 또는 자전거</span><span class="how">2천 년 된 돌길을 따라 체칠리아 메텔라 묘까지. 비가 오면 카라칼라 욕장으로</span></div></li>
+      <li class="meal"><time>12:30</time><div class="body"><span class="what">점심: 아피아 가도 주변 트라토리아</span><span class="how"></span></div></li>
+      <li class="move"><time>14:30</time><div class="body"><span class="what">볼로냐로 출발 <span class="chip car">약 400km · 4시간 15분</span></span><span class="how">로마 순환도로 → A1 북쪽 → 볼로냐 → 보르고 파니갈레의 호텔</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BOLOGNA -->
+<section class="city" id="bologna">
+  <div class="city-head">
+    <div class="row"><h2>볼로냐</h2><span class="n">2/4 – 2/5 · 1박 · 경유</span></div>
+    <p class="base"><b>숙소: iH Hotels Bologna Amadeus</b> (Via Marco Emilio Lepido 39, 보르고 파니갈레). 시내 중심에서 서쪽으로 약 5.6km 떨어져 있고, 무료로 주차할 수 있습니다. 고속도로에서 가까워 차로 다니기 편합니다. 시내까지는 13번 버스로 약 15분 걸립니다. 구시가지 ZTL은 매일 07:00~20:00에 운영합니다.</p>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/4</span><h3>저녁 도착</h3><span class="w">목요일</span></div>
+    <ol class="tl">
+      <li class="move"><time>19:00</time><div class="body"><span class="what">호텔 주차 → 체크인</span><span class="how"></span></div></li>
+      <li class="meal"><time>19:45</time><div class="body"><span class="what">택시나 13번 버스로 시내 → 저녁</span><span class="how">탈리아텔레 알 라구(볼로네제의 원조), 토르텔리니 인 브로도(작은 만두 수프), 모르타델라. 피곤하면 호텔 근처에서 드세요</span></div></li>
+    </ol>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/5</span><h3>오전 구시가지 → 밀라노</h3><span class="w">금요일</span></div>
+    <ol class="tl">
+      <li class="move"><time>08:30</time><div class="body"><span class="what">체크아웃 → 차로 8월 8일 광장 주차장(Parcheggio VIII Agosto)까지 <span class="chip car">약 20분</span></span><span class="how">순환로(Viali)를 따라가면 ZTL 밖입니다. 오후에 이 주차장에서 바로 밀라노로 떠나면 호텔로 돌아갈 필요가 없습니다</span></div></li>
+      <li><time>09:00</time><div class="body"><span class="what">마조레 광장, 넵투누스 분수, 산 페트로니오 성당</span><span class="how"></span></div></li>
+      <li><time>10:00</time><div class="body"><span class="what">콰드릴라테로 옛 시장 골목</span><span class="how">모르타델라와 파르미자노 시식</span></div></li>
+      <li><time>11:00</time><div class="body"><span class="what">아르키진나시오(해부학 극장), 두 탑</span><span class="how">아시넬리 탑은 안전 문제로 오를 수 없을 수 있으니 확인하세요</span></div></li>
+      <li class="meal"><time>12:30</time><div class="body"><span class="what">점심</span><span class="how"></span></div></li>
+      <li class="move"><time>14:00</time><div class="body"><span class="what">밀라노로 출발 <span class="chip car">약 215km · 2시간 30분</span></span><span class="how">A1 북쪽 → Milano Sud 톨게이트 → 동쪽 순환도로(Tangenziale Est) → 세스토 산 조반니. 도심을 지나지 않습니다</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- MILANO -->
+<section class="city" id="milano">
+  <div class="city-head">
+    <div class="row"><h2>밀라노</h2><span class="n">2/5 – 2/7 · 2박 · 출국</span></div>
+    <p class="base"><b>숙소: iH Hotels Milano St. John</b> (Via Bruno Buozzi 97, 세스토 산 조반니). 밀라노 북동쪽 바로 바깥이라 혼잡통행료 구역(Area C)과 상관없습니다. 호텔 지하 주차장은 하루 약 €7~10이고, 자리가 정해져 있고 높이 제한이 있으니 미리 요청하세요. 지하철 M1 Sesto Marelli역까지 약 600m이고, 이 노선 하나로 두오모와 최후의 만찬까지 한 번에 갑니다.</p>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/5</span><h3>두오모 야경</h3><span class="w">금요일</span></div>
+    <ol class="tl">
+      <li class="move"><time>16:30</time><div class="body"><span class="what">호텔 도착 → 지하 주차장</span><span class="how">렌터카는 2/7 아침까지 세워 둡니다</span></div></li>
+      <li><time>18:00</time><div class="body"><span class="what">두오모 광장과 비토리오 에마누엘레 2세 갤러리아 야경</span><span class="how"><span class="st m1"><i>M1</i>Sesto Marelli</span> → <span class="st m1"><i>M1</i>Duomo</span> 환승 없이 약 20분</span></div></li>
+      <li class="meal"><time>19:30</time><div class="body"><span class="what">나빌리 운하에서 아페리티보 → 저녁</span><span class="how">두오모에서 트램 3번 또는 걸어서 약 25분. 금요일 밤이라 운하 쪽이 가장 활기찹니다. 음료를 시키면 안주 뷔페가 나오는 곳이 많고, 리소토 알라 밀라네제와 코톨레타(밀라노식 커틀릿)도 이 동네에서 드세요. 돌아올 때는 <span class="st m2"><i>M2</i>Porta Genova</span> → <span class="st m2"><i>M2</i>Cadorna</span>에서 <span class="st m1"><i>M1</i>Sesto Marelli</span>로 환승</span></div></li>
+    </ol>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/6</span><h3>최후의 만찬, 밤에는 스칼라 오페라</h3><span class="w">토요일</span></div>
+    <p class="why">오전에는 예약한 최후의 만찬 가이드 투어를 보고, 저녁에는 스칼라 극장에서 모차르트 〈돈 조반니〉(20:00)를 봅니다. 공연이 3시간 넘게 이어지므로 오후 늦게 호텔에서 쉬고 옷을 갈아입은 뒤 나갑니다. 원래 이 날 넣었던 나빌리 저녁은 2/5로 옮겼고, 몬테나폴레오네 쇼핑은 뺐습니다.</p>
+    <ol class="tl">
+      <li class="move"><time>08:30</time><div class="body"><span class="what">호텔 출발</span><span class="how"><span class="st m1"><i>M1</i>Sesto Marelli</span> → <span class="st m1"><i>M1</i>Conciliazione</span> 환승 없이 약 30분. 바우처에 적힌 집합 시간과 장소를 꼭 확인하세요 (보통 15~20분 전)</span></div></li>
+      <li><time>09:30</time><div class="body"><span class="what">최후의 만찬 가이드 투어 (산타 마리아 델레 그라치에) <span class="tag book">예약 완료</span></span><span class="how">벽화 앞에 머무는 시간은 15분 정도이고, 성당 설명까지 합쳐 1시간 남짓 걸립니다. 여권(신분증)을 챙기세요</span></div></li>
+      <li><time>11:00</time><div class="body"><span class="what">스포르체스코 성</span><span class="how">걸어서 약 15분. 미켈란젤로의 마지막 작품인 〈론다니니의 피에타〉</span></div></li>
+      <li class="meal"><time>12:30</time><div class="body"><span class="what">점심: 브레라</span><span class="how"></span></div></li>
+      <li><time>13:30</time><div class="body"><span class="what">브레라 지구, 브레라 미술관</span><span class="how">만테냐의 〈죽은 그리스도〉. 골목에 카페와 소품 가게가 많습니다</span></div></li>
+      <li><time>15:00</time><div class="body"><span class="what">두오모 대성당과 옥상 테라스 <span class="tag book">예약</span></span><span class="how">엘리베이터로 올라가 첨탑 사이를 걷습니다. 끝나면 갤러리아를 지나 스칼라 극장 위치를 미리 봐 두세요</span></div></li>
+      <li class="move"><time>16:45</time><div class="body"><span class="what">호텔로 돌아가 휴식, 옷 갈아입기</span><span class="how"><span class="st m1"><i>M1</i>Duomo</span> → <span class="st m1"><i>M1</i>Sesto Marelli</span> 약 20분. 정장까지는 필요 없지만 깔끔한 차림(재킷, 원피스)이 좋고, 운동복과 반바지는 피하세요</span></div></li>
+      <li class="meal"><time>18:30</time><div class="body"><span class="what">스칼라 광장 근처에서 이른 저녁 또는 아페리티보</span><span class="how">19:15까지는 식사를 마치세요. 큰 짐과 두꺼운 외투는 극장 보관소에 맡깁니다</span></div></li>
+      <li><time>20:00</time><div class="body"><span class="what">스칼라 극장: 모차르트 〈돈 조반니〉 <span class="tag book">예약 필수 · 잔여석 적음</span></span><span class="how">로버트 카슨 연출, 토마스 구게이스 지휘, 루카 미켈레티(돈 조반니) 출연. 인터미션을 포함해 약 3시간 15분 걸리고, 이탈리아어 공연에 좌석 화면으로 영어 자막이 나옵니다. 늦게 오면 막간까지 입장할 수 없습니다</span></div></li>
+      <li class="move"><time>23:20</time><div class="body"><span class="what">호텔로 복귀</span><span class="how"><span class="st m1"><i>M1</i>Duomo</span> → <span class="st m1"><i>M1</i>Sesto Marelli</span>. M1은 자정을 넘겨서까지 다니지만 막차 시간을 확인하세요. 택시는 약 25분이고 €30~40 정도입니다. 다음 날 09:15 출발이니 짐은 오후에 미리 싸 두세요</span></div></li>
+    </ol>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/7</span><h3>렌터카 반납, 출국</h3><span class="w">일요일 · 13:20 탑승</span></div>
+    <p class="why">말펜사 탑승이 13:20이라 이 날은 관광을 넣지 않았습니다. 공항까지 운전, 렌터카 반납, 부가세 환급, 체크인만 합니다.</p>
+    <ol class="tl">
+      <li><time>08:00</time><div class="body"><span class="what">아침 식사, 짐 정리</span><span class="how">부가세 환급받을 영수증과 물건은 한곳에 모아 두세요</span></div></li>
+      <li class="move"><time>09:15</time><div class="body"><span class="what">체크아웃 → 말펜사 T1 <span class="chip car">약 60km · 1시간</span></span><span class="how">A4 서쪽 → A8 말펜사 방면 → SS336. 일요일 아침이라 덜 막힙니다. 렌터카는 보통 가득 채워 반납하니 공항 근처에서 주유하세요</span></div></li>
+      <li class="move"><time>10:30</time><div class="body"><span class="what">렌터카 반납 (T1)</span><span class="how">차에 긁힌 곳이 없는지 사진을 찍어 두세요</span></div></li>
+      <li><time>11:00</time><div class="body"><span class="what">부가세 환급 → 체크인 → 출국 심사</span><span class="how">환급받을 물건을 부치는 짐에 넣었다면 체크인 전에 세관 확인을 받으세요</span></div></li>
+      <li class="move"><time>13:20</time><div class="body"><span class="what">LH9449 탑승</span><span class="how">LH718 16:00 출발</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ref">
+  <div class="label">예약</div>
+  <h2>미리 할 예약</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>순위</th><th>무엇</th><th>날짜</th><th>예약 시점</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td class="prio">1</td><td><b>스칼라 극장 〈돈 조반니〉</b> (밀라노)</td><td class="nowrap">2/6 20:00</td><td>지금 바로</td><td>공식 사이트(teatroallascala.org)에서 이미 잔여석 적음으로 표시됩니다. 밀라노에 있는 저녁 중 이 작품을 볼 수 있는 날은 2/6뿐입니다. 표가 없으면 공식 사이트에서 취소표가 나오는지 수시로 확인하세요</td></tr>
+        <tr><td class="prio">✓</td><td><b>최후의 만찬</b> (밀라노)</td><td class="nowrap">2/6 09:30</td><td>예약 완료</td><td>가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
+        <tr><td class="prio">2</td><td><b>보르게세 미술관</b> (로마)</td><td class="nowrap">2/3 09:00</td><td>지금 바로</td><td>2시간 단위 예약제</td></tr>
+        <tr><td class="prio">3</td><td><b>바티칸 박물관</b></td><td class="nowrap">2/2 07:30</td><td>이미 예약 가능</td><td>얼리 엔트리는 가이드 투어로 판매합니다</td></tr>
+        <tr><td class="prio">4</td><td><b>숙소 주차 요청</b></td><td class="nowrap">전 구간</td><td>지금 바로</td><td>메스트레 Hotel Paris는 몇 대밖에 못 세웁니다. 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 두 곳 모두 이메일로 미리 요청하세요</td></tr>
+        <tr><td class="prio">5</td><td><b>렌터카</b></td><td class="nowrap">1/26 11:00 ~ 2/7</td><td>지금 바로</td><td>겨울 타이어나 체인, Telepass 포함 여부. 이탈리아 안에서 반납하므로 편도 수수료는 없습니다</td></tr>
+        <tr><td class="prio">6</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>2~4주 전</td><td>온라인으로 미리 사면 할인됩니다</td></tr>
+        <tr><td class="prio">7</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
+        <tr><td class="prio">8</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
+        <tr><td class="prio">9</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ref">
+  <div class="label">알아 두면 편한 것</div>
+  <h2>운전과 이동</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>운전</h3>
+      <ul>
+        <li><b>국제운전면허증</b>과 한국 면허증을 함께 가지고 다니세요</li>
+        <li>11/15~4/15에는 A22 고속도로와 산길에서 <b>겨울 장비가 의무</b>입니다</li>
+        <li><b>ZTL(차량 진입 제한구역)</b>에 들어가면 몇 달 뒤 렌터카 회사를 통해 벌금이 청구됩니다. 시에나, 로마, 볼로냐, 밀라노 도심은 차로 들어가지 마세요</li>
+        <li>고속도로 제한속도는 130km/h(비 오면 110km/h)이고, 구간 평균속도 단속(Tutor)이 많습니다</li>
+        <li>노상 주차는 <b>EasyPark</b> 앱으로 결제하면 편합니다</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>시내 이동</h3>
+      <ul>
+        <li><b>로마, 밀라노 지하철</b>: 컨택리스 카드를 개찰구에 바로 찍으면 됩니다</li>
+        <li><b>베네치아</b>: 메스트레와 본섬 사이는 기차로 10분입니다. 섬 안에서는 수상버스 24시간권을 쓰세요</li>
+        <li>밤에는 택시 앱 <b>FreeNow, itTaxi</b>를 쓰세요</li>
+        <li>지하철과 유명 명소 주변에는 <b>소매치기</b>가 많으니 가방은 앞으로 메세요</li>
+        <li>식당은 점심 12:30~15:00, 저녁 19:30부터 영업합니다</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>운영 시간, 요금, 이동 시간, 예약 시점은 계획용 정보입니다. 출발 전에 각 공식 사이트와 렌터카 회사, 숙소에 다시 확인하세요.</footer>
+
+</div>
+
+<div class="guide-view" id="guide">
+  <div class="g-bar"><a href="#plan" id="g-back">← 일정으로</a><span class="label">명소 가이드</span></div>
+  <div class="g-wrap">
+    <div class="sec-head" style="display:flex;flex-direction:column;gap:8px">
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">명소 가이드</h1>
+      <p class="lede">일정표에 나오는 명소를 도시별로 정리했습니다. 무엇인지, 꼭 볼 것, 걸리는 시간, 입장 방법, 현장 팁을 담았습니다. 요금과 운영 시간은 바뀔 수 있으니 출발 전에 공식 사이트에서 확인하세요.</p>
+    </div>
+    <nav class="g-index" id="g-index" aria-label="명소 목록"></nav>
+    <div id="g-list" style="display:flex;flex-direction:column;gap:44px"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CITIES = [
+    ["dolomiti", "돌로미티"], ["venezia", "베네치아"], ["toscana", "토스카나"],
+    ["roma", "로마"], ["bologna", "볼로냐"], ["milano", "밀라노"]
+  ];
+  // kw: words in the itinerary that link here
+  var G = [
+    { id: "sella", c: "dolomiti", when: "1/27", ko: "셀라론다", it: "Sellaronda", kw: ["셀라론다"],
+      p: "셀라 산군을 리프트와 슬로프로 한 바퀴 도는 스키 일주 코스입니다. 알타 바디아, 아라바, 발 디 파사, 발 가르데나 4개 계곡과 캄폴롱고, 포르도이, 셀라, 가르데나 4개 고개를 지납니다. 스키 마을을 잇는 길이라 같은 날 네 지역의 풍경과 산장 음식을 다 볼 수 있습니다.",
+      see: ["포르도이 고개에서 사스 포르도이 케이블카(약 2,950m)를 타고 올라가 보는 360도 전망", "셀라 고개에서 보는 사소룽고 봉우리", "가르데나 고개 내리막에서 보는 코르바라와 사소웅게르 봉우리"],
+      t: "5~6시간 (점심 포함 하루)", tk: "Dolomiti Superski 리프트권으로 탑니다", tip: "시계 방향은 주황, 반시계 방향은 초록 표지입니다. 늦어도 14:30에는 마지막 고개를 넘으세요. 마지막 리프트를 놓치면 택시로 돌아와야 합니다." },
+    { id: "lagazuoi", c: "dolomiti", when: "1/28", ko: "라가주오이와 히든 밸리", it: "Lagazuoi · Hidden Valley", kw: ["라가주오이"],
+      p: "팔차레고 고개에서 케이블카로 라가주오이 정상(약 2,750m)에 오른 뒤, 사람이 거의 없는 협곡을 따라 약 8km를 내려오는 코스입니다. 1차 세계대전 때 이탈리아와 오스트리아의 전선이었던 곳이라 정상 부근에 당시 터널과 참호가 남아 있습니다.",
+      see: ["정상 산장 테라스에서 보는 돌로미티 파노라마", "얼어붙은 폭포와 절벽 사이를 지나는 파랑·빨강 슬로프", "마지막 구간에서 말이 끄는 줄을 잡고 평지를 가는 경험"],
+      t: "반나절", tk: "Dolomiti Superski 리프트권. 말 견인은 따로 소액을 냅니다 (현금 준비)", tip: "아르멘타롤라에서 셔틀버스나 택시를 타고 팔차레고 고개로 갑니다. 날씨가 나쁘면 케이블카가 멈추니 아침에 운행 여부를 확인하세요." },
+
+    { id: "canal", c: "venezia", when: "1/29", ko: "대운하와 수상버스 1번", it: "Canal Grande", kw: ["대운하"],
+      p: "베네치아 본섬을 S자로 가로지르는 약 3.8km의 큰 운하입니다. 양쪽에 13~18세기 귀족 저택(팔라초)이 늘어서 있습니다. 1번 수상버스는 정류장마다 서는 완행이라 천천히 구경하기 좋습니다.",
+      see: ["고딕 양식 정면이 아름다운 카 도로", "리알토 다리 아래를 지나는 순간", "아카데미아 다리 너머로 보이는 살루테 성당"],
+      t: "페로비아에서 리알토까지 약 25분, 산 마르코까지 약 45분", tk: "1회권 약 €9.5, 24시간권 약 €25", tip: "배 앞쪽 바깥 좌석이 명당입니다. 해 질 녘에 타면 운하가 가장 아름답습니다." },
+    { id: "rialto", c: "venezia", when: "1/29 · 1/30", ko: "리알토 다리와 시장", it: "Ponte di Rialto · Mercato", kw: ["리알토 다리", "리알토 수산시장"],
+      p: "대운하에 처음 놓인 석조 다리로, 16세기 말에 완성됐습니다. 다리 옆 리알토 시장은 수백 년 동안 베네치아의 부엌이었고, 지금도 아침마다 수산시장과 과일·채소 시장이 열립니다.",
+      see: ["다리 위 양쪽 난간에서 보는 대운하", "고딕풍 지붕 아래 열리는 수산시장(페스케리아)", "시장 주변 바에서 서서 마시는 아침 커피"],
+      t: "30분~1시간", tk: "무료", tip: "수산시장은 화요일부터 토요일까지 오전에만 엽니다. 다리 위는 낮에 붐비니 아침 일찍이나 저녁에 가세요." },
+    { id: "sanmarco", c: "venezia", when: "1/30", ko: "산 마르코 대성당과 광장", it: "Basilica di San Marco", kw: ["산 마르코 대성당", "산 마르코 광장"],
+      p: "베네치아 공화국의 국가 성당으로, 비잔틴 양식으로 지어졌습니다. 안쪽 벽과 돔이 황금 모자이크로 덮여 있어 '황금의 교회'라고 불립니다. 성당 앞 산 마르코 광장은 나폴레옹이 '유럽에서 가장 아름다운 응접실'이라 불렀다고 전해집니다.",
+      see: ["돔과 아치를 덮은 황금 모자이크", "보석으로 장식한 황금 제단 팔라 도로 (별도 요금)", "테라스에서 보는 광장과 청동 말 (원본은 박물관 안)"],
+      t: "45분~1시간", tk: "시간 지정 예약 권장 (약 €3~). 팔라 도로와 박물관은 별도", tip: "어깨와 무릎을 가리는 옷을 입어야 하고, 큰 가방은 들고 들어갈 수 없습니다. 일요일 오전에는 관광객을 받지 않습니다." },
+    { id: "ducale", c: "venezia", when: "1/30", ko: "두칼레 궁전과 탄식의 다리", it: "Palazzo Ducale", kw: ["두칼레"],
+      p: "베네치아 공화국의 최고 지도자(도제)가 살던 관저이자 정부 청사, 법원, 감옥이었던 건물입니다. 분홍과 흰색 대리석 정면이 산 마르코 광장의 얼굴입니다.",
+      see: ["대회의실 벽 한 면을 채운 틴토레토의 대작 〈천국〉", "황금 계단과 화려한 천장화", "탄식의 다리를 건너 옛 감옥으로 들어가는 길 (창살 너머로 보이는 바다)"],
+      t: "약 2시간", tk: "예약 권장 (약 €30). 비밀 통로 투어는 따로 예약", tip: "오전 개장 직후에 가면 덜 붐빕니다. 성당 관람 직후 바로 옆이라 동선이 이어집니다." },
+    { id: "burano", c: "venezia", when: "1/30", ko: "부라노 (와 무라노)", it: "Burano · Murano", kw: ["부라노"],
+      p: "석호 북쪽에 있는 어촌 섬으로, 집집마다 다른 원색으로 칠한 것으로 유명합니다. 전통 레이스 공예로도 알려져 있습니다. 가는 길에 있는 무라노는 유리 공예의 섬입니다.",
+      see: ["알록달록한 집들이 늘어선 운하 골목", "기울어진 산 마르티노 성당 종탑", "레이스 박물관이나 무라노 유리 공방의 시연"],
+      t: "왕복 포함 2시간 30분~3시간", tk: "수상버스 24시간권으로 탑니다 (폰다멘테 노베에서 12번)", tip: "망둑어 리소토(리소토 디 고)와 버터 쿠키(부솔라이)가 부라노 특산입니다. 겨울에는 해가 일찍 지니 16:30 전에 돌아오세요." },
+    { id: "bacaro", c: "venezia", when: "1/29", ko: "바카로와 치케티", it: "Bacari · Cicchetti", kw: ["바카로"],
+      p: "바카로는 베네치아식 선술집이고, 치케티는 그 바에서 파는 한입 크기 안주입니다. 서서 와인 한 잔(옴브라)과 치케티 몇 개를 먹고 다음 집으로 옮기는 것이 베네치아 사람들의 저녁 방식입니다.",
+      see: ["대구 크림(바칼라 만테카토)을 얹은 빵", "식초에 절인 정어리(사르데 인 사오르)", "베네토가 원조인 스프리츠"],
+      t: "2~3곳에 1시간 30분~2시간", tk: "치케티 하나에 약 €1.5~3", tip: "리알토 시장 뒤편과 칸나레조에 바카로가 모여 있습니다. 저녁 일찍 문을 닫는 곳도 있으니 19시 전후에 시작하세요." },
+
+    { id: "campo", c: "toscana", when: "1/31", ko: "시에나 캄포 광장", it: "Piazza del Campo", kw: ["캄포 광장"],
+      p: "조개껍데기(부채꼴) 모양으로 기울어진 중세 광장입니다. 바닥이 9개 구역으로 나뉘어 있는데, 이는 옛 시에나를 다스린 9인 정부를 상징합니다. 여름(7/2, 8/16)에는 이 광장을 도는 경마 '팔리오'가 열립니다.",
+      see: ["광장 아래쪽의 푸블리코 궁전과 만자 탑 (약 100m)", "광장 위쪽의 가이아 분수", "광장 바닥에 앉아 둘러보는 중세 건물들"],
+      t: "30분~1시간", tk: "광장은 무료. 만자 탑과 시립 박물관은 유료", tip: "만자 탑은 계단이 400개가 넘고 인원 제한이 있습니다. 시간이 빠듯하면 대성당을 우선하세요." },
+    { id: "duomosiena", c: "toscana", when: "1/31", ko: "시에나 대성당", it: "Duomo di Siena", kw: ["시에나 대성당"],
+      p: "흑백 줄무늬 대리석으로 지은 이탈리아 고딕 성당입니다. 14세기에 이보다 더 큰 성당을 지으려다 흑사병으로 중단했는데, 그 미완성 벽(파차토네)이 지금도 남아 있습니다.",
+      see: ["핀투리키오의 화려한 프레스코로 덮인 피콜로미니 도서관", "미켈란젤로의 젊은 시절 조각이 있는 피콜로미니 제단", "파차토네 꼭대기에서 보는 시에나 시내 (통합권)"],
+      t: "1시간~1시간 30분", tk: "유료 (OPA SI 통합권이면 도서관과 박물관까지 포함)", tip: "바닥 대리석 모자이크는 1년 중 일부 기간에만 덮개를 걷어 공개하니 겨울에는 대부분 덮여 있을 수 있습니다. 일요일은 오후에만 엽니다." },
+    { id: "orcia", c: "toscana", when: "1/31", ko: "발도르차 드라이브", it: "Val d'Orcia", kw: ["발도르차 드라이브"],
+      p: "구불구불한 언덕과 사이프러스 나무, 외딴 농가가 이어지는 토스카나의 대표 풍경입니다. 르네상스 시대에 사람이 가꾼 풍경이 그대로 남아 있어 계곡 전체가 유네스코 세계유산(2004)입니다.",
+      see: ["산 퀴리코 도르차 근처 SR2 도로 옆의 사이프러스 나무 무리", "들판 한가운데 서 있는 비탈레타 예배당 (도로에서 걸어서 15분)", "해가 낮게 깔릴 때 언덕에 드리우는 긴 그림자"],
+      t: "정차 포함 1시간 30분~2시간", tk: "무료", tip: "갓길이 좁으니 차를 세울 때 통행을 막지 마세요. 1월에는 들판이 초록이 아니라 갈색일 수 있지만, 안개 낀 아침이나 저녁 노을이 오히려 더 극적입니다." },
+    { id: "pienza", c: "toscana", when: "1/31", ko: "피엔차", it: "Pienza", kw: ["피엔차 성벽길"],
+      p: "15세기에 이 마을 출신인 교황 비오 2세가 '이상적인 르네상스 도시'로 다시 지은 작은 마을입니다. 도시 계획의 교과서로 꼽혀 유네스코 세계유산에 올라 있습니다.",
+      see: ["피오 2세 광장과 대성당, 피콜로미니 궁전", "발도르차가 한눈에 내려다보이는 남쪽 성벽길", "골목마다 있는 페코리노(양젖 치즈) 가게"],
+      t: "1시간", tk: "마을은 무료. 피콜로미니 궁전은 유료", tip: "숙성 정도가 다른 페코리노를 시식해 보세요. 마을 안은 ZTL이니 성 밖 파란 선 구역에 주차하세요." },
+    { id: "montepulciano", c: "toscana", when: "1/31", ko: "몬테풀차노와 산 비아조", it: "Montepulciano · San Biagio", kw: ["몬테풀차노 숙소", "호텔 레스토랑"],
+      p: "언덕 위의 와인 마을로, 레드 와인 '비노 노빌레 디 몬테풀차노'로 유명합니다. 숙소 근처의 산 비아조 성당은 16세기 초 안토니오 다 상갈로가 설계한, 르네상스 집중식 성당의 걸작입니다.",
+      see: ["들판 한가운데 홀로 선 산 비아조 성당 (해 질 녘에 특히 아름다움)", "구시가지 지하에 있는 오래된 와인 저장고(칸티나)", "가장 높은 곳의 그란데 광장"],
+      t: "아침에 30분 산책", tk: "칸티나 시음은 곳마다 다름", tip: "2/1 아침 출발 전에 숙소에서 산 비아조 성당까지 걸어서 아침 풍경을 보세요. 성당까지 걸어서 약 8분입니다." },
+
+    { id: "colosseo", c: "roma", when: "2/1", ko: "콜로세움", it: "Colosseo", kw: ["콜로세움 "],
+      p: "서기 80년에 완공된 고대 로마의 원형 경기장입니다. 5만 명 이상이 들어가 검투사 경기와 맹수 사냥을 구경했습니다. 지금도 로마의 상징입니다.",
+      see: ["아레나 바닥에 서서 올려다보는 관중석 (Full Experience 티켓)", "검투사와 맹수가 대기하던 지하 구역 (가이드 투어)", "건물 바깥 옆에 서 있는 콘스탄티누스 개선문"],
+      t: "1시간~1시간 30분", tk: "예약 필수. 포로 로마노와 팔라티노가 포함된 통합권", tip: "보안 검색 줄이 깁니다. 예약 시간 15~20분 전에 도착하세요. 물은 가져가도 되지만 큰 가방은 안 됩니다." },
+    { id: "foro", c: "roma", when: "2/1", ko: "팔라티노 언덕과 포로 로마노", it: "Palatino · Foro Romano", kw: ["팔라티노"],
+      p: "로마가 시작됐다는 전설의 언덕(팔라티노)과, 고대 로마의 정치·종교 중심지(포로)입니다. 황제의 궁전 터, 원로원 건물, 신전, 개선문이 폐허로 남아 있습니다.",
+      see: ["팔라티노 위 파르네세 정원 전망대에서 보는 포로 전경", "티투스 개선문과 셉티미우스 세베루스 개선문", "원로원 의사당(쿠리아)과 베스타 신전 터"],
+      t: "약 2시간", tk: "콜로세움 통합권에 포함", tip: "그늘이 없고 길이 울퉁불퉁하니 편한 신발을 신으세요. 팔라티노 쪽으로 들어가 위에서 내려다본 뒤 포로로 내려가면 덜 힘듭니다." },
+    { id: "campidoglio", c: "roma", when: "2/1", ko: "캄피돌리오 광장과 카피톨리니 박물관", it: "Campidoglio · Musei Capitolini", kw: ["캄피돌리오"],
+      p: "고대 로마의 가장 신성한 언덕 위에 미켈란젤로가 설계한 광장입니다. 광장을 둘러싼 건물 두 채가 세계에서 가장 오래된 공공 박물관인 카피톨리니 박물관입니다.",
+      see: ["광장 한가운데 마르쿠스 아우렐리우스 기마상 (원본은 박물관 안)", "로마 건국 신화의 상징인 카피톨리나 암늑대 청동상", "두 박물관을 잇는 지하 통로 창으로 보는 포로 로마노"],
+      t: "광장 20분, 박물관 1시간 30분~2시간", tk: "광장과 뒤편 테라스는 무료. 박물관은 현장 구매", tip: "월요일에도 엽니다. 시청 건물 오른쪽 뒤편 골목으로 가면 포로 전경이 보이는 무료 전망대가 있습니다." },
+    { id: "vittoriano", c: "roma", when: "2/1", ko: "비토리아노", it: "Vittoriano · Altare della Patria", kw: ["비토리아노"],
+      p: "통일 이탈리아의 첫 왕 비토리오 에마누엘레 2세를 기리는 거대한 흰 대리석 기념관입니다. 생김새 때문에 로마 사람들은 '웨딩 케이크'라고 부릅니다. 무명용사의 묘가 있습니다.",
+      see: ["유리 엘리베이터(Roma dal Cielo)로 올라간 옥상 테라스의 360도 전망", "해 질 녘에 붉게 물드는 포로와 콜로세움", "무명용사의 묘를 지키는 의장대"],
+      t: "45분~1시간", tk: "기념관 계단은 무료. 옥상 엘리베이터는 유료 (현장 구매)", tip: "1~2월 일몰은 17:20 전후입니다. 16:45쯤 올라가면 낮 풍경과 노을을 모두 볼 수 있습니다." },
+    { id: "vaticani", c: "roma", when: "2/2", ko: "바티칸 박물관과 시스티나 예배당", it: "Musei Vaticani · Cappella Sistina", kw: ["바티칸 박물관"],
+      p: "역대 교황이 모은 미술품을 전시하는 세계 최대급 박물관입니다. 관람 동선의 끝에 미켈란젤로가 천장화(1508~1512)와 〈최후의 심판〉(1536~1541)을 그린 시스티나 예배당이 있습니다.",
+      see: ["시스티나 예배당 천장의 〈아담의 창조〉와 정면의 〈최후의 심판〉", "라파엘로의 방에 있는 〈아테네 학당〉", "고대 조각 〈라오콘〉과 금빛 천장의 지도의 회랑"],
+      t: "3~4시간", tk: "예약 필수 (공식 사이트). 얼리 엔트리는 가이드 투어로 판매", tip: "얼리 엔트리로 들어가면 시스티나부터 가세요. 예배당 안에서는 사진 촬영이 금지되고 조용히 해야 합니다. 어깨와 무릎을 가리는 옷을 입으세요." },
+    { id: "sanpietro", c: "roma", when: "2/2", ko: "성 베드로 대성당과 쿠폴라", it: "Basilica di San Pietro", kw: ["성 베드로"],
+      p: "가톨릭의 중심이자 세계에서 가장 큰 성당 가운데 하나입니다. 사도 베드로의 무덤 위에 지어졌고, 돔은 미켈란젤로가 설계했습니다.",
+      see: ["입구 오른쪽에 있는 미켈란젤로의 〈피에타〉", "제단 위에 서 있는 베르니니의 청동 천개(발다키노)", "쿠폴라 꼭대기에서 보는 성 베드로 광장의 열쇠 모양"],
+      t: "대성당 1시간, 쿠폴라 1시간", tk: "대성당은 무료. 쿠폴라는 유료 (엘리베이터 이용 시 320계단, 전부 걸으면 551계단)", tip: "보안 검색 줄이 깁니다. 쿠폴라 마지막 구간은 좁고 기울어진 계단이라 폐소공포증이 있으면 주의하세요." },
+    { id: "angelo", c: "roma", when: "2/2", ko: "산탄젤로 성", it: "Castel Sant'Angelo", kw: ["산탄젤로 성"],
+      p: "하드리아누스 황제의 무덤으로 지어졌다가 요새, 교황의 피난처, 감옥으로 쓰인 원통형 성입니다. 바티칸과 비밀 통로(파세토)로 이어져 있습니다.",
+      see: ["꼭대기 천사상 아래 테라스에서 보는 성 베드로 돔과 테베레강", "화려하게 꾸민 교황의 방", "베르니니의 천사상 10개가 늘어선 산탄젤로 다리"],
+      t: "약 1시간 30분", tk: "유료 (온라인 예매 권장). 월요일 휴관", tip: "오페라 〈토스카〉의 마지막 장면이 이곳 테라스입니다. 해 질 녘에 다리를 건너면 성에 조명이 들어옵니다." },
+    { id: "navona", c: "roma", when: "2/2", ko: "나보나 광장", it: "Piazza Navona", kw: ["나보나"],
+      p: "1세기 도미티아누스 황제의 경기장 터를 따라 만들어 길쭉한 타원형인 광장입니다. 로마 바로크의 두 거장 베르니니와 보로미니의 작품이 마주 보고 있습니다.",
+      see: ["베르니니의 〈4대강 분수〉 (나일, 갠지스, 다뉴브, 라플라타)", "보로미니가 설계한 산타녜세 인 아고네 성당", "광장 양 끝의 무어인 분수와 넵투누스 분수"],
+      t: "20~30분", tk: "무료", tip: "광장 바로 앞 카페는 비쌉니다. 사진만 찍고 골목 안쪽 카페를 이용하세요." },
+    { id: "pantheon", c: "roma", when: "2/2", ko: "판테온", it: "Pantheon", kw: ["판테온"],
+      p: "서기 125년경 하드리아누스 황제가 다시 지은 신전입니다. 거의 2천 년 동안 지붕이 무너지지 않고 남아 있는 고대 건축의 기적입니다. 지름 약 43m의 콘크리트 돔은 지금도 철근 없는 돔으로는 세계 최대입니다.",
+      see: ["돔 꼭대기에 뚫린 구멍(오쿨루스)으로 들어오는 빛 기둥", "화가 라파엘로의 무덤", "정면을 받치는 화강암 기둥 16개"],
+      t: "30분", tk: "약 €5 (현장 구매 또는 온라인)", tip: "비 오는 날에는 오쿨루스로 빗물이 떨어지는 모습을 볼 수 있습니다. 근처 Sant'Eustachio와 Tazza d'Oro는 로마의 대표 커피집입니다." },
+    { id: "trevi", c: "roma", when: "2/3", ko: "트레비 분수", it: "Fontana di Trevi", kw: ["트레비"],
+      p: "1762년에 완성된 로마에서 가장 큰 바로크 분수입니다. 가운데에 바다의 신 오케아노스가 해마가 끄는 전차를 타고 있습니다. 고대 수로 '처녀의 샘(아쿠아 비르고)'의 물이 지금도 흘러나옵니다.",
+      see: ["오케아노스와 해마 두 마리 (거친 바다와 잔잔한 바다)", "바위와 조각, 물이 하나로 어우러진 분수 전체 구성", "이른 아침 햇빛이 분수에 비치는 순간"],
+      t: "20~30분", tk: "분수 앞 계단 구역은 유료 (약 €2). 광장에서 보는 것은 무료", tip: "분수를 등지고 오른손으로 동전을 왼쪽 어깨 너머로 던지면 로마에 다시 온다는 전설이 있습니다. 사람이 많은 낮에는 소매치기를 조심하세요." },
+    { id: "borghese", c: "roma", when: "2/3", ko: "보르게세 미술관", it: "Galleria Borghese", kw: ["보르게세 미술관"],
+      p: "17세기 스키피오네 보르게세 추기경이 모은 컬렉션을 그의 별장에 그대로 전시한 미술관입니다. 규모는 작지만 베르니니 조각과 카라바조 회화의 밀도가 세계 최고입니다.",
+      see: ["베르니니의 〈아폴론과 다프네〉 (손끝에서 월계수 잎이 돋는 순간)", "베르니니의 〈페르세포네의 납치〉 (허벅지를 누르는 손가락)", "카노바의 〈파올리나 보르게세〉와 카라바조 작품 6점"],
+      t: "정확히 2시간 (예약 시간 단위)", tk: "예약 필수. 월요일 휴관", tip: "입장 30분 전에 도착해 표를 받고 가방을 맡겨야 합니다. 1층 조각을 먼저 보고 2층 회화관으로 올라가세요." },
+    { id: "pincio", c: "roma", when: "2/3", ko: "핀초 언덕과 포폴로 광장", it: "Pincio · Piazza del Popolo", kw: ["핀초"],
+      p: "보르게세 공원 서쪽 끝 핀초 언덕의 테라스는 로마 시내 지붕 너머로 성 베드로 돔이 보이는 전망 명소입니다. 계단을 내려가면 로마 북쪽 관문인 포폴로 광장이 나옵니다.",
+      see: ["핀초 테라스에서 보는 성 베드로 돔과 로마 지붕들", "포폴로 광장의 이집트 오벨리스크와 쌍둥이 성당", "산타 마리아 델 포폴로 성당 안의 카라바조 2점 (무료)"],
+      t: "1시간", tk: "무료", tip: "산타 마리아 델 포폴로 성당 체라시 예배당에 카라바조의 〈성 바울의 회심〉과 〈성 베드로의 십자가형〉이 있습니다. 동전을 넣으면 조명이 켜집니다." },
+    { id: "spagna", c: "roma", when: "2/3", ko: "스페인 계단", it: "Scalinata di Trinità dei Monti", kw: ["스페인 계단"],
+      p: "1725년에 완성된 135계단의 바로크 계단입니다. 꼭대기에 트리니타 데이 몬티 성당이 있고, 아래에는 명품 거리 콘도티가 시작됩니다. 영화 〈로마의 휴일〉로 유명해졌습니다.",
+      see: ["계단 아래 가라앉은 배 모양의 바르카차 분수", "계단 꼭대기에서 내려다보는 콘도티 거리", "계단 옆 키츠·셸리 기념관 (영국 시인 키츠가 죽은 집)"],
+      t: "30분", tk: "무료", tip: "계단에 앉거나 음식을 먹으면 벌금이 나옵니다. 사진은 계단 위에서 아래로 찍는 구도가 좋습니다." },
+    { id: "sanluigi", c: "roma", when: "2/3", ko: "산 루이지 데이 프란체시 성당", it: "San Luigi dei Francesi", kw: ["산 루이지"],
+      p: "로마에 사는 프랑스인 공동체의 성당입니다. 안쪽 콘타렐리 예배당에 카라바조를 유명하게 만든 성 마태오 연작 3점이 원래 걸렸던 자리에 그대로 있습니다.",
+      see: ["〈성 마태오의 소명〉: 창으로 들어오는 빛이 마태오를 가리키는 장면", "〈성 마태오와 천사〉", "〈성 마태오의 순교〉"],
+      t: "20~30분", tk: "무료", tip: "그림 앞 조명은 동전을 넣으면 켜집니다. 점심시간에는 문을 닫고, 미사 중에는 관람이 제한됩니다." },
+    { id: "ghetto", c: "roma", when: "2/3", ko: "캄포 데 피오리와 유대인 지구", it: "Campo de' Fiori · Ghetto", kw: ["유대인 지구"],
+      p: "캄포 데 피오리는 아침 시장이 열리는 활기찬 광장입니다. 바로 옆 유대인 지구는 1555년부터 유대인이 모여 살도록 정해진 동네로, 로마 유대 음식의 본고장입니다.",
+      see: ["광장 한가운데 철학자 조르다노 브루노 동상", "고대 옥타비아 회랑과 거북이 분수", "통째로 튀긴 아티초크 카르초피 알라 주디아 (1~2월 제철)"],
+      t: "1시간~1시간 30분", tk: "무료", tip: "유대인 지구 식당은 금요일 저녁과 토요일(안식일)에 문을 닫는 곳이 많습니다. 수요일 오후는 문제없습니다." },
+    { id: "trastevere", c: "roma", when: "2/2", ko: "트라스테베레", it: "Trastevere", kw: ["트라스테베레"],
+      p: "'테베레강 건너편'이라는 뜻으로, 담쟁이덩굴로 덮인 골목과 작은 광장이 이어지는 옛 서민 동네입니다. 저녁이면 식당과 바가 가득 차는 로마의 대표 저녁 거리입니다.",
+      see: ["12세기 황금 모자이크가 있는 산타 마리아 인 트라스테베레 성당", "조명이 켜진 골목과 광장", "로마식 파스타와 피자를 파는 트라토리아"],
+      t: "저녁 2~3시간", tk: "무료", tip: "인기 식당은 예약하거나 19:30 전에 가세요. 판테온에서 걸어서 20분이고, 돌아갈 때는 택시 앱을 쓰세요." },
+    { id: "appia", c: "roma", when: "2/4", ko: "아피아 가도와 카타콤베", it: "Via Appia Antica · Catacombe", kw: ["카타콤베", "아피아 안티카"],
+      p: "아피아 가도는 기원전 312년에 만든 로마 최초의 대로로, '도로의 여왕'이라 불립니다. 길가 지하에는 초기 그리스도교인의 공동묘지인 카타콤베가 있습니다. 산 칼리스토 카타콤베에는 3세기 교황들의 묘역이 있습니다.",
+      see: ["여러 층으로 뻗은 카타콤베 지하 회랑 (가이드 투어)", "2천 년 된 큰 돌을 깐 옛길과 우산 소나무 가로수", "원통형의 체칠리아 메텔라 묘"],
+      t: "카타콤베 40분 + 산책 1~2시간", tk: "카타콤베는 가이드 투어 요금. 길은 무료", tip: "산 칼리스토는 수요일에 쉬고, 점심시간에 잠시 문을 닫습니다. 돌길이 미끄러우니 운동화를 신고, 자전거는 안내소에서 빌릴 수 있습니다." },
+
+    { id: "maggiore", c: "bologna", when: "2/5", ko: "마조레 광장과 산 페트로니오", it: "Piazza Maggiore · San Petronio", kw: ["마조레 광장"],
+      p: "볼로냐의 중심 광장으로, 중세 시청 건물과 거대한 산 페트로니오 성당이 둘러싸고 있습니다. 성당 정면은 윗부분이 미완성이라 아래만 대리석으로 덮여 있습니다.",
+      see: ["잠볼로냐가 만든 청동 넵투누스 분수", "산 페트로니오 성당 바닥을 가로지르는 약 67m 해시계 자오선 (17세기 천문학자 카시니)", "유네스코 세계유산인 도시 전체의 회랑(포르티코)"],
+      t: "45분~1시간", tk: "무료 (성당 사진 촬영은 소액 기부)", tip: "볼로냐 회랑은 총 길이가 약 60km라 비가 와도 우산 없이 다닐 수 있습니다." },
+    { id: "quadrilatero", c: "bologna", when: "2/5", ko: "콰드릴라테로", it: "Quadrilatero", kw: ["콰드릴라테로"],
+      p: "마조레 광장 동쪽의 중세 시장 골목입니다. 정육점, 치즈 가게, 생파스타 가게, 와인 바가 빼곡하게 들어서 있는 '이탈리아의 부엌' 볼로냐의 축소판입니다.",
+      see: ["볼로냐가 원조인 모르타델라와 파르미자노 레자노", "가게 창 너머로 손으로 빚는 토르텔리니", "골목 바에서 먹는 살루미 모둠 한 접시"],
+      t: "1시간", tk: "무료 (시식, 구매 별도)", tip: "진공 포장 치즈는 기내용 가방에 넣지 말고 부치는 짐에 넣으세요. 육가공품은 한국 반입이 금지되니 사 가지 마세요." },
+    { id: "archiginnasio", c: "bologna", when: "2/5", ko: "아르키진나시오와 두 탑", it: "Archiginnasio · Due Torri", kw: ["아르키진나시오"],
+      p: "아르키진나시오는 유럽에서 가장 오래된 대학인 볼로냐 대학의 옛 본관(16세기)입니다. 나무로 만든 해부학 극장이 유명합니다. 근처에는 중세 볼로냐를 상징하는 두 탑, 아시넬리(약 97m)와 기울어진 가리센다가 서 있습니다.",
+      see: ["벽과 천장을 덮은 학생 문장 수천 개", "가죽 벗긴 인체 조각이 받치고 있는 해부학 극장 강사석", "아래에서 올려다보는 기울어진 가리센다 탑"],
+      t: "45분", tk: "해부학 극장은 소액 유료", tip: "가리센다 탑의 안전 문제로 2023년부터 두 탑 주변 출입이 통제되고 있습니다. 아시넬리 탑에 오를 수 있는지는 현지에서 확인하세요." },
+
+    { id: "cenacolo", c: "milano", when: "2/6", ko: "최후의 만찬", it: "Cenacolo Vinciano", kw: ["최후의 만찬"],
+      p: "레오나르도 다빈치가 1495~1498년에 산타 마리아 델레 그라치에 수도원 식당 벽에 그린 그림입니다. 프레스코가 아닌 실험적인 기법으로 그려 일찍부터 손상됐고, 여러 차례 복원을 거쳤습니다.",
+      see: ["\"너희 중 하나가 나를 배신할 것이다\"라는 말에 술렁이는 제자들", "예수를 중심으로 한 원근법의 소실점", "맞은편 벽에 그려진 몬토르파노의 〈십자가형〉"],
+      t: "정확히 15분 (소규모 그룹)", tk: "예약 필수. 가장 먼저 매진되는 예약", tip: "20분 전에 도착해 표를 받아야 하고, 늦으면 들어갈 수 없습니다. 사진은 플래시 없이 찍을 수 있습니다." },
+    { id: "sforza", c: "milano", when: "2/6", ko: "스포르체스코 성", it: "Castello Sforzesco", kw: ["스포르체스코"],
+      p: "15세기 밀라노를 다스린 스포르차 가문의 성입니다. 지금은 여러 시립 박물관이 들어 있습니다. 레오나르도 다빈치도 이 가문을 위해 일했습니다.",
+      see: ["미켈란젤로가 죽기 며칠 전까지 다듬은 미완성 조각 〈론다니니의 피에타〉", "레오나르도가 나무 덩굴 천장화를 그린 아세의 방", "성 뒤편으로 이어지는 셈피오네 공원"],
+      t: "1시간~1시간 30분", tk: "성 안뜰은 무료. 박물관은 유료", tip: "M1 Cairoli역에서 바로 앞입니다. 최후의 만찬에서 걸어서 15분입니다." },
+    { id: "brera", c: "milano", when: "2/6", ko: "브레라 지구와 브레라 미술관", it: "Pinacoteca di Brera", kw: ["브레라 지구"],
+      p: "브레라는 자갈길과 화랑, 카페가 모인 밀라노의 예술가 동네입니다. 브레라 미술관에는 북이탈리아 르네상스와 바로크 회화의 걸작이 모여 있습니다.",
+      see: ["만테냐의 〈죽은 그리스도〉 (발끝에서 본 극단적인 원근법)", "라파엘로의 〈성모 마리아의 결혼〉과 카라바조의 〈엠마오의 저녁 식사〉", "하예즈의 〈키스〉"],
+      t: "미술관 1시간 30분, 동네 산책 30분", tk: "미술관은 유료 (월요일 휴관)", tip: "미술관 안에 유리벽 너머로 그림 복원 작업을 볼 수 있는 공간이 있습니다." },
+    { id: "duomomi", c: "milano", when: "2/5 · 2/6", ko: "밀라노 두오모와 옥상", it: "Duomo di Milano", kw: ["두오모 대성당", "두오모 광장과"],
+      p: "1386년에 짓기 시작해 약 600년 만에 완성된 고딕 대성당입니다. 하얀 대리석 첨탑이 100개가 넘고, 가장 높은 첨탑 꼭대기에 밀라노의 수호 성모 '마돈니나' 황금상이 있습니다.",
+      see: ["옥상 테라스에서 첨탑과 조각 사이를 걷는 경험", "거대한 스테인드글라스 창", "날이 맑으면 옥상에서 보이는 알프스"],
+      t: "성당 45분, 옥상 45분", tk: "예약 권장. 옥상은 엘리베이터(비쌈)와 계단(저렴) 가운데 고를 수 있음", tip: "어깨와 무릎을 가리는 옷을 입어야 하고, 보안 검색이 있습니다. 밤에는 광장에서 조명 켜진 정면만 봐도 충분히 인상적입니다." },
+    { id: "galleria", c: "milano", when: "2/5 · 2/6", ko: "갤러리아와 스칼라 극장", it: "Galleria Vittorio Emanuele II · Teatro alla Scala", kw: ["갤러리아", "스칼라"],
+      p: "갤러리아는 1867년에 문을 연 유리 지붕 아케이드로, 두오모 광장과 스칼라 광장을 잇습니다. 스칼라 극장은 1778년에 개관한 세계 최고의 오페라 극장 가운데 하나입니다.",
+      see: ["유리 돔 아래 팔각형 광장과 바닥 모자이크", "바닥의 황소 모자이크 위에서 발뒤꿈치로 한 바퀴 돌기 (행운을 비는 풍습)", "스칼라 극장 박물관에서 들여다보는 공연장 객석"],
+      t: "갤러리아 30분, 스칼라 박물관 45분", tk: "갤러리아는 무료. 스칼라 박물관은 유료", tip: "갤러리아 안 카페는 비싸니 구경만 하세요. 2/6 20:00 〈돈 조반니〉를 보는 날이라면 박물관은 생략해도 됩니다. 공연장 안은 사진 촬영 금지입니다." },
+    { id: "navigli", c: "milano", when: "2/5", ko: "나빌리 운하", it: "Navigli", kw: ["나빌리"],
+      p: "중세부터 밀라노와 강·호수를 이어 물자를 나르던 운하입니다. 지금은 운하를 따라 바와 식당이 늘어서 있어 밀라노의 아페리티보(저녁 전 한잔) 명소입니다.",
+      see: ["해 질 녘 조명이 운하에 비치는 나빌리오 그란데", "운하가 시작되는 넓은 선착장 다르세나", "빨래터 골목(비콜로 데이 라반다이)"],
+      t: "저녁 2~3시간", tk: "아페리티보 음료 한 잔 약 €10~15 (안주 뷔페 포함인 곳이 많음)", tip: "M2 Porta Genova역에서 걸어서 5분입니다. 숙소로 돌아올 때는 M2를 타고 Loreto에서 M1으로 갈아타세요." }
+  ];
+
+  var idx = document.getElementById("g-index");
+  var list = document.getElementById("g-list");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  CITIES.forEach(function (c) {
+    var items = G.filter(function (g) { return g.c === c[0]; });
+    var grp = document.createElement("div");
+    grp.className = "grp";
+    grp.innerHTML = "<b>" + c[1] + "</b><div class=\"links\">" + items.map(function (g) {
+      return "<a href=\"#g-" + g.id + "\">" + esc(g.ko) + "</a>";
+    }).join("") + "</div>";
+    idx.appendChild(grp);
+
+    var sec = document.createElement("section");
+    sec.className = "g-city";
+    sec.innerHTML = "<h2>" + c[1] + "</h2>" + items.map(function (g) {
+      return "<article class=\"g\" id=\"g-" + g.id + "\">" +
+        "<div class=\"g-head\"><h3>" + esc(g.ko) + "</h3><span class=\"it\">" + esc(g.it) + "</span><span class=\"when\">" + esc(g.when) + "</span></div>" +
+        "<p>" + esc(g.p) + "</p>" +
+        "<h4>꼭 볼 것</h4><ul>" + g.see.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+        "<dl><div><dt>소요 시간</dt><dd>" + esc(g.t) + "</dd></div><div><dt>입장</dt><dd>" + esc(g.tk) + "</dd></div><div><dt>현장 팁</dt><dd>" + esc(g.tip) + "</dd></div></dl>" +
+        "<a class=\"back\" href=\"#plan\">← 일정으로 돌아가기</a>" +
+        "</article>";
+    }).join("");
+    list.appendChild(sec);
+  });
+
+  // Link itinerary rows to guide entries
+  document.querySelectorAll(".tl li").forEach(function (li) {
+    var what = li.querySelector(".what");
+    if (!what) return;
+    var text = what.textContent + " ";
+    var hits = [];
+    G.forEach(function (g) {
+      if (hits.indexOf(g) === -1 && g.kw.some(function (k) { return text.indexOf(k) !== -1; })) hits.push(g);
+    });
+    if (!hits.length) return;
+    var row = document.createElement("span");
+    row.className = "more-row";
+    row.innerHTML = hits.map(function (g) {
+      return "<a class=\"more\" href=\"#g-" + g.id + "\">" + (hits.length > 1 ? esc(g.ko) + " " : "") + "자세히 →</a>";
+    }).join("");
+    li.querySelector(".body").appendChild(row);
+  });
+
+  // Two views on one page: itinerary and guide
+  var planY = 0;
+  var inGuide = false;
+  function route() {
+    var h = location.hash;
+    var wantGuide = h === "#guide" || h.indexOf("#g-") === 0;
+    if (wantGuide && !inGuide) planY = window.scrollY;
+    document.body.classList.toggle("guide", wantGuide);
+    if (wantGuide) {
+      var el = h === "#guide" ? null : document.getElementById(h.slice(1));
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    } else if (h === "#plan" || h === "") {
+      if (inGuide) window.scrollTo(0, planY);
+    } else if (inGuide) {
+      var t = document.getElementById(h.slice(1));
+      if (t) t.scrollIntoView();
+    }
+    inGuide = wantGuide;
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
