@@ -1,4 +1,4 @@
-<title>이탈리아 겨울 13박</title>
+<title>달곰가족 이탈리아 겨울 13박</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,9 +137,22 @@ section.ref { display: flex; flex-direction: column; gap: 16px; }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
 
 /* Guide view */
-.guide-view { display: none; }
-body.guide .wrap { display: none; }
-body.guide .guide-view { display: block; }
+.guide-view, .words-view { display: none; }
+body.guide .wrap, body.words .wrap { display: none; }
+body.guide .guide-view, body.words .words-view { display: block; }
+.to-row { display: flex; flex-wrap: wrap; gap: 10px; }
+body.words::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+/* Words view */
+.w-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.w-sec > h2 { border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+.w-sec > p { color: var(--muted); max-width: 70ch; margin: 0; }
+.w-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.w { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.w .it { font-family: var(--f-display); font-weight: 700; font-size: 1.12rem; line-height: 1.25; }
+.w .pr { color: var(--muted); font-size: .82rem; }
+.w .ko { font-weight: 600; }
+.w .nt { font-size: .84rem; color: var(--muted); }
+.w.key { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .to-guide { align-self: flex-start; font-family: var(--f-display); font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 7px 14px; border-radius: 6px; }
 .to-guide:hover, .to-guide:focus-visible { background: var(--ink); color: var(--ground); outline: none; }
 a.more { font-family: var(--f-display); font-weight: 600; font-size: .82rem; text-decoration: none; color: var(--line-b); margin-right: 12px; }
@@ -207,7 +220,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <a class="to-guide" href="#guide">명소 가이드 보기 →</a>
+  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -520,6 +533,18 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   </div>
 </div>
 
+<div class="words-view" id="words">
+  <div class="g-bar"><a href="#plan">← 일정으로</a><span class="label">여행 이탈리아어</span></div>
+  <div class="g-wrap">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">여행 이탈리아어</h1>
+      <p class="lede">운전하면서 표지판에서 마주칠 말과 현장에서 바로 쓸 짧은 표현을 모았습니다. 발음은 한글로 대략 적었고, 굵게 표시한 강세 음절을 세게 읽으면 됩니다. <b>테두리가 강조된 카드</b>는 모르면 벌금이나 손해로 이어지는 말입니다. 돌로미티(남티롤)에서는 표지판에 독일어가 함께 쓰여 있습니다.</p>
+    </div>
+    <nav class="g-index" id="w-index" aria-label="분류"></nav>
+    <div id="w-list" style="display:flex;flex-direction:column;gap:44px"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   var CITIES = [
@@ -736,24 +761,161 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     li.querySelector(".body").appendChild(row);
   });
 
-  // Two views on one page: itinerary and guide
+  // Travel Italian
+  // [italian, pronunciation (<b> = stress), meaning, note, key?]
+  var W = [
+    { id: "road", t: "도로 표지판", d: "고속도로와 국도에서 가장 자주 보는 말입니다. 고속도로 표지판은 초록색, 일반 국도는 파란색입니다.", w: [
+      ["Autostrada", "아우토스뜨<b>라</b>다", "고속도로", "초록색 표지판"],
+      ["Uscita", "우<b>쉬</b>따", "출구", "고속도로 출구, 건물 출구 모두"],
+      ["Entrata · Ingresso", "엔뜨<b>라</b>따 · 인그<b>레</b>쏘", "입구", ""],
+      ["Alt · Stop", "알뜨 · 스톱", "멈춤", "요금소, 검문소 앞"],
+      ["Dare precedenza", "<b>다</b>레 쁘레체<b>덴</b>짜", "양보", "역삼각형 표지"],
+      ["Senso unico", "<b>센</b>소 <b>우</b>니꼬", "일방통행", ""],
+      ["Divieto di accesso", "디<b>비에</b>또 디 아<b>체</b>쏘", "진입 금지", "", 1],
+      ["Tutte le direzioni", "<b>뚜</b>떼 레 디레찌<b>오</b>니", "모든 방향", "어디로 갈지 모를 때 따라가는 표지"],
+      ["Centro", "<b>첸</b>뜨로", "시내 중심", "따라가면 ZTL로 들어가기 쉬우니 주의", 1],
+      ["Lavori in corso", "라<b>보</b>리 인 <b>꼬</b>르소", "공사 중", ""],
+      ["Deviazione", "데비아찌<b>오</b>네", "우회로", ""],
+      ["Rallentare", "랄렌<b>따</b>레", "속도를 줄이시오", ""],
+      ["Coda · Incidente", "<b>꼬</b>다 · 인치<b>덴</b>떼", "정체 · 사고", "고속도로 전광판"],
+      ["Controllo elettronico della velocità", "꼰<b>뜨롤</b>로 엘레뜨<b>로</b>니꼬 ...", "과속 단속", "Tutor는 구간 평균속도 단속", 1]
+    ]},
+    { id: "toll", t: "통행료 · 요금소", d: "출구 요금소에서는 차선 색을 보고 고릅니다.", w: [
+      ["Casello", "까<b>젤</b>로", "요금소", ""],
+      ["Pedaggio", "뻬<b>다</b>쬬", "통행료", ""],
+      ["Biglietto", "빌<b>리에</b>또", "통행권 · 표", "진입할 때 뽑아 끝까지 보관"],
+      ["Carte", "<b>까</b>르떼", "카드 전용 차선", "파란 표지판"],
+      ["Contanti", "꼰<b>딴</b>띠", "현금", "흰 표지판(손·지폐 그림)은 현금과 카드"],
+      ["Telepass", "<b>뗄</b>레빠쓰", "하이패스 전용", "단말기 없으면 들어가지 마세요", 1],
+      ["Assistenza", "아씨스<b>뗀</b>짜", "도움 버튼", "결제가 안 될 때 누릅니다"]
+    ]},
+    { id: "ztl", t: "ZTL · 주차", d: "도심 진입 제한구역(ZTL)과 주차 표지는 벌금과 바로 연결됩니다.", w: [
+      ["Zona Traffico Limitato (ZTL)", "<b>조</b>나 <b>뜨라</b>피꼬 리미<b>따</b>또", "차량 진입 제한구역", "허가 없이 들어가면 카메라로 단속", 1],
+      ["Varco attivo", "<b>바</b>르꼬 아<b>띠</b>보", "단속 중", "전광판에 이 말이 보이면 절대 들어가지 마세요", 1],
+      ["Varco non attivo", "<b>바</b>르꼬 논 아<b>띠</b>보", "단속 안 함", "그래도 렌터카는 들어가지 않는 게 안전"],
+      ["Parcheggio", "빠르<b>께</b>쬬", "주차장", "P 표지"],
+      ["Strisce blu", "스뜨<b>리</b>셰 <b>블</b>루", "파란 선: 유료 주차", "주차기나 EasyPark 앱으로 결제"],
+      ["Strisce gialle", "스뜨<b>리</b>셰 <b>잘</b>레", "노란 선: 주민·장애인 전용", "세우면 안 됩니다", 1],
+      ["Sosta vietata", "<b>소</b>스따 비에<b>따</b>따", "주차 금지", "", 1],
+      ["Rimozione forzata", "리모찌<b>오</b>네 포르<b>짜</b>따", "견인 지역", "", 1],
+      ["Parchimetro", "빠르<b>끼</b>메뜨로", "주차 요금기", "번호판(targa)을 입력하는 기계가 많습니다"],
+      ["Targa", "<b>따</b>르가", "번호판", ""]
+    ]},
+    { id: "fuel", t: "주유 · 렌터카", d: "셀프와 유인 주유기의 값이 다르고, 경유와 휘발유를 혼동하면 큰 비용이 듭니다.", w: [
+      ["Benzina (senza piombo)", "벤<b>지</b>나 (<b>센</b>자 삐<b>옴</b>보)", "휘발유 (무연)", "초록색 노즐이 보통 휘발유"],
+      ["Gasolio · Diesel", "가<b>졸</b>리오 · <b>디</b>젤", "경유", "렌터카 연료 종류를 꼭 확인하세요", 1],
+      ["Self (Fai da te)", "셀프 (<b>파</b>이 다 <b>떼</b>)", "셀프 주유", "더 쌉니다"],
+      ["Servito", "세르<b>비</b>또", "직원 주유", "리터당 더 비쌉니다"],
+      ["Il pieno, per favore", "일 삐<b>에</b>노, 뻬르 파<b>보</b>레", "가득 채워 주세요", ""],
+      ["Area di servizio", "<b>아</b>레아 디 세르<b>비</b>찌오", "휴게소", "Autogrill이 대표 체인"],
+      ["Catene obbligatorie", "까<b>떼</b>네 오블리가<b>또</b>리에", "체인 의무", "겨울 산길 표지", 1],
+      ["Pneumatici invernali", "쁘네우<b>마</b>띠치 인베르<b>날</b>리", "겨울 타이어", ""],
+      ["Strada chiusa · Passo chiuso", "스뜨<b>라</b>다 끼<b>우</b>자 · <b>빠</b>쏘 끼<b>우</b>조", "도로 통제 · 고개 통제", "눈 오는 날 돌로미티 고개"],
+      ["Riconsegna auto", "리꼰<b>세</b>냐 <b>아</b>우또", "렌터카 반납", "공항 표지"]
+    ]},
+    { id: "transit", t: "역 · 대중교통", d: "기차역, 지하철, 수상버스에서 쓰는 말입니다.", w: [
+      ["Binario", "비<b>나</b>리오", "승강장 (몇 번 선)", ""],
+      ["Partenze · Arrivi", "빠르<b>뗀</b>쩨 · 아<b>리</b>비", "출발 · 도착", "전광판"],
+      ["Biglietteria", "빌리에떼<b>리</b>아", "매표소", ""],
+      ["Convalidare · Obliterare", "꼰발리<b>다</b>레 · 오블리떼<b>라</b>레", "개시하다 (펀칭)", "종이표는 타기 전에 꼭 개시", 1],
+      ["Fermata", "페르<b>마</b>따", "정류장", "Fermata a richiesta는 벨을 눌러야 서는 곳"],
+      ["Ritardo", "리<b>따</b>르도", "지연", ""],
+      ["Soppresso", "소쁘<b>레</b>쏘", "운행 취소", ""],
+      ["Sciopero", "<b>쇼</b>뻬로", "파업", "이탈리아는 교통 파업이 잦습니다. 뉴스에 이 말이 보이면 일정 확인", 1],
+      ["Uscita di sicurezza", "우<b>쉬</b>따 디 시꾸<b>레</b>짜", "비상구", ""]
+    ]},
+    { id: "sight", t: "명소 · 가게 표지", d: "입구와 매표소에서 보는 말입니다.", w: [
+      ["Aperto · Chiuso", "아<b>뻬</b>르또 · 끼<b>우</b>조", "영업 중 · 닫음", "Chiuso il lunedì = 월요일 휴무"],
+      ["Spingere · Tirare", "스<b>삔</b>제레 · 띠<b>라</b>레", "미시오 · 당기시오", "문에 붙어 있습니다"],
+      ["Orario", "오<b>라</b>리오", "운영 시간", ""],
+      ["Intero · Ridotto · Gratuito", "인<b>떼</b>로 · 리<b>도</b>또 · 그라<b>뚜</b>이또", "일반 · 할인 · 무료", "18세 미만은 국립 명소 무료"],
+      ["Prenotazione", "쁘레노따찌<b>오</b>네", "예약", ""],
+      ["Guardaroba", "과르다<b>로</b>바", "물품 보관소", "보르게세, 스칼라에서 필수"],
+      ["Vietato fotografare", "비에<b>따</b>또 포또그라<b>파</b>레", "사진 촬영 금지", "최후의 만찬, 스칼라 극장 안"],
+      ["Bagno · Toilette", "<b>바</b>뇨 · 뚜알<b>렛</b>", "화장실", "Uomini(남) · Donne(여)"],
+      ["Saldi", "<b>살</b>디", "할인 판매", "1~2월은 겨울 세일 기간"]
+    ]},
+    { id: "food", t: "식당 · 카페", d: "주문과 계산 때 쓰는 말입니다.", w: [
+      ["Un tavolo per quattro, per favore", "운 <b>따</b>볼로 뻬르 <b>꽈</b>뜨로, 뻬르 파<b>보</b>레", "4명 자리 부탁해요", ""],
+      ["Ho una prenotazione", "오 <b>우</b>나 쁘레노따찌<b>오</b>네", "예약했어요", ""],
+      ["Il conto, per favore", "일 <b>꼰</b>또, 뻬르 파<b>보</b>레", "계산서 주세요", "직접 요청해야 가져다줍니다"],
+      ["Coperto", "꼬<b>뻬</b>르또", "자릿세", "1인당 몇 유로, 정상 요금입니다"],
+      ["Servizio incluso", "세르<b>비</b>찌오 인<b>끌</b>루조", "봉사료 포함", "포함이면 팁은 안 줘도 됩니다"],
+      ["Acqua naturale · frizzante", "<b>아</b>꽈 나뚜<b>랄</b>레 · 프리<b>짠</b>떼", "생수 · 탄산수", ""],
+      ["Vino della casa", "<b>비</b>노 델라 <b>까</b>자", "하우스 와인", ""],
+      ["Al banco · Al tavolo", "알 <b>반</b>꼬 · 알 <b>따</b>볼로", "서서 · 앉아서", "카페는 앉으면 값이 더 비쌉니다"],
+      ["Sono allergico a ...", "<b>소</b>노 알<b>레</b>르지꼬 아 ...", "…에 알레르기가 있어요", "여성은 allergica(알레르지까)"]
+    ]},
+    { id: "ski", t: "스키장", d: "알타 바디아는 이탈리아어, 독일어, 라딘어를 함께 씁니다.", w: [
+      ["Skipass", "스키빠쓰", "리프트권", ""],
+      ["Cabinovia · Funivia", "까비노<b>비</b>아 · 푸니<b>비</b>아", "곤돌라 · 케이블카", ""],
+      ["Seggiovia · Skilift", "세쬬<b>비</b>아 · 스키리프트", "체어리프트 · T바", ""],
+      ["Pista", "<b>삐</b>스따", "슬로프", "파랑(초급) · 빨강(중급) · 검정(상급)"],
+      ["Chiuso per vento", "끼<b>우</b>조 뻬르 <b>벤</b>또", "강풍으로 운행 중지", "라가주오이 케이블카에서 자주 보는 말"],
+      ["Noleggio · Deposito sci", "놀<b>레</b>쬬 · 데<b>뽀</b>지또 <b>시</b>", "장비 대여 · 스키 보관소", ""],
+      ["Scarponi", "스까르<b>뽀</b>니", "스키화", ""],
+      ["Rifugio", "리<b>푸</b>조", "산장 (식당)", ""],
+      ["Ultima corsa", "<b>울</b>띠마 <b>꼬</b>르사", "마지막 운행", "셀라론다 중 꼭 확인", 1]
+    ]},
+    { id: "basic", t: "기본 표현", d: "이 정도만 알아도 대부분 통합니다.", w: [
+      ["Buongiorno · Buonasera", "부온<b>조</b>르노 · 부오나<b>세</b>라", "안녕하세요 (낮 · 저녁)", "가게에 들어갈 때 먼저 인사하세요"],
+      ["Grazie · Prego", "<b>그라</b>찌에 · <b>쁘레</b>고", "고맙습니다 · 천만에요", "Prego는 \"들어오세요\", \"무엇을 드릴까요\"의 뜻도 있습니다"],
+      ["Per favore", "뻬르 파<b>보</b>레", "부탁합니다", ""],
+      ["Mi scusi · Permesso", "미 스<b>꾸</b>지 · 뻬르<b>메</b>쏘", "실례합니다 · 지나갈게요", ""],
+      ["Parla inglese?", "<b>빠</b>를라 잉<b>글레</b>제?", "영어 하세요?", ""],
+      ["Quanto costa?", "<b>꽌</b>또 <b>꼬</b>스따?", "얼마예요?", ""],
+      ["Dov'è ...?", "도<b>베</b> ...?", "…는 어디예요?", "Dov'è il bagno? = 화장실이 어디예요?"],
+      ["Non capisco", "논 까<b>삐</b>스꼬", "이해 못 했어요", ""]
+    ]},
+    { id: "sos", t: "긴급", d: "유럽 공통 긴급 번호는 112입니다.", w: [
+      ["112", "", "긴급 전화 (경찰·구급·소방)", "영어 상담 가능", 1],
+      ["Aiuto!", "아이<b>우</b>또!", "도와주세요!", "", 1],
+      ["Pronto soccorso", "<b>쁘론</b>또 소<b>꼬</b>르소", "응급실", ""],
+      ["Farmacia", "파르마<b>치</b>아", "약국", "초록 십자가 간판"],
+      ["Ho bisogno di un medico", "오 비<b>조</b>뇨 디 운 <b>메</b>디꼬", "의사가 필요해요", ""],
+      ["Mi hanno rubato ...", "미 <b>안</b>노 루<b>바</b>또 ...", "…를 도난당했어요", "경찰 신고서(denuncia)는 보험 청구에 필요"],
+      ["Constatazione amichevole", "꼰스따따찌<b>오</b>네 아미<b>께</b>볼레", "사고 합의서", "가벼운 접촉 사고 때 렌터카 서류함에 있는 양식"]
+    ]}
+  ];
+  var wIdx = document.getElementById("w-index");
+  var wList = document.getElementById("w-list");
+  wIdx.innerHTML = '<div class="grp"><b>분류</b><div class="links">' + W.map(function (s) {
+    return '<a href="#w-' + s.id + '">' + s.t + '</a>';
+  }).join("") + '</div></div>';
+  wList.innerHTML = W.map(function (s) {
+    return '<section class="w-sec" id="w-' + s.id + '"><h2>' + s.t + '</h2><p>' + s.d + '</p><div class="w-list">' +
+      s.w.map(function (x) {
+        return '<div class="w' + (x[4] ? ' key' : '') + '"><span class="it" lang="it">' + x[0] + '</span>' +
+          (x[1] ? '<span class="pr">' + x[1] + '</span>' : '') +
+          '<span class="ko">' + x[2] + '</span>' +
+          (x[3] ? '<span class="nt">' + x[3] + '</span>' : '') + '</div>';
+      }).join("") + '</div></section>';
+  }).join("");
+
+  // Three views on one page: itinerary, guide, words
   var planY = 0;
-  var inGuide = false;
+  var inView = null;
+  function viewOf(h) {
+    if (h === "#guide" || h.indexOf("#g-") === 0) return "guide";
+    if (h === "#words" || h.indexOf("#w-") === 0) return "words";
+    return null;
+  }
   function route() {
     var h = location.hash;
-    var wantGuide = h === "#guide" || h.indexOf("#g-") === 0;
-    if (wantGuide && !inGuide) planY = window.scrollY;
-    document.body.classList.toggle("guide", wantGuide);
-    if (wantGuide) {
-      var el = h === "#guide" ? null : document.getElementById(h.slice(1));
+    var want = viewOf(h);
+    if (want && !inView) planY = window.scrollY;
+    document.body.classList.toggle("guide", want === "guide");
+    document.body.classList.toggle("words", want === "words");
+    if (want) {
+      var el = (h === "#guide" || h === "#words") ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
-      if (inGuide) window.scrollTo(0, planY);
-    } else if (inGuide) {
+      if (inView) window.scrollTo(0, planY);
+    } else if (inView) {
       var t = document.getElementById(h.slice(1));
       if (t) t.scrollIntoView();
     }
-    inGuide = wantGuide;
+    inView = want;
   }
   window.addEventListener("hashchange", route);
   route();
