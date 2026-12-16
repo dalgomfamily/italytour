@@ -1,0 +1,153 @@
+﻿{
+    "sella":  [
+                  {
+                      "f":  "img/sella-1.jpg",
+                      "file":  "Schilder_der_Sellaronda.JPG",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Schilder_der_Sellaronda.JPG",
+                      "artist":  "User:A,Ocram",
+                      "lic":  "Public domain",
+                      "w":  800,
+                      "h":  533
+                  },
+                  {
+                      "f":  "img/sella-2.jpg",
+                      "file":  "Sella_group_-_View_from_West.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Sella_group_-_View_from_West.jpg",
+                      "artist":  "H. Zell",
+                      "lic":  "CC BY-SA 3.0",
+                      "w":  800,
+                      "h":  281
+                  }
+              ],
+    "lagazuoi":  [
+                     {
+                         "f":  "img/lagazuoi-1.jpg",
+                         "file":  "Lagazuoi_cable_car_2.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Lagazuoi_cable_car_2.jpg",
+                         "artist":  "kallerna",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  578
+                     },
+                     {
+                         "f":  "img/lagazuoi-2.jpg",
+                         "file":  "Lagazuoi_cable_car_1.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Lagazuoi_cable_car_1.jpg",
+                         "artist":  "kallerna",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  600
+                     }
+                 ],
+    "canal":  [
+
+              ],
+    "rialto":  [
+
+               ],
+    "sanmarco":  [
+
+                 ],
+    "ducale":  [
+
+               ],
+    "burano":  [
+
+               ],
+    "bacaro":  [
+
+               ],
+    "campo":  [
+
+              ],
+    "duomosiena":  [
+
+                   ],
+    "orcia":  [
+
+              ],
+    "pienza":  [
+
+               ],
+    "montepulciano":  [
+
+                      ],
+    "colosseo":  [
+
+                 ],
+    "foro":  [
+
+             ],
+    "campidoglio":  [
+
+                    ],
+    "vittoriano":  [
+
+                   ],
+    "vaticani":  [
+
+                 ],
+    "sanpietro":  [
+
+                  ],
+    "angelo":  [
+
+               ],
+    "navona":  [
+
+               ],
+    "pantheon":  [
+
+                 ],
+    "trevi":  [
+
+              ],
+    "borghese":  [
+
+                 ],
+    "pincio":  [
+
+               ],
+    "spagna":  [
+
+               ],
+    "sanluigi":  [
+
+                 ],
+    "ghetto":  [
+
+               ],
+    "trastevere":  [
+
+                   ],
+    "appia":  [
+
+              ],
+    "maggiore":  [
+
+                 ],
+    "quadrilatero":  [
+
+                     ],
+    "archiginnasio":  [
+
+                      ],
+    "cenacolo":  [
+
+                 ],
+    "sforza":  [
+
+               ],
+    "brera":  [
+
+              ],
+    "duomomi":  [
+
+                ],
+    "galleria":  [
+
+                 ],
+    "navigli":  [
+
+                ]
+}

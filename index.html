@@ -272,6 +272,11 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 .g:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .g-head h3 { font-size: 1.3rem; }
+.g-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.g-ph figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.g-ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tint); display: block; }
+.g-ph figcaption { font-size: .68rem; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.g-ph figcaption a { color: inherit; }
 .g-head .it { color: var(--muted); font-family: var(--f-display); font-style: italic; }
 .g-head .when { margin-left: auto; font-family: var(--f-display); font-weight: 700; color: var(--accent); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .g p { max-width: 70ch; }
@@ -1024,6 +1029,18 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   var list = document.getElementById("g-list");
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // Photos: Wikimedia Commons, resized to 800px. [file, artist, licence, commons page, w, h]
+  var PHOTOS = {/*PHOTOS*/};
+  function attr(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function photosHTML(g) {
+    var ph = PHOTOS[g.id];
+    if (!ph || !ph.length) return "";
+    return "<div class=\"g-ph\">" + ph.map(function (x, i) {
+      return "<figure><img src=\"" + x[0] + "\" width=\"" + x[4] + "\" height=\"" + x[5] + "\" loading=\"lazy\" decoding=\"async\" alt=\"" + attr(g.ko + " 사진 " + (i + 1)) + "\">" +
+        "<figcaption>사진: " + attr(x[1] || "작자 미상") + " · " + attr(x[2] || "") + " · <a href=\"" + attr(x[3]) + "\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a></figcaption></figure>";
+    }).join("") + "</div>";
+  }
+
   CITIES.forEach(function (c) {
     var items = G.filter(function (g) { return g.c === c[0]; });
     var grp = document.createElement("div");
@@ -1038,6 +1055,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     sec.innerHTML = "<h2>" + c[1] + "</h2>" + items.map(function (g) {
       return "<article class=\"g\" id=\"g-" + g.id + "\">" +
         "<div class=\"g-head\"><h3>" + esc(g.ko) + "</h3><span class=\"it\">" + esc(g.it) + "</span><span class=\"when\">" + esc(g.when) + "</span></div>" +
+        photosHTML(g) +
         "<p>" + esc(g.p) + "</p>" +
         "<h4>꼭 볼 것</h4><ul>" + g.see.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
         "<dl><div><dt>소요 시간</dt><dd>" + esc(g.t) + "</dd></div><div><dt>입장</dt><dd>" + esc(g.tk) + "</dd></div><div><dt>현장 팁</dt><dd>" + esc(g.tip) + "</dd></div></dl>" +
