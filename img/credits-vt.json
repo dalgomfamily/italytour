@@ -1,0 +1,173 @@
+﻿{
+    "pigna":  {
+                  "f":  "img/vt-pigna.jpg",
+                  "file":  "Cortile_della_Pigna_pine_cone_2.jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_pine_cone_2.jpg",
+                  "artist":  "Wknight94",
+                  "lic":  "CC BY-SA 3.0",
+                  "w":  800,
+                  "h":  1067
+              },
+    "apollo":  {
+                   "f":  "img/vt-apollo.jpg",
+                   "file":  "Apollo_del_Belvedere.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Apollo_del_Belvedere.jpg",
+                   "artist":  "Livioandronico2013",
+                   "lic":  "CC BY-SA 4.0",
+                   "w":  800,
+                   "h":  1298
+               },
+    "torso":  {
+                  "f":  "img/vt-torso.jpg",
+                  "file":  "Torso_del_belvedere,_forse_aiace_telamonio_che_medita_suicidio,_I_sec._ac._di_apollonios,_forse_da_bronzo_greco_del_200-150_ac._ca_01.JPG",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Torso_del_belvedere,_forse_aiace_telamonio_che_medita_suicidio,_I_sec._ac._di_apollonios,_forse_da_bronzo_greco_del_200-150_ac._ca_01.JPG",
+                  "artist":  "Sailko",
+                  "lic":  "CC BY-SA 3.0",
+                  "w":  800,
+                  "h":  1392
+              },
+    "carte":  {
+                  "f":  "img/vt-carte.jpg",
+                  "file":  "Gallery_of_Maps_Ceiling_(15589784546).jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Gallery_of_Maps_Ceiling_(15589784546).jpg",
+                  "artist":  "daryl_mitchell from Saskatoon, Saskatchewan, Canada",
+                  "lic":  "CC BY-SA 2.0",
+                  "w":  800,
+                  "h":  1067
+              },
+    "atene":  {
+                  "f":  "img/vt-atene.jpg",
+                  "file":  "\"The_School_of_Athens\"_by_Raffaello_Sanzio_da_Urbino.jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+                  "artist":  "Raphael",
+                  "lic":  "Public domain",
+                  "w":  800,
+                  "h":  621
+              },
+    "disputa":  {
+                    "f":  "img/vt-disputa.jpg",
+                    "file":  "Disputa_del_Sacramento_(Rafael).jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Disputa_del_Sacramento_(Rafael).jpg",
+                    "artist":  "Raphael",
+                    "lic":  "Public domain",
+                    "w":  800,
+                    "h":  577
+                },
+    "adamo":  {
+                  "f":  "img/vt-adamo.jpg",
+                  "file":  "Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+                  "artist":  "Michelangelo",
+                  "lic":  "Public domain",
+                  "w":  800,
+                  "h":  363
+              },
+    "giudizio":  {
+                     "f":  "img/vt-giudizio.jpg",
+                     "file":  "Last_Judgement_(Michelangelo).jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg",
+                     "artist":  "Michelangelo",
+                     "lic":  "Public domain",
+                     "w":  800,
+                     "h":  881
+                 },
+    "chiavi":  {
+                   "f":  "img/vt-chiavi.jpg",
+                   "file":  "Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+                   "artist":  "Pietro Perugino",
+                   "lic":  "Public domain",
+                   "w":  800,
+                   "h":  482
+               },
+    "trasfig":  {
+                    "f":  "img/vt-trasfig.jpg",
+                    "file":  "Transfiguration_Raphael.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
+                    "artist":  "Raphael",
+                    "lic":  "Public domain",
+                    "w":  800,
+                    "h":  1206
+                },
+    "girolamo":  {
+                     "f":  "img/vt-girolamo.jpg",
+                     "file":  "Leonardo_da_Vinci_—_Jerome.jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_%E2%80%94_Jerome.jpg",
+                     "artist":  "Gleb Simonov",
+                     "lic":  "CC0",
+                     "w":  800,
+                     "h":  1128
+                 },
+    "deposizione":  {
+                        "f":  "img/vt-deposizione.jpg",
+                        "file":  "The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+                        "artist":  "Caravaggio",
+                        "lic":  "Public domain",
+                        "w":  800,
+                        "h":  1188
+                    },
+    "sfera":  {
+                  "f":  "img/vt-sfera.jpg",
+                  "file":  "Cortile_della_Pigna,_Vatican_Museums.jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna,_Vatican_Museums.jpg",
+                  "artist":  "Wilfredo Rodríguez (Wilfredor)",
+                  "lic":  "CC0",
+                  "w":  800,
+                  "h":  533
+              },
+    "laocoon":  {
+                    "f":  "img/vt-laocoon.jpg",
+                    "file":  "Laocoön_and_his_sons_group.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",
+                    "artist":  "Wilfredo Rodríguez (Wilfredor)",
+                    "lic":  "CC0",
+                    "w":  800,
+                    "h":  869
+                },
+    "rotonda":  {
+                    "f":  "img/vt-rotonda.jpg",
+                    "file":  "Catino_in_porfido_rosso,_Sala_Rotonda,_Musei_Vaticani_-_panoramio.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Catino_in_porfido_rosso,_Sala_Rotonda,_Musei_Vaticani_-_panoramio.jpg",
+                    "artist":  "Fabio Poggi",
+                    "lic":  "CC BY 3.0",
+                    "w":  800,
+                    "h":  533
+                },
+    "helena":  {
+                   "f":  "img/vt-helena.jpg",
+                   "file":  "Sarcophagus_of_Helena_in_Vatikan.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Helena_in_Vatikan.jpg",
+                   "artist":  "Burkhard Mücke",
+                   "lic":  "CC BY-SA 4.0",
+                   "w":  800,
+                   "h":  533
+               },
+    "liberazione":  {
+                        "f":  "img/vt-liberazione.jpg",
+                        "file":  "Raphael_-_Deliverance_of_Saint_Peter.jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",
+                        "artist":  "Raphael",
+                        "lic":  "Public domain",
+                        "w":  800,
+                        "h":  600
+                    },
+    "candelabri":  {
+                       "f":  "img/vt-candelabri.jpg",
+                       "file":  "0_Galerie_des_Candélabres_-_Musées_du_Vatican_(1).JPG",
+                       "page":  "https://commons.wikimedia.org/wiki/File:0_Galerie_des_Cand%C3%A9labres_-_Mus%C3%A9es_du_Vatican_(1).JPG",
+                       "artist":  "Jean-Pol GRANDMONT",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  1187
+                   },
+    "arazzi":  {
+                   "f":  "img/vt-arazzi.jpg",
+                   "file":  "Musées_du_Vatican_-_Galerie_des_tapisseries_-_La_résurrection_du_Christ.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Mus%C3%A9es_du_Vatican_-_Galerie_des_tapisseries_-_La_r%C3%A9surrection_du_Christ.jpg",
+                   "artist":  "Gzen92",
+                   "lic":  "CC BY-SA 4.0",
+                   "w":  800,
+                   "h":  600
+               }
+}

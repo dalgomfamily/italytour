@@ -250,6 +250,10 @@ body.vatican::before { content: ""; position: fixed; inset: 0 0 auto; height: en
 .vt-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .vt-w .g { padding: 14px 16px; gap: 6px; }
 .vt-w h3 { font-size: 1.05rem; }
+.vt-ph { margin: 0 0 4px; display: flex; flex-direction: column; gap: 4px; }
+.vt-ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--tint); border-radius: 6px; display: block; }
+.vt-ph figcaption { font-size: .68rem; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.vt-ph figcaption a { color: inherit; }
 .vt-w .it { color: var(--muted); font-family: var(--f-display); font-style: italic; font-size: .85rem; }
 .vt-w .loc { font-size: .86rem; font-weight: 600; color: var(--accent); }
 .vt-w p { margin: 0; font-size: .9rem; }
@@ -1668,6 +1672,30 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     ],
     notes: ["단체 통로를 쓸 수 있는지는 투어 상품과 당일 운영에 따라 달라집니다. 예약 확인서나 가이드에게 미리 확인하세요.", "박물관을 한 번 나가면 다시 들어갈 수 없습니다.", "시스티나 예배당 안에서는 사진·영상 촬영이 금지되고 경비원이 조용히 하라고 자주 말합니다.", "물병은 가지고 들어갈 수 있습니다. 큰 배낭, 우산, 삼각대는 보관소에 맡겨야 합니다."],
     foot: "시간은 예상치이며 가이드 동선에 따라 달라집니다. 방 이름과 작품 위치는 2026년 기준이며 전시가 바뀔 수 있습니다." };
+  var VTPH = {
+    pigna:["img/vt-pigna.jpg","Wknight94","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_pine_cone_2.jpg",800,1067],
+    apollo:["img/vt-apollo.jpg","Livioandronico2013","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Apollo_del_Belvedere.jpg",800,1298],
+    torso:["img/vt-torso.jpg","Sailko","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Torso_del_belvedere,_forse_aiace_telamonio_che_medita_suicidio,_I_sec._ac._di_apollonios,_forse_da_bronzo_greco_del_200-150_ac._ca_01.JPG",800,1392],
+    carte:["img/vt-carte.jpg","daryl_mitchell from Saskatoon, Saskatchewan, Canada","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Gallery_of_Maps_Ceiling_(15589784546).jpg",800,1067],
+    atene:["img/vt-atene.jpg","Raphael","Public domain","https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",800,621],
+    disputa:["img/vt-disputa.jpg","Raphael","Public domain","https://commons.wikimedia.org/wiki/File:Disputa_del_Sacramento_(Rafael).jpg",800,577],
+    adamo:["img/vt-adamo.jpg","Michelangelo","Public domain","https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",800,363],
+    giudizio:["img/vt-giudizio.jpg","Michelangelo","Public domain","https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg",800,881],
+    chiavi:["img/vt-chiavi.jpg","Pietro Perugino","Public domain","https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",800,482],
+    trasfig:["img/vt-trasfig.jpg","Raphael","Public domain","https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",800,1206],
+    girolamo:["img/vt-girolamo.jpg","Gleb Simonov","CC0","https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_%E2%80%94_Jerome.jpg",800,1128],
+    deposizione:["img/vt-deposizione.jpg","Caravaggio","Public domain","https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",800,1188],
+    sfera:["img/vt-sfera.jpg","Wilfredo Rodríguez (Wilfredor)","CC0","https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna,_Vatican_Museums.jpg",800,533],
+    laocoon:["img/vt-laocoon.jpg","Wilfredo Rodríguez (Wilfredor)","CC0","https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",800,869],
+    rotonda:["img/vt-rotonda.jpg","Fabio Poggi","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Catino_in_porfido_rosso,_Sala_Rotonda,_Musei_Vaticani_-_panoramio.jpg",800,533],
+    helena:["img/vt-helena.jpg","Burkhard Mücke","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Helena_in_Vatikan.jpg",800,533],
+    liberazione:["img/vt-liberazione.jpg","Raphael","Public domain","https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",800,600],
+    candelabri:["img/vt-candelabri.jpg","Jean-Pol GRANDMONT","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:0_Galerie_des_Cand%C3%A9labres_-_Mus%C3%A9es_du_Vatican_(1).JPG",800,1187],
+    arazzi:["img/vt-arazzi.jpg","Gzen92","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Mus%C3%A9es_du_Vatican_-_Galerie_des_tapisseries_-_La_r%C3%A9surrection_du_Christ.jpg",800,600]
+  };
+  var VTK = { "솔방울": "pigna", "구 안의 구": "sfera", "라오콘 군상": "laocoon", "벨베데레의 아폴론": "apollo", "벨베데레 토르소": "torso", "반암 욕조": "rotonda", "성 헬레나의 석관": "helena",
+    "촛대의 갤러리": "candelabri", "〈그리스도의 부활〉 태피스트리": "arazzi", "지도의 회랑": "carte", "아테네 학당": "atene", "성체 논의": "disputa", "감옥에서 풀려나는 성 베드로": "liberazione",
+    "천장화 · 아담의 창조": "adamo", "최후의 심판": "giudizio", "성 베드로에게 열쇠를 주는 그리스도": "chiavi", "그리스도의 변용": "trasfig", "광야의 성 히에로니무스": "girolamo", "그리스도의 매장": "deposizione" };
   function renderMuseum(D) {
     var h = '<div class="g-bar"><a href="' + D.back + '">← 로마 동선</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
       '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
@@ -1685,7 +1713,8 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     D.secs.forEach(function (s) {
       h += '<section class="vt-sec" id="' + s.id + '"><h2><span class="n' + (s.alt ? ' x' : '') + '">' + s.n + '</span>' + s.t + '</h2><p>' + s.it + ' · ' + s.d + '</p>';
       if (s.w.length) h += '<div class="vt-w">' + s.w.map(function (w) {
-        return '<article class="g"><h3>' + w[0] + '</h3><span class="it">' + w[1] + '</span><span class="loc">위치: ' + w[2] + '</span><p>' + w[3] + '</p></article>';
+        var x = VTPH[VTK[w[0]]], fig = x ? '<figure class="vt-ph"><img src="' + x[0] + '" width="' + x[4] + '" height="' + x[5] + '" loading="lazy" decoding="async" alt="' + attr(w[0]) + '"><figcaption>사진: ' + attr(x[1] || "작자 미상") + ' · ' + attr(x[2]) + ' · <a href="' + attr(x[3]) + '" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>' : '';
+        return '<article class="g">' + fig + '<h3>' + w[0] + '</h3><span class="it">' + w[1] + '</span><span class="loc">위치: ' + w[2] + '</span><p>' + w[3] + '</p></article>';
       }).join("") + '</div>';
       h += '</section>';
     });
