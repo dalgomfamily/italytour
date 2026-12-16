@@ -40,114 +40,743 @@
                      }
                  ],
     "canal":  [
-
+                  {
+                      "f":  "img/canal-1.jpg",
+                      "file":  "View_of_the_Grand_Canal_from_Rialto_to_Ca\u0027Foscari.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg",
+                      "artist":  "Didier Descouens",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  438
+                  },
+                  {
+                      "f":  "img/canal-2.jpg",
+                      "file":  "1_venice_grand_canal_rialto_bridge_2012.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:1_venice_grand_canal_rialto_bridge_2012.jpg",
+                      "artist":  "chensiyuan",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  534
+                  }
               ],
     "rialto":  [
-
+                   {
+                       "f":  "img/rialto-1.jpg",
+                       "file":  "Rialto_2025_4.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg",
+                       "artist":  "kallerna",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  533
+                   },
+                   {
+                       "f":  "img/rialto-2.jpg",
+                       "file":  "Ponte_di_Rialto_Venice_1.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg",
+                       "artist":  "kallerna",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  531
+                   }
                ],
     "sanmarco":  [
-
+                     {
+                         "f":  "img/sanmarco-1.jpg",
+                         "file":  "Venezia_Basilica_di_San_Marco_Fassade_2.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Venezia_Basilica_di_San_Marco_Fassade_2.jpg",
+                         "artist":  "Zairon",
+                         "lic":  "Public domain",
+                         "w":  800,
+                         "h":  536
+                     },
+                     {
+                         "f":  "img/sanmarco-2.jpg",
+                         "file":  "Piazza_San_Marco_(Venice)_at_night-msu-2021-6449-.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_(Venice)_at_night-msu-2021-6449-.jpg",
+                         "artist":  "Matthias Süßen",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  575
+                     }
                  ],
     "ducale":  [
-
+                   {
+                       "f":  "img/ducale-1.jpg",
+                       "file":  "(Venice)_Doge\u0027s_Palace_and_campanile_of_St._Mark\u0027s_Basilica_facing_the_sea.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:(Venice)_Doge%27s_Palace_and_campanile_of_St._Mark%27s_Basilica_facing_the_sea.jpg",
+                       "artist":  "Didier Descouens",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  552
+                   },
+                   {
+                       "f":  "img/ducale-2.jpg",
+                       "file":  "Antonio_Contin_-_Ponte_dei_sospiri_(Venice).jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Antonio_Contin_-_Ponte_dei_sospiri_(Venice).jpg",
+                       "artist":  "Didier Descouens",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  510
+                   }
                ],
     "burano":  [
-
+                   {
+                       "f":  "img/burano-1.jpg",
+                       "file":  "Burano_Venice_17.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Burano_Venice_17.jpg",
+                       "artist":  "kallerna",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  533
+                   },
+                   {
+                       "f":  "img/burano-2.jpg",
+                       "file":  "Murano_sunset.JPG",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Murano_sunset.JPG",
+                       "artist":  "Wittylama",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  600
+                   }
                ],
     "bacaro":  [
-
+                   {
+                       "f":  "img/bacaro-1.jpg",
+                       "file":  "Cicchetti_Venezia_(1).jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Cicchetti_Venezia_(1).jpg",
+                       "artist":  "Benreis",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  600
+                   },
+                   {
+                       "f":  "img/bacaro-2.jpg",
+                       "file":  "Canale_di_Cannaregio_-_Viewed_from_Grand_Canal.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Canale_di_Cannaregio_-_Viewed_from_Grand_Canal.jpg",
+                       "artist":  "Didier Descouens",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  533
+                   }
                ],
     "campo":  [
-
+                  {
+                      "f":  "img/campo-1.jpg",
+                      "file":  "Siena5.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Siena5.jpg",
+                      "artist":  "Ricardo André Frantz (User:Tetraktys)",
+                      "lic":  "CC BY-SA 3.0",
+                      "w":  800,
+                      "h":  474
+                  },
+                  {
+                      "f":  "img/campo-2.jpg",
+                      "file":  "Siena,_Tuscany,_Italy-12May2013.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Siena,_Tuscany,_Italy-12May2013.jpg",
+                      "artist":  "David McSpadden from Daly City, United States",
+                      "lic":  "CC BY 2.0",
+                      "w":  800,
+                      "h":  530
+                  }
               ],
     "duomosiena":  [
-
+                       {
+                           "f":  "img/duomosiena-1.jpg",
+                           "file":  "Duomo_di_Siena-9635.jpg",
+                           "page":  "https://commons.wikimedia.org/wiki/File:Duomo_di_Siena-9635.jpg",
+                           "artist":  "Raimond Spekking",
+                           "lic":  "CC BY-SA 4.0",
+                           "w":  800,
+                           "h":  719
+                       },
+                       {
+                           "f":  "img/duomosiena-2.jpg",
+                           "file":  "Interior_Cathedral_Siena_18.JPG",
+                           "page":  "https://commons.wikimedia.org/wiki/File:Interior_Cathedral_Siena_18.JPG",
+                           "artist":  "Superchilum",
+                           "lic":  "CC BY-SA 4.0",
+                           "w":  800,
+                           "h":  531
+                       }
                    ],
     "orcia":  [
-
+                  {
+                      "f":  "img/orcia-1.jpg",
+                      "file":  "I_cipressi_della_Val_D\u0027Orcia.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:I_cipressi_della_Val_D%27Orcia.jpg",
+                      "artist":  "Carlo cattaneo fotografie",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  450
+                  },
+                  {
+                      "f":  "img/orcia-2.jpg",
+                      "file":  "Castiglione-Scenery-2012.JPG",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Castiglione-Scenery-2012.JPG",
+                      "artist":  "Bjørn Christian Tørrissen",
+                      "lic":  "CC BY-SA 3.0",
+                      "w":  800,
+                      "h":  508
+                  }
               ],
     "pienza":  [
-
+                   {
+                       "f":  "img/pienza-1.jpg",
+                       "file":  "Pienza_italy.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Pienza_italy.jpg",
+                       "artist":  "https://www.flickr.com/people/sherseydc/",
+                       "lic":  "CC BY-SA 2.0",
+                       "w":  800,
+                       "h":  532
+                   },
+                   {
+                       "f":  "img/pienza-2.jpg",
+                       "file":  "Dom_Fassade3-_s.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Dom_Fassade3-_s.jpg",
+                       "artist":  "Beckstet",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  608,
+                       "h":  840
+                   }
                ],
     "montepulciano":  [
-
+                          {
+                              "f":  "img/montepulciano-1.jpg",
+                              "file":  "1_montepulciano_aerial_2024.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:1_montepulciano_aerial_2024.jpg",
+                              "artist":  "Chensiyuan",
+                              "lic":  "CC BY-SA 4.0",
+                              "w":  800,
+                              "h":  421
+                          },
+                          {
+                              "f":  "img/montepulciano-2.jpg",
+                              "file":  "Montepulciano,_Chiesa_di_San_Biagio_01.JPG",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Montepulciano,_Chiesa_di_San_Biagio_01.JPG",
+                              "artist":  "Mongolo1984",
+                              "lic":  "CC BY-SA 4.0",
+                              "w":  800,
+                              "h":  533
+                          }
                       ],
     "colosseo":  [
-
+                     {
+                         "f":  "img/colosseo-1.jpg",
+                         "file":  "Colosseo_2020.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+                         "artist":  "FeaturedPics",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  561
+                     },
+                     {
+                         "f":  "img/colosseo-2.jpg",
+                         "file":  "Anonymous_-_Colosseum,_Interior_-_B1974.12.1454_-_Yale_Center_for_British_Art.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Anonymous_-_Colosseum,_Interior_-_B1974.12.1454_-_Yale_Center_for_British_Art.jpg",
+                         "artist":  "anonymous",
+                         "lic":  "CC0",
+                         "w":  800,
+                         "h":  574
+                     }
                  ],
     "foro":  [
-
+                 {
+                     "f":  "img/foro-1.jpg",
+                     "file":  "Foro_Romano_Musei_Capitolini_Roma.jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
+                     "artist":  "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+                     "lic":  "CC BY-SA 3.0",
+                     "w":  800,
+                     "h":  328
+                 },
+                 {
+                     "f":  "img/foro-2.jpg",
+                     "file":  "Palatine_Hill_from_across_the_Circus_Maximus_April_2019.jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Palatine_Hill_from_across_the_Circus_Maximus_April_2019.jpg",
+                     "artist":  "Lil Herodotus",
+                     "lic":  "CC BY-SA 4.0",
+                     "w":  800,
+                     "h":  533
+                 }
              ],
     "campidoglio":  [
-
+                        {
+                            "f":  "img/campidoglio-1.jpg",
+                            "file":  "Piazza_del_Campidoglio_2015.jpg",
+                            "page":  "https://commons.wikimedia.org/wiki/File:Piazza_del_Campidoglio_2015.jpg",
+                            "artist":  "Kameister",
+                            "lic":  "CC BY-SA 4.0",
+                            "w":  800,
+                            "h":  533
+                        },
+                        {
+                            "f":  "img/campidoglio-2.jpg",
+                            "file":  "0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG",
+                            "page":  "https://commons.wikimedia.org/wiki/File:0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG",
+                            "artist":  "Jean-Pol GRANDMONT",
+                            "lic":  "CC BY-SA 3.0",
+                            "w":  800,
+                            "h":  527
+                        }
                     ],
     "vittoriano":  [
-
+                       {
+                           "f":  "img/vittoriano-1.jpg",
+                           "file":  "Altare_della_Patria_(Roma).jpg",
+                           "page":  "https://commons.wikimedia.org/wiki/File:Altare_della_Patria_(Roma).jpg",
+                           "artist":  "ThePhotografer",
+                           "lic":  "CC BY-SA 4.0",
+                           "w":  800,
+                           "h":  505
+                       },
+                       {
+                           "f":  "img/vittoriano-2.jpg",
+                           "file":  "Vittoriano_altare_et_pati_fortia_(dettaglio)_P1000730.jpg",
+                           "page":  "https://commons.wikimedia.org/wiki/File:Vittoriano_altare_et_pati_fortia_(dettaglio)_P1000730.jpg",
+                           "artist":  "Carlomorino",
+                           "lic":  "CC BY-SA 4.0",
+                           "w":  800,
+                           "h":  600
+                       }
                    ],
     "vaticani":  [
-
+                     {
+                         "f":  "img/vaticani-1.jpg",
+                         "file":  "Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg",
+                         "artist":  "Colin",
+                         "lic":  "CC BY-SA 3.0",
+                         "w":  800,
+                         "h":  527
+                     },
+                     {
+                         "f":  "img/vaticani-2.jpg",
+                         "file":  "Sistine_Chapel_ceiling_02_(brightened).jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling_02_(brightened).jpg",
+                         "artist":  "Antoine Taveneaux",
+                         "lic":  "CC BY-SA 3.0",
+                         "w":  800,
+                         "h":  1208
+                     }
                  ],
     "sanpietro":  [
-
+                      {
+                          "f":  "img/sanpietro-1.jpg",
+                          "file":  "Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+                          "page":  "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+                          "artist":  "Alvesgaspar",
+                          "lic":  "CC BY-SA 4.0",
+                          "w":  800,
+                          "h":  418
+                      },
+                      {
+                          "f":  "img/sanpietro-2.jpg",
+                          "file":  "St_Peter\u0027s_Square,_Vatican_City_-_April_2007.jpg",
+                          "page":  "https://commons.wikimedia.org/wiki/File:St_Peter%27s_Square,_Vatican_City_-_April_2007.jpg",
+                          "artist":  "Diliff",
+                          "lic":  "CC BY-SA 3.0",
+                          "w":  800,
+                          "h":  449
+                      }
                   ],
     "angelo":  [
-
+                   {
+                       "f":  "img/angelo-1.jpg",
+                       "file":  "Castel_Sant\u0027Angelo_at_Night.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_at_Night.jpg",
+                       "artist":  "Livioandronico2013",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  717
+                   },
+                   {
+                       "f":  "img/angelo-2.jpg",
+                       "file":  "Sant\u0027Angelo_bridge,_dusk,_Rome,_Italy.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
+                       "artist":  "Jebulon",
+                       "lic":  "CC0",
+                       "w":  800,
+                       "h":  402
+                   }
                ],
     "navona":  [
-
+                   {
+                       "f":  "img/navona-1.jpg",
+                       "file":  "Piazza_Navona_(Rome)_at_night.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Piazza_Navona_(Rome)_at_night.jpg",
+                       "artist":  "NikonZ7II",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  566
+                   },
+                   {
+                       "f":  "img/navona-2.jpg",
+                       "file":  "Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg",
+                       "artist":  "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  1648
+                   }
                ],
     "pantheon":  [
-
+                     {
+                         "f":  "img/pantheon-1.jpg",
+                         "file":  "Pantheon_(Rome)_-_Right_side_and_front.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+                         "artist":  "NikonZ7II",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  644
+                     },
+                     {
+                         "f":  "img/pantheon-2.jpg",
+                         "file":  "Interior_oculus_of_the_Rome_Pantheon.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Interior_oculus_of_the_Rome_Pantheon.jpg",
+                         "artist":  "T. Le Berre",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  450
+                     }
                  ],
     "trevi":  [
-
+                  {
+                      "f":  "img/trevi-1.jpg",
+                      "file":  "Trevi_Fountain_-_Roma.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg",
+                      "artist":  "NikonZ7II",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  434
+                  },
+                  {
+                      "f":  "img/trevi-2.jpg",
+                      "file":  "Fontaine_Trevi_-_Rome.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg",
+                      "artist":  "Wilfredo Rodríguez (Wilfredor)",
+                      "lic":  "CC0",
+                      "w":  800,
+                      "h":  486
+                  }
               ],
     "borghese":  [
-
+                     {
+                         "f":  "img/borghese-1.jpg",
+                         "file":  "Galleria_borghese_facade.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Galleria_borghese_facade.jpg",
+                         "artist":  "Alessio Damato",
+                         "lic":  "CC BY-SA 3.0",
+                         "w":  800,
+                         "h":  470
+                     },
+                     {
+                         "f":  "img/borghese-2.jpg",
+                         "file":  "Apollo_and_Daphne_(Bernini)_(cropped).jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg",
+                         "artist":  "Architas",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  1345
+                     }
                  ],
     "pincio":  [
-
+                   {
+                       "f":  "img/pincio-1.jpg",
+                       "file":  "Terrazza_del_Pincio_(46397854832).jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Terrazza_del_Pincio_(46397854832).jpg",
+                       "artist":  "Sonse",
+                       "lic":  "CC BY 2.0",
+                       "w":  800,
+                       "h":  510
+                   },
+                   {
+                       "f":  "img/pincio-2.jpg",
+                       "file":  "Piazza_del_Popolo,_Roma_(Rome).jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Piazza_del_Popolo,_Roma_(Rome).jpg",
+                       "artist":  "Apaleutos25",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  600
+                   }
                ],
     "spagna":  [
-
+                   {
+                       "f":  "img/spagna-1.jpg",
+                       "file":  "Piazza_di_Spagna_(Rome)_0004.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg",
+                       "artist":  "Arnaud 25",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  1067
+                   },
+                   {
+                       "f":  "img/spagna-2.jpg",
+                       "file":  "Trinità_dei_monti_-_panoramio.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Trinit%C3%A0_dei_monti_-_panoramio.jpg",
+                       "artist":  "pietro scerrato",
+                       "lic":  "CC BY 3.0",
+                       "w":  800,
+                       "h":  1067
+                   }
                ],
     "sanluigi":  [
-
+                     {
+                         "f":  "img/sanluigi-1.jpg",
+                         "file":  "Église_San_Luigi_Francesi_-_Rome_(IT62)_-_2021-08-28_-_2.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:%C3%89glise_San_Luigi_Francesi_-_Rome_(IT62)_-_2021-08-28_-_2.jpg",
+                         "artist":  "Chabe01",
+                         "lic":  "CC BY-SA 4.0",
+                         "w":  800,
+                         "h":  806
+                     },
+                     {
+                         "f":  "img/sanluigi-2.jpg",
+                         "file":  "Caravaggio_—_The_Calling_of_Saint_Matthew.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg",
+                         "artist":  "Gleb Simonov",
+                         "lic":  "CC0",
+                         "w":  800,
+                         "h":  756
+                     }
                  ],
     "ghetto":  [
-
+                   {
+                       "f":  "img/ghetto-1.jpg",
+                       "file":  "Campo_dei_Fiori.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Campo_dei_Fiori.jpg",
+                       "artist":  "Myrabella",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  561
+                   },
+                   {
+                       "f":  "img/ghetto-2.jpg",
+                       "file":  "ViaRuaInGhettoByRoeslerFranz.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:ViaRuaInGhettoByRoeslerFranz.jpg",
+                       "artist":  "Ettore Roesler Franz",
+                       "lic":  "Public domain",
+                       "w":  487,
+                       "h":  344
+                   }
                ],
     "trastevere":  [
-
+                       {
+                           "f":  "img/trastevere-1.jpg",
+                           "file":  "Santa_Maria_in_Trastevere_fountain.jpg",
+                           "page":  "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Trastevere_fountain.jpg",
+                           "artist":  "Jensens",
+                           "lic":  "Public domain",
+                           "w":  800,
+                           "h":  429
+                       },
+                       {
+                           "f":  "img/trastevere-2.jpg",
+                           "file":  "01_Santa_Maria_in_Trastevere_Facade.jpg",
+                           "page":  "https://commons.wikimedia.org/wiki/File:01_Santa_Maria_in_Trastevere_Facade.jpg",
+                           "artist":  "NateBergin",
+                           "lic":  "CC BY 4.0",
+                           "w":  800,
+                           "h":  800
+                       }
                    ],
     "appia":  [
-
+                  {
+                      "f":  "img/appia-1.jpg",
+                      "file":  "Appian_Way.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Appian_Way.jpg",
+                      "artist":  "Livioandronico2013",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  532
+                  },
+                  {
+                      "f":  "img/appia-2.jpg",
+                      "file":  "Rom,_Calixtus-Katakombe,_Eingangstor_zum_Park_der_Katakombe.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Rom,_Calixtus-Katakombe,_Eingangstor_zum_Park_der_Katakombe.jpg",
+                      "artist":  "Dnalor 01",
+                      "lic":  "CC BY-SA 3.0",
+                      "w":  800,
+                      "h":  592
+                  }
               ],
     "maggiore":  [
-
+                     {
+                         "f":  "img/maggiore-1.jpg",
+                         "file":  "Piazza_Maggiore_2025.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Piazza_Maggiore_2025.jpg",
+                         "artist":  "Nick.mon",
+                         "lic":  "CC0",
+                         "w":  800,
+                         "h":  1067
+                     },
+                     {
+                         "f":  "img/maggiore-2.jpg",
+                         "file":  "Bologna_Italy_San_Petronio_from_Asinelli.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Bologna_Italy_San_Petronio_from_Asinelli.jpg",
+                         "artist":  "No machine-readable author provided. ZeWrestler assumed (based on copyright claims).",
+                         "lic":  "Public domain",
+                         "w":  800,
+                         "h":  600
+                     }
                  ],
     "quadrilatero":  [
-
+                         {
+                             "f":  "img/quadrilatero-1.jpg",
+                             "file":  "(Bologna)_-_Fontana_del_Nettuno.jpg",
+                             "page":  "https://commons.wikimedia.org/wiki/File:(Bologna)_-_Fontana_del_Nettuno.jpg",
+                             "artist":  "Didier Descouens",
+                             "lic":  "CC BY-SA 4.0",
+                             "w":  800,
+                             "h":  990
+                         },
+                         {
+                             "f":  "img/quadrilatero-2.jpg",
+                             "file":  "Portici-1.jpg",
+                             "page":  "https://commons.wikimedia.org/wiki/File:Portici-1.jpg",
+                             "artist":  "Ivan Riccardi",
+                             "lic":  "CC BY-SA 3.0",
+                             "w":  800,
+                             "h":  533
+                         }
                      ],
     "archiginnasio":  [
-
+                          {
+                              "f":  "img/archiginnasio-1.jpg",
+                              "file":  "Bologna,_Archiginnasio_02.JPG",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Bologna,_Archiginnasio_02.JPG",
+                              "artist":  "sailko",
+                              "lic":  "CC BY 2.5",
+                              "w":  800,
+                              "h":  1067
+                          },
+                          {
+                              "f":  "img/archiginnasio-2.jpg",
+                              "file":  "Asinelli_e_Garisenda.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Asinelli_e_Garisenda.jpg",
+                              "artist":  "Vanni Lazzari",
+                              "lic":  "CC BY-SA 4.0",
+                              "w":  800,
+                              "h":  1046
+                          }
                       ],
     "cenacolo":  [
-
+                     {
+                         "f":  "img/cenacolo-1.jpg",
+                         "file":  "The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+                         "artist":  "Leonardo da Vinci",
+                         "lic":  "Public domain",
+                         "w":  800,
+                         "h":  400
+                     },
+                     {
+                         "f":  "img/cenacolo-2.jpg",
+                         "file":  "Santa_Maria_delle_Grazie_Milan_2013.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Santa_Maria_delle_Grazie_Milan_2013.jpg",
+                         "artist":  "Marcin Białek",
+                         "lic":  "CC BY-SA 3.0",
+                         "w":  800,
+                         "h":  432
+                     }
                  ],
     "sforza":  [
-
+                   {
+                       "f":  "img/sforza-1.jpg",
+                       "file":  "20110725_Castello_Sforzesco_Milan_5557.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:20110725_Castello_Sforzesco_Milan_5557.jpg",
+                       "artist":  "Jakub Hałun",
+                       "lic":  "CC BY-SA 4.0",
+                       "w":  800,
+                       "h":  1204
+                   },
+                   {
+                       "f":  "img/sforza-2.jpg",
+                       "file":  "Pietà_Rondanini.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Piet%C3%A0_Rondanini.jpg",
+                       "artist":  "Julius Barclay",
+                       "lic":  "CC BY 4.0",
+                       "w":  800,
+                       "h":  1067
+                   }
                ],
     "brera":  [
-
+                  {
+                      "f":  "img/brera-1.jpg",
+                      "file":  "Milan_-_Pinacothèque_de_Brera_-_Cour_intérieure.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg",
+                      "artist":  "Jean-Christophe BENOIST",
+                      "lic":  "CC BY 3.0",
+                      "w":  800,
+                      "h":  532
+                  },
+                  {
+                      "f":  "img/brera-2.jpg",
+                      "file":  "The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg",
+                      "artist":  "Andrea Mantegna",
+                      "lic":  "Public domain",
+                      "w":  800,
+                      "h":  664
+                  }
               ],
     "duomomi":  [
-
+                    {
+                        "f":  "img/duomomi-1.jpg",
+                        "file":  "Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+                        "artist":  "Jiuguang Wang",
+                        "lic":  "CC BY-SA 3.0",
+                        "w":  800,
+                        "h":  601
+                    },
+                    {
+                        "f":  "img/duomomi-2.jpg",
+                        "file":  "Duomo_di_Milano_(Milan_Cathedral)_Rooftop.jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_(Milan_Cathedral)_Rooftop.jpg",
+                        "artist":  "Sarah Samoraj",
+                        "lic":  "CC BY 4.0",
+                        "w":  800,
+                        "h":  1422
+                    }
                 ],
     "galleria":  [
-
+                     {
+                         "f":  "img/galleria-1.jpg",
+                         "file":  "Galleria_Milano_(179532365).jpeg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Galleria_Milano_(179532365).jpeg",
+                         "artist":  "Marco Pagani",
+                         "lic":  "CC BY 3.0",
+                         "w":  800,
+                         "h":  442
+                     },
+                     {
+                         "f":  "img/galleria-2.jpg",
+                         "file":  "Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
+                         "page":  "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
+                         "artist":  "John Picken",
+                         "lic":  "CC BY 2.0",
+                         "w":  800,
+                         "h":  512
+                     }
                  ],
     "navigli":  [
-
+                    {
+                        "f":  "img/navigli-1.jpg",
+                        "file":  "Naviglio_Grande,_Milano.jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:Naviglio_Grande,_Milano.jpg",
+                        "artist":  "Flavmi",
+                        "lic":  "CC BY-SA 4.0",
+                        "w":  800,
+                        "h":  563
+                    },
+                    {
+                        "f":  "img/navigli-2.jpg",
+                        "file":  "Darsena-Porta_Genova,_Milan,_Italy.jpg",
+                        "page":  "https://commons.wikimedia.org/wiki/File:Darsena-Porta_Genova,_Milan,_Italy.jpg",
+                        "artist":  "FlavMi",
+                        "lic":  "CC BY-SA 3.0",
+                        "w":  800,
+                        "h":  600
+                    }
                 ]
 }
