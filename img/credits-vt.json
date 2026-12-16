@@ -169,5 +169,95 @@
                    "lic":  "CC BY-SA 4.0",
                    "w":  800,
                    "h":  600
-               }
+               },
+    "arianna":  {
+                    "f":  "img/vt-arianna.jpg",
+                    "file":  "Sleeping_Ariadne_2.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Sleeping_Ariadne_2.jpg",
+                    "artist":  "Wknight94",
+                    "lic":  "CC BY-SA 3.0",
+                    "w":  800,
+                    "h":  600
+                },
+    "parnaso":  {
+                    "f":  "img/vt-parnaso.jpg",
+                    "file":  "Rafael_-_El_Parnaso_(Estancia_del_Sello,_Roma,_1511).jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Rafael_-_El_Parnaso_(Estancia_del_Sello,_Roma,_1511).jpg",
+                    "artist":  "Raphael",
+                    "lic":  "Public domain",
+                    "w":  800,
+                    "h":  527
+                },
+    "incendio":  {
+                     "f":  "img/vt-incendio.jpg",
+                     "file":  "Raphael_-_Fire_in_the_Borgo.jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Raphael_-_Fire_in_the_Borgo.jpg",
+                     "artist":  "Raphael",
+                     "lic":  "Public domain",
+                     "w":  800,
+                     "h":  601
+                 },
+    "vangogh":  {
+                    "f":  "img/vt-vangogh.jpg",
+                    "file":  "Vincent_van_Gogh_-_Pietà_(after_Delacroix).jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Piet%C3%A0_(after_Delacroix).jpg",
+                    "artist":  "Vincent van Gogh",
+                    "lic":  "Public domain",
+                    "w":  460,
+                    "h":  569
+                },
+    "delfica":  {
+                    "f":  "img/vt-delfica.jpg",
+                    "file":  "Michelangelo_Delphic_Sybil_cropped.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Michelangelo_Delphic_Sybil_cropped.jpg",
+                    "artist":  "Michelangelo",
+                    "lic":  "Public domain",
+                    "w":  800,
+                    "h":  1102
+                },
+    "perseo":  {
+                   "f":  "img/vt-perseo.jpg",
+                   "file":  "Perseus_Canova_Pio-Clementino_Inv969_n2.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Perseus_Canova_Pio-Clementino_Inv969_n2.jpg",
+                   "artist":  "Antonio Canova",
+                   "lic":  "CC BY 3.0",
+                   "w":  800,
+                   "h":  926
+               },
+    "ercole":  {
+                   "f":  "img/vt-ercole.jpg",
+                   "file":  "Colossal_Statue_of_Hercules,_so-called_Ercole_Mastai_or_Righetti_(49357025208).jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Colossal_Statue_of_Hercules,_so-called_Ercole_Mastai_or_Righetti_(49357025208).jpg",
+                   "artist":  "Jamie Heath from United Kingdom",
+                   "lic":  "CC BY-SA 2.0",
+                   "w":  800,
+                   "h":  1422
+               },
+    "milvio":  {
+                   "f":  "img/vt-milvio.jpg",
+                   "file":  "Sala_di_costantino,_veduta_01.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Sala_di_costantino,_veduta_01.jpg",
+                   "artist":  "see filename or category",
+                   "lic":  "Public domain",
+                   "w":  800,
+                   "h":  927
+               },
+    "moderna":  {
+                    "f":  "img/vt-moderna.jpg",
+                    "file":  "211n-_Collz._Arte_Contemporanea,_Sala_21_-FG.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:211n-_Collz._Arte_Contemporanea,_Sala_21_-FG.jpg",
+                    "artist":  "Fabrizio Garrisi",
+                    "lic":  "CC BY-SA 4.0",
+                    "w":  800,
+                    "h":  533
+                },
+    "mose":  {
+                 "f":  "img/vt-mose.jpg",
+                 "file":  "Eventos_de_la_vida_de_Moisés_(Sandro_Botticelli).jpg",
+                 "page":  "https://commons.wikimedia.org/wiki/File:Eventos_de_la_vida_de_Mois%C3%A9s_(Sandro_Botticelli).jpg",
+                 "artist":  "Sandro Botticelli",
+                 "lic":  "Public domain",
+                 "w":  800,
+                 "h":  501
+             }
 }
