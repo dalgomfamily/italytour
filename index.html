@@ -189,6 +189,41 @@ body.ski::before { content: ""; position: fixed; inset: 0 0 auto; height: env(sa
 .s-steps .k.hh { background: #8a5a2b; }
 .s-note { background: var(--warn-bg, var(--tint)); border-left: 4px solid var(--warn, var(--accent)); padding: 12px 16px; border-radius: 4px; font-size: .9rem; }
 .s-note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+/* City detail views (Venice, Rome) */
+.detail-view { display: none; }
+body.venice .wrap, body.rome .wrap { display: none; }
+body.venice #venice, body.rome #rome { display: block; }
+body.venice::before, body.rome::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.s-map .land { fill: var(--tint); stroke: var(--line); }
+.s-map .water { fill: rgba(42,127,212,.07); stroke: none; }
+.s-map .canal { fill: none; stroke: rgba(42,127,212,.35); stroke-width: 9; stroke-linecap: round; }
+.s-map .river { fill: none; stroke: rgba(42,127,212,.35); stroke-width: 11; stroke-linecap: round; }
+.s-map .park { fill: rgba(42,160,75,.14); stroke: rgba(42,160,75,.35); }
+.s-map .ring { fill: none; stroke: var(--line); stroke-width: 6; }
+.s-map .seg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-map .seg.walk { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: .5 7; }
+.s-map .seg.mA { stroke: var(--line-a); stroke-width: 5; }
+.s-map .seg.mB { stroke: var(--line-b); stroke-width: 5; }
+.s-map .seg.vap { stroke: #1c8fb0; stroke-width: 5; }
+.s-map .seg.train { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 12 6; }
+.s-map .seg.taxi { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 2 6; }
+.s-map .seg.car { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 9 5; }
+.s-map .pt { fill: var(--ink); }
+.s-legend i.walk { border-top: 3px dotted var(--accent); }
+.s-legend i.mA { border-top-color: var(--line-a); }
+.s-legend i.mB { border-top-color: var(--line-b); }
+.s-legend i.vap { border-top-color: #1c8fb0; }
+.s-legend i.train { border-top: 3px dashed var(--ink); }
+.s-legend i.taxi { border-top: 2px dotted var(--muted); }
+.s-legend i.car { border-top: 3px dashed var(--muted); }
+.s-steps .k.walk { background: var(--accent); }
+.s-steps .k.mA { background: var(--line-a); }
+.s-steps .k.mB { background: var(--line-b); }
+.s-steps .k.vap { background: #1c8fb0; }
+.s-steps .k.train { background: var(--ink); }
+.s-steps .k.taxi, .s-steps .k.car { background: var(--muted); }
+.s-steps .k.see, .s-steps .k.meal { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.s-steps li.stop { background: transparent; border-style: dashed; }
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
 body.words::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
@@ -270,7 +305,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -786,6 +821,9 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   </div>
 </div>
 
+<div class="detail-view" id="venice"></div>
+<div class="detail-view" id="rome"></div>
+
 <div class="words-view" id="words">
   <div class="g-bar"><a href="#plan">← 일정으로</a><span class="label">여행 이탈리아어</span></div>
   <div class="g-wrap">
@@ -1145,6 +1183,252 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       }).join("") + '</div></section>';
   }).join("");
 
+  // City detail pages (Venice, Rome): data-driven maps and step lists
+  var KIND = { walk: "도보", mA: "지하철 A", mB: "지하철 B", vap: "수상버스", train: "기차", taxi: "택시", car: "렌터카", see: "관람", meal: "식사" };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function mapSVG(base, m) {
+    var P = base.p, s = '<svg viewBox="0 0 ' + base.w + ' ' + base.h + '" role="img" aria-label="' + esc(m.label) + '">';
+    base.areas.forEach(function (a) { s += '<path class="' + a[0] + '" d="' + a[1] + '"/>'; });
+    (base.tags || []).forEach(function (t) { s += '<text class="sm" x="' + t[0] + '" y="' + t[1] + '">' + t[2] + '</text>'; });
+    var used = {}, nums = "";
+    m.segs.forEach(function (g) {
+      var a = P[g[1]], b = P[g[2]], c = g[3] || [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      used[g[0]] = 1;
+      s += '<path class="seg ' + g[0] + '" d="M' + a[0] + ',' + a[1] + ' Q' + c[0] + ',' + c[1] + ' ' + b[0] + ',' + b[1] + '"/>';
+      if (g[4]) {
+        var x = Math.round(.25 * a[0] + .5 * c[0] + .25 * b[0]), y = Math.round(.25 * a[1] + .5 * c[1] + .25 * b[1]);
+        nums += '<g class="num"><circle cx="' + x + '" cy="' + y + '" r="10"/><text x="' + x + '" y="' + y + '">' + g[4] + '</text></g>';
+      }
+    });
+    m.show.forEach(function (id) {
+      var q = P[id], hub = q[4] === "hub";
+      s += hub ? '<circle class="town" cx="' + q[0] + '" cy="' + q[1] + '" r="7"/>' : '<circle class="pt" cx="' + q[0] + '" cy="' + q[1] + '" r="4.5"/>';
+      var lx = q[0] + (q[5] || 8), ly = q[1] + (q[6] || -8);
+      s += '<text' + (hub ? ' class="big"' : '') + ' x="' + lx + '" y="' + ly + '">' + q[2] + '</text>';
+      if (q[3]) s += '<text class="sm" x="' + lx + '" y="' + (ly + 14) + '">' + q[3] + '</text>';
+    });
+    s += nums + '</svg>';
+    var leg = Object.keys(used).map(function (k) { return '<span><i class="' + k + '"></i>' + KIND[k] + '</span>'; }).join("");
+    return '<figure class="s-map" style="margin:0">' + s + '<div class="s-legend">' + leg + '</div><figcaption>개략도입니다. 위치 관계만 나타내며 축척과 실제 길은 정확하지 않습니다. 현장에서는 Google 지도로 길을 찾으세요.</figcaption></figure>';
+  }
+  function renderDetail(D) {
+    var h = '<div class="g-bar"><a href="' + D.back + '">← 일정으로</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+      '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
+      '<nav class="g-index" aria-label="날짜"><div class="grp"><b>날짜</b><div class="links">' +
+      D.days.map(function (d) { return '<a href="#' + d.id + '">' + d.d + ' ' + d.short + '</a>'; }).join("") + '</div></div></nav>';
+    D.days.forEach(function (d) {
+      h += '<section class="s-day" id="' + d.id + '"><h2><span class="d">' + d.d + ' ' + d.dow + '</span>' + d.t + '</h2>';
+      h += '<dl class="s-sum">' + d.sum.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join("") + '</dl>';
+      h += mapSVG(D.base[d.base || 0], d.map);
+      h += '<ol class="s-steps">' + d.steps.map(function (x) {
+        var stop = x[2] === "see" || x[2] === "meal";
+        return '<li' + (stop ? ' class="stop"' : '') + '><span class="n' + (x[0] ? '' : ' x') + '">' + (x[0] || '•') + '</span><time>' + x[1] + '</time><div class="b"><span class="sw"><span class="k ' + x[2] + '">' + KIND[x[2]] + '</span>' + x[3] + '</span>' + (x[4] ? '<span class="h">' + x[4] + '</span>' : '') + '</div></li>';
+      }).join("") + '</ol>';
+      if (d.notes) h += '<div class="s-note"><b>알아 둘 것</b><ul>' + d.notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>';
+      h += '</section>';
+    });
+    h += '<p style="color:var(--muted);font-size:.85rem">' + D.foot + '</p></div>';
+    return h;
+  }
+
+  // [x, y, label, sub, "hub"|"", labelDx, labelDy]
+  var VEN = { w: 640, h: 380,
+    areas: [
+      ["water", "M0,0 H640 V380 H0Z"],
+      ["land", "M200,215 C210,170 280,140 360,140 C430,140 500,170 505,215 C510,260 470,300 420,305 C340,315 260,300 220,275 C200,260 195,240 200,215Z"],
+      ["land", "M240,322 C300,332 380,332 432,324 L430,338 C380,346 300,346 240,335Z"],
+      ["land", "M415,75 C430,62 455,68 455,85 C455,100 430,104 418,95 C410,88 410,80 415,75Z"],
+      ["land", "M560,32 C575,22 600,28 600,45 C600,62 575,66 562,57 C553,50 553,40 560,32Z"],
+      ["land", "M0,288 C20,280 45,282 60,300 C70,320 50,345 25,348 C10,350 0,340 0,330Z"],
+      ["ridge", "M60,298 L203,224"],
+      ["canal", "M215,222 C250,160 300,175 335,200 C365,222 360,262 425,285"]
+    ],
+    tags: [[90, 120, "베네치아 석호 (Laguna)"], [250, 360, "쥬데카 섬"], [105, 290, "리베르타 다리 (약 4km)"], [262, 238, "대운하"]],
+    p: {
+      M: [40, 305, "메스트레역", "숙소 Hotel Paris", "hub", -30, 32],
+      F: [215, 222, "산타 루치아역", "Ferrovia 정류장", "hub", -120, -24],
+      R: [335, 200, "리알토", "다리 · 시장", "", 10, 4],
+      CN: [285, 168, "칸나레조 바카로", "", "", -110, -6],
+      SM: [425, 285, "산 마르코 광장", "대성당 · 두칼레 궁전", "", 10, 6],
+      FN: [375, 145, "폰다멘테 노베", "", "", -100, -12],
+      MU: [432, 84, "무라노", "", "", 26, 4],
+      BU: [580, 45, "부라노", "", "", 14, 26]
+    } };
+  // Rome base: centre map
+  var ROM = { w: 640, h: 420,
+    areas: [
+      ["park", "M330,95 C360,55 470,50 500,80 C520,110 470,125 420,120 C380,118 340,125 330,95Z"],
+      ["land", "M105,160 C120,140 175,150 180,185 C185,225 150,240 125,225 C100,210 95,180 105,160Z"],
+      ["river", "M235,20 C260,100 220,150 255,195 C280,228 262,262 290,300 C315,330 320,380 345,420"]
+    ],
+    tags: [[465, 110, "보르게세 공원"], [108, 200, "바티칸"], [238, 16, "테베레 강"]],
+    p: {
+      H: [55, 190, "호텔", "Grand Hotel Tiberio", "hub", -30, 26],
+      CI: [100, 148, "Cipro역", "", "", -52, -10],
+      VM: [140, 172, "바티칸 박물관", "", "", 8, -10],
+      SP: [160, 220, "성 베드로", "", "", -30, 24],
+      CSA: [232, 185, "산탄젤로 성", "", "", 8, -10],
+      NV: [290, 212, "나보나", "", "", -50, 20],
+      SL: [308, 204, "산 루이지", "", "", -64, -8],
+      PA: [330, 225, "판테온", "", "", 8, 14],
+      CF: [300, 252, "캄포 데 피오리", "", "", -100, 16],
+      GH: [325, 288, "유대인 지구", "", "", -82, 18],
+      TR: [262, 338, "트라스테베레", "", "", -44, 26],
+      CA: [365, 282, "캄피돌리오", "", "", 8, 18],
+      VI: [375, 255, "비토리아노", "", "", 8, -4],
+      FO: [412, 292, "포로 로마노", "", "", 10, -14],
+      CO: [455, 318, "콜로세움", "", "hub", 10, 6],
+      PL: [405, 334, "팔라티노", "", "", -10, 24],
+      MO: [445, 255, "몬티", "Cavour역", "", 8, -6],
+      TE: [520, 200, "테르미니역", "A·B선 환승", "hub", 10, 4],
+      TV: [380, 196, "트레비 분수", "", "", 10, 16],
+      SG: [384, 150, "스페인 계단", "", "", 8, -4],
+      BG: [458, 84, "보르게세 미술관", "", "hub", -50, -14],
+      PI: [335, 106, "핀초", "", "", -6, -12],
+      PO: [300, 114, "포폴로 광장", "", "", -92, 4]
+    } };
+  var ROM2 = { w: 640, h: 420,
+    areas: [
+      ["ring", "M320,40 C470,40 580,120 580,220 C580,330 470,400 320,400 C170,400 60,330 60,220 C60,120 170,40 320,40Z"],
+      ["land", "M250,150 C290,120 370,125 400,160 C425,195 410,250 360,262 C310,272 255,250 240,215 C232,190 235,165 250,150Z"],
+      ["river", "M300,40 C320,110 280,160 320,220 C350,265 330,330 360,400"]
+    ],
+    tags: [[268, 205, "로마 시내 (ZTL)"], [470, 60, "순환도로 GRA (무료)"]],
+    p: {
+      H: [175, 190, "호텔", "Grand Hotel Tiberio", "hub", -40, 28],
+      SC: [395, 330, "산 칼리스토 카타콤베", "방문객 주차장", "hub", 10, 4],
+      CM: [430, 365, "체칠리아 메텔라 묘", "", "", 10, 6],
+      A1: [600, 90, "A1 → 볼로냐", "약 400km", "hub", -100, -14]
+    } };
+
+  var VENICE = { title: "베네치아 동선", back: "#venezia", base: [VEN],
+    lede: "메스트레 숙소에서 기차로 본섬에 들어가 수상버스와 도보로 다니는 동선입니다. 지도와 단계 목록의 번호가 서로 맞습니다. 본섬은 골목이 미로라서 노란 표지판(<b>Per Rialto · Per S. Marco · Ferrovia</b>)을 따라가거나 Google 지도를 보세요.",
+    foot: "수상버스 요금은 ACTV 기준 1회권 약 €9.50(75분), 24시간권 약 €25입니다. 요금과 노선은 바뀔 수 있으니 ACTV 공식 사이트나 AVM Venezia 앱에서 확인하세요.",
+    days: [
+      { id: "v-129", d: "1/29", dow: "금", short: "대운하·바카로", t: "해 질 녘 대운하와 바카로",
+        sum: [["이동", "기차 10분 + 수상버스 1번 약 35분"], ["표", "기차 약 €1.5 · 수상버스 1회권 약 €9.5"], ["일몰", "약 17:10"], ["귀가", "메스트레행 기차는 자정 가까이까지"]],
+        map: { label: "1월 29일 베네치아 동선 개략도", show: ["M", "F", "R", "CN"],
+          segs: [["train", "M", "F", null, 1], ["vap", "F", "R", [265, 160], 2], ["walk", "R", "CN", [320, 170], 3], ["walk", "CN", "F", [245, 190], 4]] },
+        steps: [
+          [1, "16:30", "train", "메스트레역 → 산타 루치아역 (약 10분)", "거의 모든 열차가 섭니다. 표는 역 자동발매기나 Trenitalia 앱에서 사고, 종이표는 타기 전에 개찰기에 넣으세요."],
+          [2, "16:50", "vap", "페로비아(Ferrovia) → 리알토, 1번 완행 (약 30~35분)", "역 앞 정류장에서 1번을 탑니다. 뱃머리 바깥 좌석에 앉으면 해 질 녘 대운하가 정면으로 보입니다. 탈 때마다 표를 단말기에 찍으세요."],
+          ["", "17:30", "see", "리알토 다리", "다리 위에서 대운하 야경을 봅니다."],
+          [3, "18:30", "walk", "리알토 → 칸나레조 바카로 2~3곳", "리알토 시장 뒤 골목과 칸나레조 미제리코르디아 운하 쪽에 바카로가 모여 있습니다. 서서 치케티(안주)와 옴브라(와인 한 잔)를 즐깁니다."],
+          [4, "21:00", "walk", "칸나레조 → 산타 루치아역 (약 15~20분)", "스트라다 노바(Strada Nova)를 따라 'Ferrovia' 표지를 따라가세요."],
+          ["", "21:30", "train", "산타 루치아역 → 메스트레역", "숙소는 역에서 100m입니다."]
+        ],
+        notes: ["수상버스 1회권은 4명이면 약 €38입니다. 아끼려면 산타 루치아역에서 리알토까지 걸어가도 되지만(약 30분), 대운하 뱃길은 놓칩니다.", "1/30 24시간권은 처음 찍은 순간부터 24시간이라, 1/30 07:30에 개시하면 1/31 07:30까지 씁니다. 1/29에 미리 개시하지 마세요.", "겨울에는 만조(아쿠아 알타)로 산 마르코 광장 일대가 잠기기도 합니다. 사이렌이 울리면 Hi!tide 같은 조수 예보 앱을 확인하세요."] },
+      { id: "v-130", d: "1/30", dow: "토", short: "산 마르코·부라노", t: "리알토 시장, 산 마르코, 부라노",
+        sum: [["표", "수상버스 24시간권 약 €25 (07:50 개시)"], ["예약", "산 마르코 대성당 · 두칼레 궁전"], ["걷기", "약 5~6km"], ["부라노", "12번, 편도 약 40~45분"]],
+        map: { label: "1월 30일 베네치아 동선 개략도", show: ["M", "F", "R", "SM", "FN", "MU", "BU"],
+          segs: [["train", "M", "F", null, 1], ["vap", "F", "R", [265, 160], 2], ["walk", "R", "SM", [395, 225], 3], ["walk", "SM", "FN", [420, 205], 4], ["vap", "FN", "BU", [460, 60], 5], ["vap", "BU", "FN", [520, 130], 6], ["vap", "FN", "SM", [520, 230], 7], ["vap", "SM", "F", [300, 330], 8]] },
+        steps: [
+          [1, "07:30", "train", "메스트레역 → 산타 루치아역", ""],
+          [2, "07:50", "vap", "페로비아 → 리알토 메르카토, 1번 또는 2번", "24시간권을 이때 개시합니다. 2번은 정류장을 적게 서서 더 빠릅니다."],
+          ["", "08:00", "see", "리알토 수산시장 · 청과시장", "일·월요일 휴무, 토요일 오전에는 열립니다. 근처 바에서 크루아상과 카푸치노로 아침을 먹으세요."],
+          [3, "09:05", "walk", "리알토 → 산 마르코 광장 (약 10~15분)", "메르체리에(Mercerie) 골목을 따라 'Per S. Marco' 표지를 따라갑니다."],
+          ["", "09:30", "see", "산 마르코 대성당", "예약 시간 10분 전 도착. 큰 가방은 들고 들어갈 수 없고, 어깨와 무릎을 가리는 옷을 입어야 합니다."],
+          ["", "10:45", "see", "두칼레 궁전 · 탄식의 다리", "약 2시간."],
+          ["", "13:00", "meal", "점심", "오징어 먹물 리소토, 사르데 인 사오르(정어리 절임)."],
+          [4, "14:00", "walk", "산 마르코 → 폰다멘테 노베 (약 20분)", "산티 조반니 에 파올로 광장을 지나 북쪽 해안으로 갑니다."],
+          [5, "14:25", "vap", "폰다멘테 노베 → 부라노, 12번 (약 40~45분)", "무라노를 거쳐 갑니다. 줄이 길면 한 대 기다리세요."],
+          ["", "15:10", "see", "부라노", "색색의 집, 기울어진 종탑, 레이스 가게. 해가 낮을 때 사진이 잘 나옵니다."],
+          [6, "16:30", "vap", "부라노 → 폰다멘테 노베, 12번", "시간이 되면 무라노에서 내려 유리 공방을 보고 4.1·4.2번으로 돌아옵니다."],
+          [7, "18:30", "vap", "폰다멘테 노베 → 산 마르코 (4.1번, 또는 걸어서 20분)", ""],
+          ["", "19:30", "meal", "산 마르코 광장 야경 → 저녁", "광장 카페는 음악 공연 요금이 따로 붙습니다."],
+          [8, "21:30", "vap", "산 마르코 → 페로비아, 2번 (쥬데카 운하 경유) 또는 1번", "2번이 더 빠릅니다(약 25분). 1번은 대운하 야경을 보며 약 40분."],
+          ["", "22:15", "train", "산타 루치아역 → 메스트레역", ""]
+        ],
+        notes: ["수상버스는 탈 때마다 표(카드)를 정류장 단말기에 찍어야 합니다. 검표가 자주 있습니다.", "2027년 카니발이 1월 말에 시작하면 산 마르코 일대가 매우 붐빕니다. 공식 일정을 확인하고, 붐비면 대성당과 궁전 사이 이동 시간을 넉넉히 잡으세요.", "바포레토 안과 리알토 다리 위는 소매치기가 많습니다."] }
+    ] };
+
+  var ROME = { title: "로마 동선", back: "#roma", base: [ROM, ROM2],
+    lede: "숙소(바티칸 서쪽)를 기준으로 날짜별 이동 방법을 정리했습니다. 시내는 걷고, 멀리 갈 때만 지하철이나 택시를 탑니다. 지하철은 비접촉 카드를 개찰구에 찍으면 되고(1인 1장), 택시는 FreeNow나 itTaxi 앱으로 부르세요. 지도와 단계 목록의 번호가 서로 맞습니다.",
+    foot: "시간은 예상치입니다. 성당은 점심때(대략 12:30~15:30) 문을 닫는 곳이 많고, 바티칸과 성당은 어깨와 무릎을 가리는 옷이 필요합니다.",
+    days: [
+      { id: "r-201", d: "2/1", dow: "월", short: "고대 로마", t: "콜로세움, 포로 로마노, 캄피돌리오",
+        sum: [["이동", "지하철 A → B (약 40분)"], ["예약", "콜로세움 11:00"], ["휴관", "보르게세 · 산탄젤로 성 (월)"], ["걷기", "약 6km"]],
+        map: { label: "2월 1일 로마 동선 개략도", show: ["H", "CI", "TE", "CO", "PL", "FO", "MO", "CA", "VI"],
+          segs: [["walk", "H", "CI", null, 1], ["mA", "CI", "TE", [320, 110], 2], ["mB", "TE", "CO", [520, 290], 3], ["walk", "CO", "PL", null, 4], ["walk", "PL", "FO", null, ""], ["walk", "FO", "MO", [445, 285], 5], ["walk", "MO", "CA", [400, 250], 6], ["walk", "CA", "VI", null, 7], ["mB", "MO", "TE", [490, 230], 8]] },
+        steps: [
+          ["", "07:30", "car", "몬테풀차노 → 호텔 (약 2시간 20분)", "순환도로(GRA) → Via Aurelia 출구. 차는 호텔에 세우고 2/4 아침까지 쓰지 않습니다."],
+          [1, "10:15", "walk", "호텔 → Cipro역 (약 12분)", ""],
+          [2, "10:30", "mA", "Cipro → Termini (약 15분)", "Anagnina 방면을 탑니다."],
+          [3, "10:45", "mB", "Termini → Colosseo (2정거장)", "Termini에서 B선 Laurentina 방면으로 갈아탑니다. 개찰구 안에서 갈아타면 표 한 번으로 됩니다."],
+          ["", "11:00", "see", "콜로세움", "예약 시간 15분 전까지 보안 검색 줄에 서세요."],
+          [4, "12:30", "walk", "콜로세움 → 팔라티노 언덕 → 포로 로마노", "같은 표로 들어갑니다. 팔라티노 위에서 포로 전체가 내려다보입니다."],
+          [5, "14:30", "walk", "포로 → 몬티 지구 (약 10분)", "늦은 점심. 로마식 아티초크가 제철입니다."],
+          [6, "15:45", "walk", "몬티 → 캄피돌리오 광장 (약 15분)", "미켈란젤로가 설계한 계단(코르도나타)으로 올라갑니다. 뒤편 테라스에서 포로가 보입니다(무료)."],
+          [7, "16:45", "walk", "캄피돌리오 → 비토리아노 옥상 (5분)", "유리 엘리베이터는 유료입니다. 일몰은 약 17:20."],
+          ["", "19:30", "meal", "저녁: 몬티", "카르보나라, 카초 에 페페."],
+          [8, "21:30", "mB", "Cavour → Termini → A선 Cipro (약 30분)", "늦거나 피곤하면 택시(약 20분)."]
+        ],
+        notes: ["Termini역과 지하철 A선은 소매치기가 가장 많은 곳입니다. 가방은 앞으로 메세요.", "콜로세움 표는 예약 시간에만 입장할 수 있습니다. 늦으면 입장이 거절될 수 있습니다."] },
+      { id: "r-202", d: "2/2", dow: "화", short: "바티칸·나보나", t: "바티칸, 산탄젤로 성, 나보나, 판테온, 트라스테베레",
+        sum: [["예약", "바티칸 박물관 07:30 얼리 엔트리"], ["걷기", "약 8~9km (택시 1회)"], ["복장", "어깨·무릎 가리기"], ["쿠폴라", "551계단 (엘리베이터 이용 시 약 320계단)"]],
+        map: { label: "2월 2일 로마 동선 개략도", show: ["H", "CI", "VM", "SP", "CSA", "NV", "PA", "CF", "TR"],
+          segs: [["walk", "H", "VM", [90, 165], 1], ["walk", "VM", "SP", null, 2], ["walk", "SP", "CI", [120, 190], 3], ["walk", "CI", "CSA", [170, 150], 4], ["walk", "CSA", "NV", null, 5], ["walk", "NV", "PA", null, 6], ["walk", "PA", "CF", null, 7], ["walk", "CF", "TR", null, ""], ["taxi", "TR", "H", [140, 320], 8]] },
+        steps: [
+          [1, "07:00", "walk", "호텔 → 바티칸 박물관 입구 (약 20분)", "성벽을 따라 Viale Vaticano 입구로 갑니다."],
+          ["", "07:30", "see", "바티칸 박물관 (얼리 엔트리, 약 3시간 30분)", "사람이 적을 때 시스티나 예배당부터 보세요."],
+          [2, "11:00", "walk", "박물관 출구 → 성 베드로 광장 (약 15분)", "가이드 투어에 따라 시스티나 예배당에서 대성당으로 바로 나가는 통로를 쓰기도 합니다."],
+          ["", "11:30", "see", "성 베드로 대성당 · 쿠폴라", "보안 검색 줄이 깁니다. 미켈란젤로의 피에타는 입구 오른쪽."],
+          [3, "13:15", "walk", "성 베드로 → Pizzarium (Cipro역 앞, 약 15분)", "조각 피자 점심. 서서 먹는 가게입니다."],
+          [4, "14:30", "walk", "Cipro → 산탄젤로 성 (약 25분)", "피곤하면 택시를 타세요(약 10분)."],
+          ["", "15:00", "see", "산탄젤로 성", "옥상 테라스에서 성 베드로 돔과 테베레 강이 보입니다."],
+          [5, "16:30", "walk", "산탄젤로 다리 → 나보나 광장 (약 10분)", "다리 위 베르니니의 천사상 10개."],
+          [6, "17:05", "walk", "나보나 → 판테온 (약 5분)", "판테온 마감 시간을 미리 확인하세요."],
+          [7, "18:30", "walk", "판테온 → 캄포 데 피오리 → 시스토 다리 → 트라스테베레 (약 20분)", ""],
+          ["", "19:30", "meal", "저녁: 트라스테베레", ""],
+          [8, "21:30", "taxi", "트라스테베레 → 호텔 (약 15분)", ""]
+        ],
+        notes: ["수요일 오전에는 교황 일반알현 때문에 성 베드로 광장 일대가 통제될 수 있어 바티칸을 화요일에 넣었습니다.", "바티칸 박물관 안은 물병은 되지만 큰 가방은 맡겨야 합니다."] },
+      { id: "r-203", d: "2/3", dow: "수", short: "바로크 로마", t: "트레비, 보르게세, 핀초, 스페인 계단, 산 루이지",
+        sum: [["예약", "보르게세 09:00 (08:30 도착)"], ["택시", "3회 (아침 2회, 밤 1회)"], ["걷기", "약 6~7km"], ["무료 카라바조", "산타 마리아 델 포폴로 2점 · 산 루이지 3점"]],
+        map: { label: "2월 3일 로마 동선 개략도", show: ["H", "TV", "BG", "PI", "PO", "SG", "SL", "CF", "GH"],
+          segs: [["taxi", "H", "TV", [220, 120], 1], ["taxi", "TV", "BG", [430, 160], 2], ["walk", "BG", "PI", [400, 75], 3], ["walk", "PI", "PO", null, 4], ["walk", "PO", "SG", [340, 145], 5], ["walk", "SG", "SL", [345, 185], 6], ["walk", "SL", "CF", null, 7], ["walk", "CF", "GH", null, 8], ["taxi", "GH", "H", [170, 330], 9]] },
+        steps: [
+          [1, "07:10", "taxi", "호텔 → 트레비 분수 (약 20분)", "또는 A선 Cipro → Barberini 후 걸어서 7분."],
+          ["", "07:30", "see", "트레비 분수", "이른 아침이라 한산합니다. 근처 카페에서 마리토초(크림빵)로 아침."],
+          [2, "08:15", "taxi", "트레비 → 보르게세 미술관 (약 10분)", "08:30까지 도착해 표를 받고 가방을 맡깁니다."],
+          ["", "09:00", "see", "보르게세 미술관 (정확히 2시간)", "1층 베르니니 조각 먼저, 2층 회화관은 나중에."],
+          [3, "11:10", "walk", "보르게세 공원 → 핀초 테라스 (약 20분)", "공원을 가로질러 서쪽 끝 전망대로 갑니다."],
+          [4, "11:45", "walk", "핀초 → 포폴로 광장 (계단 5분)", "광장의 산타 마리아 델 포폴로 성당에서 카라바조 2점(무료). 점심 휴식 전에 들어가세요."],
+          ["", "12:30", "meal", "점심: 포폴로 광장 근처", ""],
+          [5, "13:45", "walk", "포폴로 → 스페인 계단 (바부이노 거리, 약 10분)", "계단에 앉으면 벌금이 나옵니다."],
+          [6, "15:15", "walk", "스페인 계단 → 산 루이지 데이 프란체시 (약 15분)", "콘도티 거리 → 코르소 거리. 카라바조 3점(무료), 동전을 넣으면 조명이 켜집니다."],
+          [7, "16:15", "walk", "산 루이지 → 캄포 데 피오리 (약 8분)", ""],
+          [8, "16:45", "walk", "캄포 데 피오리 → 유대인 지구 (약 8분)", "카르초피 알라 주디아(아티초크 튀김)."],
+          ["", "20:00", "meal", "로마의 마지막 저녁", ""],
+          [9, "22:00", "taxi", "호텔로 (약 20분)", "다음 날 08:15 체크아웃이니 짐을 미리 싸 두세요."]
+        ] },
+      { id: "r-204", d: "2/4", dow: "목", short: "아피아 가도", t: "아피아 가도 → 볼로냐",
+        sum: [["이동", "렌터카, 순환도로(GRA)로 ZTL 우회"], ["관람", "산 칼리스토 카타콤베 (가이드 투어, 수요일 휴관)"], ["출발", "14:30 볼로냐로"], ["거리", "볼로냐까지 약 400km"]],
+        base: 1,
+        map: { label: "2월 4일 아피아 가도 동선 개략도", show: ["H", "SC", "CM", "A1"],
+          segs: [["car", "H", "SC", [150, 420], 1], ["walk", "SC", "CM", null, 2], ["car", "SC", "A1", [640, 300], 3]] },
+        steps: [
+          [1, "08:15", "car", "체크아웃 → 순환도로(GRA) 남쪽 → 산 칼리스토 (약 40~50분)", "내비게이션 목적지를 'Catacombe di San Callisto'로 하고, 시내를 가로지르는 경로가 나오면 GRA를 경유하도록 바꾸세요. 방문객 주차장에 세웁니다."],
+          ["", "09:15", "see", "산 칼리스토 카타콤베 (가이드 투어 약 40분)", "지하 묘지라 안이 서늘합니다."],
+          [2, "10:30", "walk", "아피아 안티카 옛길 → 체칠리아 메텔라 묘 (약 2km)", "2천 년 된 돌길입니다. 근처에서 자전거를 빌릴 수도 있습니다. 비가 오면 카라칼라 욕장으로 바꾸세요."],
+          ["", "12:30", "meal", "점심: 아피아 가도 주변 트라토리아", ""],
+          [3, "14:30", "car", "산 칼리스토 → GRA → A1 북쪽 → 볼로냐 (약 4시간 15분)", "고속도로 통행료는 약 €30입니다."]
+        ],
+        notes: ["아피아 안티카 옛길은 일부 구간에 차량 통행 제한이 있습니다. 차는 카타콤베 주차장에 두고 걸으세요.", "로마 순환도로(GRA)는 통행료가 없습니다."] }
+    ] };
+  document.getElementById("venice").innerHTML = renderDetail(VENICE);
+  document.getElementById("rome").innerHTML = renderDetail(ROME);
+  // Link itinerary days to the detail pages
+  [["venezia", "v-1", VENICE], ["roma", "r-", ROME]].forEach(function (c) {
+    var ids = {}; c[2].days.forEach(function (d) { ids[d.d] = d.id; });
+    document.querySelectorAll("#" + c[0] + " .day").forEach(function (day) {
+      var dt = day.querySelector(".day-head .d"); if (!dt || !ids[dt.textContent.trim()]) return;
+      var p = document.createElement("p"); p.className = "more-row";
+      p.innerHTML = '<a class="more" href="#' + ids[dt.textContent.trim()] + '">이날 동선·지도 →</a>';
+      day.querySelector(".day-head").insertAdjacentElement("afterend", p);
+    });
+  });
+
   // Three views on one page: itinerary, guide, words
   var planY = 0;
   var inView = null;
@@ -1152,6 +1436,8 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#guide" || h.indexOf("#g-") === 0) return "guide";
     if (h === "#words" || h.indexOf("#w-") === 0) return "words";
     if (h === "#ski" || h.indexOf("#s-") === 0) return "ski";
+    if (h === "#venice" || h.indexOf("#v-") === 0) return "venice";
+    if (h === "#rome" || h.indexOf("#r-") === 0) return "rome";
     return null;
   }
   function route() {
@@ -1161,8 +1447,10 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("guide", want === "guide");
     document.body.classList.toggle("words", want === "words");
     document.body.classList.toggle("ski", want === "ski");
+    document.body.classList.toggle("venice", want === "venice");
+    document.body.classList.toggle("rome", want === "rome");
     if (want) {
-      var el = (h === "#guide" || h === "#words" || h === "#ski") ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);
