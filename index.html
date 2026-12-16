@@ -236,6 +236,23 @@ body.milan::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 .s-steps .k.m1 { background: var(--m1); }
 .s-steps .k.m2 { background: #2a9d4b; }
 .s-steps .k.tram { background: #c98a00; }
+body.vatican .wrap { display: none; }
+body.vatican #vatican { display: block; }
+body.vatican::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.s-map .seg.alt { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 6 6; }
+.s-legend i.alt { border-top: 3px dashed var(--muted); }
+.s-steps .k.alt { background: var(--muted); }
+.vt-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.vt-sec > h2 { border-bottom: 3px solid var(--ink); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+.vt-sec > h2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--f-display); font-size: .85rem; display: grid; place-items: center; flex: none; }
+.vt-sec > h2 .n.x { background: var(--muted); }
+.vt-sec > p { color: var(--muted); margin: 0; max-width: 70ch; }
+.vt-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.vt-w .g { padding: 14px 16px; gap: 6px; }
+.vt-w h3 { font-size: 1.05rem; }
+.vt-w .it { color: var(--muted); font-family: var(--f-display); font-style: italic; font-size: .85rem; }
+.vt-w .loc { font-size: .86rem; font-weight: 600; color: var(--accent); }
+.vt-w p { margin: 0; font-size: .9rem; }
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
 body.words::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
@@ -322,7 +339,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -458,7 +475,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   <div class="day">
     <div class="day-head"><span class="d">2/2</span><h3>바티칸</h3><span class="w">화요일</span></div>
     <ol class="tl">
-      <li><time>07:30</time><div class="body"><span class="what">바티칸 박물관 얼리 엔트리 <span class="tag book">예약 필수</span></span><span class="how">호텔에서 걸어서 약 20분 (07:00 출발). 시스티나 예배당부터 보세요</span></div></li>
+      <li><time>07:30</time><div class="body"><span class="what">바티칸 박물관 얼리 엔트리 <span class="tag book">예약 필수</span></span><span class="how">호텔에서 걸어서 약 20분 (07:00 출발). <a class="more" href="#vatican">관내 동선·작품 위치 →</a></span></div></li>
       <li><time>11:30</time><div class="body"><span class="what">성 베드로 대성당과 쿠폴라 <span class="tag free">대성당 무료</span></span><span class="how">쿠폴라는 551계단입니다. 수요일 오전에는 교황 일반알현 때문에 입장이 제한될 수 있어 이 날로 잡았습니다</span></div></li>
       <li class="meal"><time>13:30</time><div class="body"><span class="what">점심: Pizzarium</span><span class="how"><span class="st a"><i>A</i>Cipro</span> 바로 앞. 조각 피자집</span></div></li>
       <li><time>15:00</time><div class="body"><span class="what">산탄젤로 성 → 다리 → 나보나 광장</span><span class="how">옥상 테라스에서 보는 전망</span></div></li>
@@ -841,6 +858,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 <div class="detail-view" id="venice"></div>
 <div class="detail-view" id="rome"></div>
 <div class="detail-view" id="milan"></div>
+<div class="detail-view" id="vatican"></div>
 
 <div class="words-view" id="words">
   <div class="g-bar"><a href="#plan">← 일정으로</a><span class="label">여행 이탈리아어</span></div>
@@ -936,7 +954,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     { id: "vaticani", c: "roma", when: "2/2", ko: "바티칸 박물관과 시스티나 예배당", it: "Musei Vaticani · Cappella Sistina", kw: ["바티칸 박물관"],
       p: "역대 교황이 모은 미술품을 전시하는 세계 최대급 박물관입니다. 관람 동선의 끝에 미켈란젤로가 천장화(1508~1512)와 〈최후의 심판〉(1536~1541)을 그린 시스티나 예배당이 있습니다.",
       see: ["시스티나 예배당 천장의 〈아담의 창조〉와 정면의 〈최후의 심판〉", "라파엘로의 방에 있는 〈아테네 학당〉", "고대 조각 〈라오콘〉과 금빛 천장의 지도의 회랑"],
-      t: "3~4시간", tk: "예약 필수 (공식 사이트). 얼리 엔트리는 가이드 투어로 판매", tip: "얼리 엔트리로 들어가면 시스티나부터 가세요. 예배당 안에서는 사진 촬영이 금지되고 조용히 해야 합니다. 어깨와 무릎을 가리는 옷을 입으세요." },
+      t: "3~4시간", tk: "예약 필수 (공식 사이트). 얼리 엔트리는 가이드 투어로 판매", tip: "관내 동선과 작품 위치는 일정 페이지의 '바티칸 박물관' 상세를 보세요. 예배당 안에서는 사진 촬영이 금지되고 조용히 해야 합니다. 어깨와 무릎을 가리는 옷을 입으세요." },
     { id: "sanpietro", c: "roma", when: "2/2", ko: "성 베드로 대성당과 쿠폴라", it: "Basilica di San Pietro", kw: ["성 베드로"],
       p: "가톨릭의 중심이자 세계에서 가장 큰 성당 가운데 하나입니다. 사도 베드로의 무덤 위에 지어졌고, 돔은 미켈란젤로가 설계했습니다.",
       see: ["입구 오른쪽에 있는 미켈란젤로의 〈피에타〉", "제단 위에 서 있는 베르니니의 청동 천개(발다키노)", "쿠폴라 꼭대기에서 보는 성 베드로 광장의 열쇠 모양"],
@@ -1255,7 +1273,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   }).join("");
 
   // City detail pages (Venice, Rome): data-driven maps and step lists
-  var KIND = { walk: "도보", mA: "지하철 A", mB: "지하철 B", m1: "지하철 M1", m2: "지하철 M2", tram: "트램", vap: "수상버스", train: "기차", taxi: "택시", car: "렌터카", see: "관람", meal: "식사" };
+  var KIND = { walk: "도보", mA: "지하철 A", mB: "지하철 B", m1: "지하철 M1", m2: "지하철 M2", tram: "트램", vap: "수상버스", train: "기차", taxi: "택시", car: "렌터카", see: "관람", meal: "식사", alt: "선택 동선" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function mapSVG(base, m) {
     var P = base.p, s = '<svg viewBox="0 0 ' + base.w + ' ' + base.h + '" role="img" aria-label="' + esc(m.label) + '">';
@@ -1441,7 +1459,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
           segs: [["walk", "H", "VM", [90, 165], 1], ["walk", "VM", "SP", null, 2], ["walk", "SP", "CI", [120, 190], 3], ["walk", "CI", "CSA", [170, 150], 4], ["walk", "CSA", "NV", null, 5], ["walk", "NV", "PA", null, 6], ["walk", "PA", "CF", null, 7], ["walk", "CF", "TR", null, ""], ["taxi", "TR", "H", [140, 320], 8]] },
         steps: [
           [1, "07:00", "walk", "호텔 → 바티칸 박물관 입구 (약 20분)", "성벽을 따라 Viale Vaticano 입구로 갑니다."],
-          ["", "07:30", "see", "바티칸 박물관 (얼리 엔트리, 약 3시간 30분)", "사람이 적을 때 시스티나 예배당부터 보세요."],
+          ["", "07:30", "see", "바티칸 박물관 (얼리 엔트리, 약 3시간)", "관내 동선과 작품 위치는 <a href=\"#vatican\">바티칸 박물관 상세</a>를 보세요."],
           [2, "11:00", "walk", "박물관 출구 → 성 베드로 광장 (약 15분)", "가이드 투어에 따라 시스티나 예배당에서 대성당으로 바로 나가는 통로를 쓰기도 합니다."],
           ["", "11:30", "see", "성 베드로 대성당 · 쿠폴라", "보안 검색 줄이 깁니다. 미켈란젤로의 피에타는 입구 오른쪽."],
           [3, "13:15", "walk", "성 베드로 → Pizzarium (Cipro역 앞, 약 15분)", "조각 피자 점심. 서서 먹는 가게입니다."],
@@ -1568,6 +1586,113 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
           ["", "13:20", "see", "LH9449 탑승 (LH718 16:00 출발)", ""]
         ] }
     ] };
+  // Vatican Museums: schematic floor plan (north up), route and works
+  var VAT = { w: 640, h: 440,
+    areas: [
+      ["land", "M50,50 H150 V95 H50Z"],
+      ["land", "M70,150 H160 V195 H70Z"],
+      ["land", "M200,40 H540 V120 H200Z"],
+      ["land", "M200,120 H238 V350 H200Z"],
+      ["land", "M462,120 H500 V350 H462Z"],
+      ["land", "M238,190 H462 V214 H238Z"],
+      ["land", "M330,340 H520 V395 H330Z"],
+      ["land", "M225,355 H315 V400 H225Z"],
+      ["land", "M40,365 H170 V430 H40Z"],
+      ["park", "M238,120 H462 V190 H238Z"],
+      ["park", "M238,214 H462 V340 H238Z"]
+    ],
+    tags: [[300, 290, "벨베데레 중정"], [250, 207, "브라초 누오보 · 도서관"], [575, 30, "북 ↑"]],
+    p: {
+      E: [100, 72, "입구 · 보안검색", "Viale Vaticano", "hub", 12, -16],
+      SS: [62, 112, "나선형 계단 (출구)", "", "", 10, 4],
+      PN: [115, 172, "피나코테카", "회화관", "", -45, 42],
+      CP: [330, 155, "솔방울 정원", "Cortile della Pigna", "", -112, 2],
+      PC: [470, 78, "피오-클레멘티노", "라오콘 · 아폴론", "hub", -165, -16],
+      GC: [481, 170, "촛대의 갤러리", "", "", 14, 4],
+      GA: [481, 232, "태피스트리 갤러리", "", "", 14, 4],
+      GM: [481, 295, "지도의 회랑", "", "", 14, 4],
+      RR: [430, 368, "라파엘로의 방", "아테네 학당", "hub", 12, 30],
+      SC: [270, 378, "시스티나 예배당", "천지창조 · 최후의 심판", "hub", 12, 32],
+      SP: [150, 400, "성 베드로 대성당", "단체 통로로 연결", "hub", -102, -30],
+      LB: [219, 250, "", "", "", 0, 0]
+    } };
+  var VATICAN = { title: "바티칸 박물관 동선", back: "#r-202",
+    lede: "2/2(화) 07:30 얼리 엔트리 가이드 투어 기준입니다. 박물관은 한쪽 방향으로만 걷게 되어 있어서, 입구에서 시스티나 예배당까지 이어지는 이 흐름을 거의 그대로 따라갑니다. 정확한 순서는 가이드가 정하니, 아래는 무엇이 어디에 있는지 알아 두는 용도로 보세요. 지도와 목록의 번호가 서로 맞습니다.",
+    sum: [["입장", "07:30 얼리 엔트리 (가이드 투어)"], ["소요", "약 3시간 (피나코테카 포함 시 3시간 30분)"], ["걷기", "약 2~3km · 계단 많음"], ["복장", "어깨·무릎 가리기"], ["금지", "시스티나 안 사진·대화"]],
+    map: { label: "바티칸 박물관 관내 동선 개략도", show: ["E", "SS", "PN", "CP", "PC", "GC", "GA", "GM", "RR", "SC", "SP"],
+      segs: [["walk", "E", "CP", [230, 80], 1], ["walk", "CP", "PC", [420, 140], 2], ["walk", "PC", "GC", [492, 120], 3], ["walk", "GC", "GA", null, ""], ["walk", "GA", "GM", null, ""],
+        ["walk", "GM", "RR", [480, 360], 4], ["walk", "RR", "SC", [350, 345], 5], ["walk", "SC", "SP", [210, 410], 6],
+        ["alt", "SC", "LB", [212, 330], 7], ["alt", "LB", "PN", [205, 170], ""], ["alt", "PN", "SS", [80, 150], 8]] },
+    steps: [
+      [1, "07:30", "walk", "입구 보안검색 → 솔방울 정원 (약 15~20분)", "단체 입구에서 가이드를 만나 보안검색을 받고 에스컬레이터로 올라갑니다. 큰 가방과 삼각대는 보관소에 맡깁니다. 수신기(이어폰)를 받으세요."],
+      ["", "07:50", "see", "솔방울 정원", "시스티나 예배당 안에서는 설명이 금지라서, 가이드가 보통 이곳 안내판으로 천장화와 〈최후의 심판〉을 미리 설명합니다."],
+      [2, "08:05", "walk", "→ 피오-클레멘티노 미술관", "얼리 엔트리 시간대에는 이곳이 가장 한산합니다."],
+      ["", "08:05", "see", "피오-클레멘티노 (약 35분)", "팔각 정원 → 동물의 방 → 뮤즈의 방 → 원형의 방 → 그리스 십자형의 방 순서로 지납니다."],
+      [3, "08:40", "walk", "촛대의 갤러리 → 태피스트리 갤러리 → 지도의 회랑 (약 25분)", "위층에 한 줄로 이어진 긴 복도입니다. 멈추기 어려우니 걸으면서 천장을 올려다보세요."],
+      [4, "09:05", "walk", "→ 라파엘로의 방", "소비에스키의 방, 무원죄 잉태의 방을 지나 들어갑니다."],
+      ["", "09:05", "see", "라파엘로의 방 (약 30분)", "콘스탄티누스의 방 → 헬리오도로스의 방 → 서명의 방(아테네 학당) → 보르고 화재의 방."],
+      [5, "09:35", "walk", "→ 시스티나 예배당 (약 10~15분)", "보르자 아파트와 현대 종교미술관을 지나 계단을 내려갑니다. 일반 입장이 시작되면 이 구간부터 붐빕니다."],
+      ["", "09:50", "see", "시스티나 예배당 (약 30분)", "모자를 벗고 조용히 봅니다. 벽 쪽 벤치에 앉으면 천장을 편하게 볼 수 있습니다."],
+      [6, "10:20", "walk", "단체 통로 → 성 베드로 대성당", "가이드 투어는 보통 예배당 오른쪽 뒤편 문으로 대성당 안으로 바로 나갑니다. 줄을 서지 않아도 되지만, 이 문으로 나가면 박물관에 다시 들어올 수 없습니다."],
+      [7, "10:20", "alt", "(통로를 못 쓰면) 도서관 복도 → 피나코테카", "예배당 뒤쪽 출구로 나가 긴 도서관 복도를 따라 입구 쪽으로 돌아갑니다."],
+      ["", "10:40", "see", "피나코테카 (선택, 약 30분)", "라파엘로·레오나르도·카라바조의 그림이 있습니다. 단체 통로로 대성당에 가면 볼 수 없습니다."],
+      [8, "11:10", "alt", "나선형 계단 → 출구 → 성 베드로 광장 (걸어서 약 15분)", "출구에서 성벽을 따라 남쪽으로 내려가면 광장입니다."]
+    ],
+    secs: [
+      { n: 1, id: "vt-pigna", t: "솔방울 정원", it: "Cortile della Pigna", d: "입구에서 올라오면 처음 나오는 넓은 정원입니다. 박물관 카페와 화장실도 이 근처에 있습니다.",
+        w: [["솔방울", "Pigna", "정원 북쪽 끝의 커다란 벽감 안", "1~2세기 로마 시대의 청동 솔방울로, 높이가 약 4m입니다. 정원 이름이 여기서 나왔습니다."],
+          ["구 안의 구", "Sfera con sfera · 아르날도 포모도로, 1990", "정원 한가운데", "금속 구가 갈라져 안쪽 구조가 보이는 현대 조각입니다. 가족사진 찍기 좋은 곳입니다."]] },
+      { n: 2, id: "vt-pio", t: "피오-클레멘티노 미술관", it: "Museo Pio-Clementino", d: "교황들이 모은 고대 그리스·로마 조각관입니다. 르네상스 화가들이 이 조각들을 보고 배웠습니다.",
+        w: [["라오콘 군상", "Laocoonte · 기원전 1세기경", "팔각 정원(Cortile Ottagono)의 구석 벽감", "1506년 로마의 포도밭에서 발굴되자마자 미켈란젤로가 보러 왔다고 전해집니다. 뱀에게 감긴 아버지와 두 아들의 몸부림을 보세요."],
+          ["벨베데레의 아폴론", "Apollo del Belvedere", "팔각 정원의 다른 벽감", "활을 막 쏜 자세의 아폴론입니다. 수백 년 동안 이상적인 인체의 표본으로 여겨졌습니다."],
+          ["벨베데레 토르소", "Torso del Belvedere", "뮤즈의 방(Sala delle Muse) 한가운데", "머리와 팔다리가 없는 몸통 조각입니다. 미켈란젤로가 아꼈고, 시스티나 천장의 인물들에 영향을 주었습니다."],
+          ["반암 욕조", "Sala Rotonda", "원형의 방 한가운데, 작은 판테온 같은 돔 아래", "지름 약 5m의 붉은 반암 한 덩어리로 만든 그릇입니다. 바닥에는 고대 모자이크가 깔려 있습니다."],
+          ["성 헬레나의 석관", "Sala a Croce Greca", "그리스 십자형의 방", "콘스탄티누스 황제 어머니의 붉은 반암 석관입니다. 옆면에 말 탄 병사들이 새겨져 있습니다."]] },
+      { n: 3, id: "vt-gal", t: "갤러리 세 곳", it: "Candelabri · Arazzi · Carte Geografiche", d: "약 300m 이어지는 위층 복도입니다. 사람이 많으면 멈추기 어려우니, 볼 것을 미리 알고 걸으세요.",
+        w: [["촛대의 갤러리", "Galleria dei Candelabri", "첫 번째 복도, 아치마다 놓인 대리석 촛대", "고대 조각과 촛대가 늘어서 있고, 천장 프레스코는 19세기 말에 그렸습니다."],
+          ["〈그리스도의 부활〉 태피스트리", "Galleria degli Arazzi", "두 번째 복도 (태피스트리 갤러리)", "라파엘로 제자들의 밑그림으로 짠 태피스트리입니다. 복도를 걸으면 그리스도의 눈이 따라오는 것처럼 보입니다."],
+          ["지도의 회랑", "Galleria delle Carte Geografiche · 이냐치오 단티, 1580~1585", "세 번째 복도, 길이 약 120m", "16세기 이탈리아 각 지방을 그린 지도 40점과 금빛 천장이 있습니다. 이번 여행에서 들르는 베네치아와 토스카나 지도를 찾아보세요."]] },
+      { n: 4, id: "vt-raf", t: "라파엘로의 방", it: "Stanze di Raffaello", d: "교황 율리우스 2세의 거처로, 라파엘로와 제자들이 1508~1524년에 벽화를 그린 방 네 개입니다.",
+        w: [["아테네 학당", "Scuola di Atene · 1509~1511", "세 번째 방, 서명의 방(Stanza della Segnatura)", "가운데 하늘을 가리키는 플라톤의 얼굴은 레오나르도, 앞쪽 계단에 턱을 괴고 앉은 헤라클레이토스는 미켈란젤로라고 합니다. 오른쪽 끝에서 관람자를 보는 검은 모자의 청년이 라파엘로 자신입니다."],
+          ["성체 논의", "Disputa del Sacramento", "같은 방, 〈아테네 학당〉의 맞은편 벽", "철학을 그린 맞은편 그림과 짝을 이루어 신학을 그렸습니다."],
+          ["감옥에서 풀려나는 성 베드로", "Liberazione di San Pietro", "두 번째 방, 헬리오도로스의 방", "천사의 빛, 횃불, 달빛 세 가지 빛을 그린 밤 장면입니다."]] },
+      { n: 5, id: "vt-sis", t: "시스티나 예배당", it: "Cappella Sistina", d: "교황을 뽑는 콘클라베가 열리는 예배당입니다. 들어가면 제단(〈최후의 심판〉) 쪽을 보고 서세요.",
+        w: [["천장화 · 아담의 창조", "Volta · 미켈란젤로, 1508~1512", "천장 가운데 아홉 장면 중 제단 쪽에서 네 번째", "아홉 장면은 제단 쪽부터 천지창조, 아담과 하와, 노아 이야기 순서입니다. 예배당 가운데쯤에서 제단 쪽 천장을 올려다보면 거의 닿을 듯한 두 손가락이 보입니다."],
+          ["최후의 심판", "Giudizio Universale · 미켈란젤로, 1536~1541", "제단 벽 전체", "가운데 그리스도 아래 오른쪽에서 벗겨진 사람 가죽을 든 성 바르톨로메오를 찾으세요. 가죽의 얼굴이 미켈란젤로 자신입니다. 오른쪽 맨 아래 당나귀 귀를 단 미노스는 그림을 비판한 교황청 의전관의 얼굴로 그렸다고 합니다."],
+          ["성 베드로에게 열쇠를 주는 그리스도", "Consegna delle chiavi · 페루지노, 1481~1482", "제단을 보고 오른쪽 벽, 가운데쯤", "천장보다 30년 앞서 보티첼리, 기를란다요 등이 그린 옆벽 그림 가운데 가장 유명한 작품입니다."]] },
+      { n: 7, alt: 1, id: "vt-pin", t: "피나코테카 (선택)", it: "Pinacoteca Vaticana", d: "입구 근처의 회화관입니다. 단체 통로로 대성당에 바로 나가면 볼 수 없으니, 꼭 보고 싶으면 가이드에게 미리 말하세요.",
+        w: [["그리스도의 변용", "Trasfigurazione · 라파엘로, 1516~1520", "제8실 (라파엘로의 방)", "라파엘로가 죽기 직전까지 그린 마지막 대작입니다."],
+          ["광야의 성 히에로니무스", "San Girolamo · 레오나르도 다 빈치", "제9실", "밑그림 단계에서 멈춘 미완성작이라 레오나르도의 작업 과정을 볼 수 있습니다."],
+          ["그리스도의 매장", "Deposizione · 카라바조, 1603~1604", "제12실", "어둠 속에서 인물에 강한 빛을 비추는 카라바조 특유의 명암을 보세요."]] },
+      { n: 8, alt: 1, id: "vt-sca", t: "나선형 계단", it: "Scala elicoidale · 주세페 모모, 1932", d: "출구로 내려가는 이중 나선 계단입니다. 단체 통로로 나가면 지나지 않습니다. 위에서 내려다보면 사진이 잘 나옵니다.", w: [] }
+    ],
+    notes: ["단체 통로를 쓸 수 있는지는 투어 상품과 당일 운영에 따라 달라집니다. 예약 확인서나 가이드에게 미리 확인하세요.", "박물관을 한 번 나가면 다시 들어갈 수 없습니다.", "시스티나 예배당 안에서는 사진·영상 촬영이 금지되고 경비원이 조용히 하라고 자주 말합니다.", "물병은 가지고 들어갈 수 있습니다. 큰 배낭, 우산, 삼각대는 보관소에 맡겨야 합니다."],
+    foot: "시간은 예상치이며 가이드 동선에 따라 달라집니다. 방 이름과 작품 위치는 2026년 기준이며 전시가 바뀔 수 있습니다." };
+  function renderMuseum(D) {
+    var h = '<div class="g-bar"><a href="' + D.back + '">← 로마 동선</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+      '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
+      photosHTML({ id: "vaticani", ko: "바티칸 박물관" }) +
+      '<nav class="g-index" aria-label="구역"><div class="grp"><b>구역</b><div class="links">' +
+      D.secs.map(function (s) { return '<a href="#' + s.id + '">' + s.n + ' ' + s.t + '</a>'; }).join("") + '</div></div></nav>';
+    h += '<section class="s-day" id="vt-route"><h2><span class="d">2/2 화</span>관내 동선</h2>';
+    h += '<dl class="s-sum">' + D.sum.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join("") + '</dl>';
+    h += mapSVG(VAT, D.map);
+    h += '<ol class="s-steps">' + D.steps.map(function (x) {
+      var stop = x[2] === "see";
+      return '<li' + (stop ? ' class="stop"' : '') + '><span class="n' + (x[0] ? '' : ' x') + '">' + (x[0] || '•') + '</span><time>' + x[1] + '</time><div class="b"><span class="sw"><span class="k ' + x[2] + '">' + KIND[x[2]] + '</span>' + x[3] + '</span>' + (x[4] ? '<span class="h">' + x[4] + '</span>' : '') + '</div></li>';
+    }).join("") + '</ol>';
+    h += '<div class="s-note"><b>알아 둘 것</b><ul>' + D.notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div></section>';
+    D.secs.forEach(function (s) {
+      h += '<section class="vt-sec" id="' + s.id + '"><h2><span class="n' + (s.alt ? ' x' : '') + '">' + s.n + '</span>' + s.t + '</h2><p>' + s.it + ' · ' + s.d + '</p>';
+      if (s.w.length) h += '<div class="vt-w">' + s.w.map(function (w) {
+        return '<article class="g"><h3>' + w[0] + '</h3><span class="it">' + w[1] + '</span><span class="loc">위치: ' + w[2] + '</span><p>' + w[3] + '</p></article>';
+      }).join("") + '</div>';
+      h += '</section>';
+    });
+    h += '<p style="color:var(--muted);font-size:.85rem">' + D.foot + '</p></div>';
+    return h;
+  }
+  document.getElementById("vatican").innerHTML = renderMuseum(VATICAN);
   document.getElementById("venice").innerHTML = renderDetail(VENICE);
   document.getElementById("rome").innerHTML = renderDetail(ROME);
   document.getElementById("milan").innerHTML = renderDetail(MILAN);
@@ -1592,6 +1717,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#venice" || h.indexOf("#v-") === 0) return "venice";
     if (h === "#rome" || h.indexOf("#r-") === 0) return "rome";
     if (h === "#milan" || h.indexOf("#m-") === 0) return "milan";
+    if (h === "#vatican" || h.indexOf("#vt-") === 0) return "vatican";
     return null;
   }
   function route() {
@@ -1604,8 +1730,9 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("venice", want === "venice");
     document.body.classList.toggle("rome", want === "rome");
     document.body.classList.toggle("milan", want === "milan");
+    document.body.classList.toggle("vatican", want === "vatican");
     if (want) {
-      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#vatican"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);
