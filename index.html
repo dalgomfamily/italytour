@@ -280,6 +280,11 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 .g-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line); padding-block: 12px; display: flex; align-items: center; gap: 16px; }
 .g-bar a { font-family: var(--f-display); font-weight: 700; text-decoration: none; color: var(--ink); }
 .g-bar .label { margin-left: auto; }
+.g-bar { flex-wrap: wrap; row-gap: 6px; }
+.g-bar a.up { font-weight: 600; color: var(--muted); }
+.g-bar a:hover, .g-bar a:focus-visible { color: var(--accent); }
+@media (max-width: 560px) { .g-bar .label { display: none; } }
+#pages, .day { scroll-margin-top: 16px; }
 .g-wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; padding-top: 28px; }
 .g-index { display: flex; flex-direction: column; gap: 14px; }
 .g-index .grp { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
@@ -343,7 +348,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -647,7 +652,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 </div>
 
 <div class="guide-view" id="guide">
-  <div class="g-bar"><a href="#plan" id="g-back">← 일정으로</a><span class="label">명소 가이드</span></div>
+  <div class="g-bar"><a href="#plan" id="g-back">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">명소 가이드</span></div>
   <div class="g-wrap">
     <div class="sec-head" style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">명소 가이드</h1>
@@ -659,7 +664,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 </div>
 
 <div class="ski-view" id="ski">
-  <div class="g-bar"><a href="#dolomiti">← 일정으로</a><span class="label">돌로미티 스키 상세</span></div>
+  <div class="g-bar"><a href="#dolomiti">← 돌로미티 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">돌로미티 스키 상세</span></div>
   <div class="g-wrap">
     <div style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">돌로미티 스키 상세</h1>
@@ -865,7 +870,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 <div class="detail-view" id="vatican"></div>
 
 <div class="words-view" id="words">
-  <div class="g-bar"><a href="#plan">← 일정으로</a><span class="label">여행 이탈리아어</span></div>
+  <div class="g-bar"><a href="#plan">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">여행 이탈리아어</span></div>
   <div class="g-wrap">
     <div style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">여행 이탈리아어</h1>
@@ -1305,7 +1310,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     return '<figure class="s-map" style="margin:0">' + s + '<div class="s-legend">' + leg + '</div><figcaption>개략도입니다. 위치 관계만 나타내며 축척과 실제 길은 정확하지 않습니다. 현장에서는 Google 지도로 길을 찾으세요.</figcaption></figure>';
   }
   function renderDetail(D) {
-    var h = '<div class="g-bar"><a href="' + D.back + '">← 일정으로</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+    var h = '<div class="g-bar"><a href="' + D.back + '">← ' + D.title.replace(" 동선", "") + ' 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
       '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
       '<nav class="g-index" aria-label="날짜"><div class="grp"><b>날짜</b><div class="links">' +
       D.days.map(function (d) { return '<a href="#' + d.id + '">' + d.d + ' ' + d.short + '</a>'; }).join("") + '</div></div></nav>';
@@ -1721,7 +1726,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     "페르세우스": "perseo", "헤라클레스 금도금 청동상": "ercole", "잠자는 아리아드네": "arianna", "파르나소스": "parnaso", "보르고의 화재": "incendio", "밀비우스 다리 전투": "milvio",
     "반 고흐 〈피에타〉": "vangogh", "마티스 · 샤갈 · 달리": "moderna", "예언자 요나": "giona", "델포이의 무녀": "delfica", "모세의 시련": "mose" };
   function renderMuseum(D) {
-    var h = '<div class="g-bar"><a href="' + D.back + '">← 로마 동선</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+    var h = '<div class="g-bar"><a href="#d-2-2">← 2/2 바티칸 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
       '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
       photosHTML({ id: "vaticani", ko: "바티칸 박물관" }) +
       '<nav class="g-index" aria-label="구역"><div class="grp"><b>구역</b><div class="links">' +
@@ -1758,6 +1763,12 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       p.innerHTML = '<a class="more" href="#' + ids[dt.textContent.trim()] + '">이날 동선·지도 →</a>';
       day.querySelector(".day-head").insertAdjacentElement("afterend", p);
     });
+  });
+
+  // Give each itinerary day an anchor (#d-2-2) so detail pages can link back to it
+  document.querySelectorAll(".day").forEach(function (day) {
+    var dt = day.querySelector(".day-head .d");
+    if (dt && !day.id) day.id = "d-" + dt.textContent.trim().replace("/", "-");
   });
 
   // Three views on one page: itinerary, guide, words
