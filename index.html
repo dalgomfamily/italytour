@@ -257,6 +257,28 @@ body.vatican::before { content: ""; position: fixed; inset: 0 0 auto; height: en
 .vt-w .it { color: var(--muted); font-family: var(--f-display); font-style: italic; font-size: .85rem; }
 .vt-w .loc { font-size: .86rem; font-weight: 600; color: var(--accent); }
 .vt-w p { margin: 0; font-size: .9rem; }
+/* Food view */
+body.food .wrap { display: none; }
+body.food #food { display: block; }
+body.food::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.g-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.g .back.food { color: var(--accent); }
+.f-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.f-list .r { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--ground); }
+.f-list .r b { font-family: var(--f-display); font-size: 1.02rem; line-height: 1.25; }
+.f-list .r .ty { font-size: .78rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.f-list .r .ty .pr { color: var(--accent); font-weight: 700; }
+.f-list .r p { margin: 0; font-size: .88rem; }
+.f-list .r .tp { font-size: .8rem; color: var(--muted); }
+.f-list .r a.mp { font-size: .8rem; font-weight: 600; color: var(--line-b); text-decoration: none; margin-top: auto; }
+.f-list .r a.mp:hover { text-decoration: underline; }
+/* Ski spot photos */
+.s-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.s-ph figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.s-ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tint); display: block; }
+.s-ph figcaption { font-size: .68rem; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.s-ph figcaption b { display: block; font-size: .86rem; color: var(--ink); font-family: var(--f-display); }
+.s-ph figcaption a { color: inherit; }
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
 body.words::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
@@ -348,7 +370,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -652,7 +674,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 </div>
 
 <div class="guide-view" id="guide">
-  <div class="g-bar"><a href="#plan" id="g-back">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">명소 가이드</span></div>
+  <div class="g-bar"><a href="#plan" id="g-back">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인</a><span class="label">명소 가이드</span></div>
   <div class="g-wrap">
     <div class="sec-head" style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">명소 가이드</h1>
@@ -664,7 +686,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 </div>
 
 <div class="ski-view" id="ski">
-  <div class="g-bar"><a href="#dolomiti">← 돌로미티 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">돌로미티 스키 상세</span></div>
+  <div class="g-bar"><a href="#dolomiti">← 돌로미티 일정</a><a class="up" href="#pages">↑ 메인</a><span class="label">돌로미티 스키 상세</span></div>
   <div class="g-wrap">
     <div style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">돌로미티 스키 상세</h1>
@@ -869,8 +891,21 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 <div class="detail-view" id="milan"></div>
 <div class="detail-view" id="vatican"></div>
 
+<div class="detail-view" id="food">
+  <div class="g-bar"><a href="#plan">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인</a><span class="label">스팟별 맛집</span></div>
+  <div class="g-wrap">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">스팟별 맛집</h1>
+      <p class="lede">명소 가이드의 스팟마다 걸어서 가기 쉬운 식당과 카페를 세 곳 정도씩 골랐습니다. 오래 영업해 온 유명한 곳 위주입니다. 다만 <b>2027년 1~2월에 문을 여는지, 휴무일과 가격은 확인하지 못했습니다.</b> 가기 전에 각 카드의 "지도에서 보기"로 영업시간과 최근 후기를 확인하세요. 저녁 식당은 대부분 예약하는 편이 좋습니다.</p>
+      <p class="lede" style="font-size:.9rem">가격: € 한 사람 €15 이하 · €€ €15~40 · €€€ €40 이상 (음료 제외, 대략)</p>
+    </div>
+    <nav class="g-index" id="f-index" aria-label="스팟 목록"></nav>
+    <div id="f-list" style="display:flex;flex-direction:column;gap:44px"></div>
+  </div>
+</div>
+
 <div class="words-view" id="words">
-  <div class="g-bar"><a href="#plan">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">여행 이탈리아어</span></div>
+  <div class="g-bar"><a href="#plan">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인</a><span class="label">여행 이탈리아어</span></div>
   <div class="g-wrap">
     <div style="display:flex;flex-direction:column;gap:8px">
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">여행 이탈리아어</h1>
@@ -1126,7 +1161,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         "<p>" + esc(g.p) + "</p>" +
         "<h4>꼭 볼 것</h4><ul>" + g.see.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
         "<dl><div><dt>소요 시간</dt><dd>" + esc(g.t) + "</dd></div><div><dt>입장</dt><dd>" + esc(g.tk) + "</dd></div><div><dt>현장 팁</dt><dd>" + esc(g.tip) + "</dd></div></dl>" +
-        "<a class=\"back\" href=\"#plan\">← 일정으로 돌아가기</a>" +
+        "<div class=\"g-links\"><a class=\"back\" href=\"#plan\">← 일정으로 돌아가기</a><a class=\"back food\" href=\"#f-" + g.id + "\">근처 맛집 →</a></div>" +
         "</article>";
     }).join("");
     list.appendChild(sec);
@@ -1148,6 +1183,266 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       return "<a class=\"more\" href=\"#g-" + g.id + "\">" + (hits.length > 1 ? esc(g.ko) + " " : "") + "자세히 →</a>";
     }).join("");
     li.querySelector(".body").appendChild(row);
+  });
+
+  // Food near each guide spot: [name, kind, price, what, tip, map query]
+  var FOOD = {
+    sella: [
+      ["Rifugio Comici", "산장 식당", "€€€", "사소룽고 봉우리 아래 산장입니다. 산 위에서 먹는 해산물 요리로 유명합니다.", "셀라 고개에서 셀바로 내려가는 구간 근처입니다. 인기가 많아 전화 예약을 권합니다.", "Rifugio Comici Selva di Val Gardena"],
+      ["Rifugio Salei", "산장 식당", "€€", "셀라 고개 쪽 슬로프 옆에 있는 산장입니다. 햇볕 드는 테라스에서 파스타와 칸데를리(빵 경단)를 먹을 수 있습니다.", "셀라론다 중간 점심 장소로 무난합니다.", "Rifugio Salei Passo Sella"],
+      ["Rifugio Maria (사스 포르도이 정상)", "산장 카페·식당", "€€", "포르도이 고개에서 케이블카로 오르는 약 2,950m 정상 산장입니다. 음식보다 전망 때문에 갑니다.", "케이블카는 리프트권과 별도 요금일 수 있습니다. 바람이 강하면 멈춥니다.", "Rifugio Maria Sass Pordoi"]
+    ],
+    lagazuoi: [
+      ["Rifugio Lagazuoi", "산장 식당", "€€", "케이블카 정상역 바로 옆, 약 2,750m 산장입니다. 테라스 전망이 이날의 하이라이트입니다.", "히든 밸리를 내려가기 전에 커피나 이른 점심을 먹기 좋습니다.", "Rifugio Lagazuoi"],
+      ["Rifugio Scotoni", "산장 식당", "€€", "히든 밸리 중간의 산장입니다. 장작불에 구운 고기와 립으로 유명합니다.", "점심 시간에는 붐비니 11:30 전후에 들르면 수월합니다.", "Rifugio Scotoni Alta Badia"],
+      ["Capanna Alpina", "산장 식당", "€€", "히든 밸리 끝, 말 견인 출발점 근처의 산장 식당입니다. 남티롤 가정식 메뉴가 있습니다.", "말 견인을 기다리는 동안 쉬어 가기 좋습니다.", "Capanna Alpina Armentarola"]
+    ],
+    canal: [
+      ["Osteria Bancogiro", "해산물·와인", "€€€", "리알토 다리 옆 대운하 쪽에 테이블이 있는 오스테리아입니다. 운하를 보며 먹을 수 있습니다.", "1월이라도 운하 쪽 바깥 자리는 쌀쌀하니 안쪽 자리도 괜찮습니다.", "Osteria Bancogiro Venezia"],
+      ["Naranzaria", "레스토랑·와인바", "€€€", "리알토 시장 옆 운하변 식당입니다. 해 질 녘 한잔하기 좋습니다.", "저녁 자리는 예약하세요.", "Naranzaria Venezia"],
+      ["Ca' d'Oro alla Vedova", "베네치아 가정식", "€€", "카 도로 정류장 근처 골목의 오래된 식당입니다. 고기완자(폴페테)가 유명합니다.", "현지 손님이 많습니다. 저녁은 예약하는 편이 안전합니다.", "Ca' d'Oro alla Vedova Venezia"]
+    ],
+    rialto: [
+      ["All'Arco", "바카로 (치케티)", "€", "리알토 시장 근처의 작은 바카로입니다. 즉석에서 만드는 크로스티니가 맛있습니다.", "주로 점심까지만 엽니다. 서서 먹는 곳입니다.", "All'Arco Venezia Rialto"],
+      ["Cantina Do Mori", "바카로", "€", "15세기부터 이어졌다는 베네치아에서 가장 오래된 바카로 중 하나입니다.", "작은 와인 한 잔(옴브라)과 치케티로 가볍게 드세요.", "Cantina Do Mori Venezia"],
+      ["Al Mercà", "와인 스탠드", "€", "시장 광장에 있는 아주 작은 가게입니다. 작은 파니니와 와인을 광장에 서서 먹습니다.", "아페리티보 시간대에 현지인이 몰립니다.", "Al Mercà Venezia"]
+    ],
+    sanmarco: [
+      ["Caffè Florian", "역사적 카페", "€€€", "1720년에 문을 연 이탈리아에서 가장 오래된 카페 중 하나입니다. 실내 장식이 화려합니다.", "광장 연주가 있으면 음악 요금이 따로 붙습니다. 핫초콜릿 한 잔으로 경험해 보세요.", "Caffè Florian Venezia"],
+      ["Gran Caffè Quadri", "역사적 카페", "€€€", "플로리안 맞은편의 오래된 카페입니다. 위층은 고급 레스토랑입니다.", "1층 카페만 이용해도 됩니다.", "Gran Caffè Quadri Venezia"],
+      ["Rosa Salva", "제과점", "€", "1870년부터 이어진 베네치아 제과점입니다. 크루아상과 커피로 아침 먹기 좋습니다.", "서서 마시면 훨씬 쌉니다.", "Rosa Salva Venezia"]
+    ],
+    ducale: [
+      ["Trattoria alla Rivetta", "트라토리아", "€€", "두칼레 궁전 뒤 다리 옆의 소박한 식당입니다. 해산물 파스타가 무난합니다.", "산 마르코 근처치고 가격이 합리적입니다.", "Trattoria alla Rivetta Venezia"],
+      ["Osteria alle Testiere", "해산물", "€€€", "테이블이 몇 개뿐인 작은 해산물 식당입니다. 그날 들어온 생선으로 요리합니다.", "자리가 적어 예약이 필수입니다.", "Osteria alle Testiere Venezia"],
+      ["Al Covo", "해산물", "€€€", "카스텔로 지구의 오래된 레스토랑입니다. 베네치아 석호의 해산물을 씁니다.", "예약하세요.", "Ristorante Al Covo Venezia"]
+    ],
+    burano: [
+      ["Trattoria al Gatto Nero", "해산물", "€€€", "부라노의 대표 식당입니다. 망둥이로 만든 리소토(리소토 디 고)가 유명합니다.", "토요일 점심은 꼭 예약하세요. 월요일 휴무로 알려져 있습니다.", "Trattoria al Gatto Nero Burano"],
+      ["Riva Rosa", "해산물", "€€", "운하 옆의 레스토랑입니다. 색색의 집을 보며 먹을 수 있습니다.", "점심 예약을 권합니다.", "Riva Rosa Burano"],
+      ["Panificio Carmelina Palmisano", "과자점", "€", "부라노 전통 버터 과자(부솔라이, 에세)를 파는 가게입니다.", "선물용으로 사기 좋습니다.", "Carmelina Palmisano Burano"]
+    ],
+    bacaro: [
+      ["Cantine del Vino già Schiavi", "바카로", "€", "도르소두로의 오래된 와인 가게 겸 바카로입니다. 크로스티니 종류가 많습니다.", "운하 맞은편으로 곤돌라 공방(스퀘로)이 보입니다.", "Cantine del Vino già Schiavi Venezia"],
+      ["Osteria al Squero", "바카로", "€", "곤돌라 공방 바로 맞은편 바카로입니다. 운하 난간에 서서 치케티를 먹습니다.", "해 질 녘에 가장 붐빕니다.", "Osteria al Squero Venezia"],
+      ["Al Timon", "바카로·스테이크", "€€", "칸나레조 운하 옆 바카로입니다. 운하에 띄운 배 위에서도 먹을 수 있습니다.", "저녁에 활기찹니다. 고기 요리도 있습니다.", "Al Timon Venezia"]
+    ],
+    campo: [
+      ["Osteria Le Logge", "토스카나 요리", "€€€", "캄포 광장 바로 뒤의 오래된 약국 건물을 쓴 식당입니다. 시에나 대표 맛집으로 꼽힙니다.", "저녁은 예약하세요.", "Osteria Le Logge Siena"],
+      ["Antica Osteria Da Divo", "토스카나 요리", "€€€", "에트루리아 시대 동굴 위에 지은 식당입니다. 지하 석굴 자리가 특별합니다.", "예약할 때 지하 자리를 부탁해 보세요.", "Antica Osteria Da Divo Siena"],
+      ["Nannini", "제과점·카페", "€", "시에나의 오래된 제과점입니다. 판포르테와 리차렐리(아몬드 과자)를 팝니다.", "Banchi di Sopra 거리에 있습니다. 선물용으로 좋습니다.", "Pasticceria Nannini Siena"]
+    ],
+    duomosiena: [
+      ["La Taverna di San Giuseppe", "토스카나 요리", "€€€", "대성당 남쪽 골목의 인기 식당입니다. 피치 파스타와 송로버섯 요리가 유명합니다.", "인기가 많아 예약이 필수입니다.", "La Taverna di San Giuseppe Siena"],
+      ["Enoteca I Terzi", "와인바·식당", "€€", "중세 탑 건물 안의 와인바입니다. 치즈와 살루미 모둠이 좋습니다.", "와인을 잔으로 고를 수 있습니다.", "Enoteca I Terzi Siena"],
+      ["Osteria La Chiacchera", "트라토리아", "€", "가파른 골목에 있는 작고 저렴한 식당입니다. 피치와 수프 같은 시에나 가정식을 냅니다.", "예약을 받지 않을 때가 많아 일찍 가세요.", "Osteria La Chiacchera Siena"]
+    ],
+    orcia: [
+      ["Osteria La Porta", "토스카나 요리", "€€", "몬티키엘로 마을 입구의 식당입니다. 테라스에서 발도르차 언덕이 내려다보입니다.", "피엔차에서 차로 약 15분입니다. 예약을 권합니다.", "Osteria La Porta Monticchiello"],
+      ["Osteria del Leone", "토스카나 요리", "€€", "온천 광장으로 유명한 바뇨 비뇨니 마을의 식당입니다.", "점심을 먹고 온천 광장을 구경하는 동선이 좋습니다.", "Osteria del Leone Bagno Vignoni"],
+      ["Podere Il Casale", "농장 (치즈 시식)", "€€", "피엔차 근처의 유기농 농장입니다. 직접 만든 페코리노 치즈를 맛보고 식사할 수 있습니다.", "겨울에는 운영 여부를 미리 확인하세요.", "Podere Il Casale Pienza"]
+    ],
+    pienza: [
+      ["Trattoria Latte di Luna", "트라토리아", "€€", "피엔차 성문 근처의 인기 식당입니다. 통돼지 구이(마이알리노)와 피치가 유명합니다.", "작은 식당이라 예약하세요.", "Trattoria Latte di Luna Pienza"],
+      ["Sette di Vino", "와인바", "€", "작은 광장의 와인바입니다. 페코리노 치즈와 수프로 가볍게 먹기 좋습니다.", "현금을 준비하세요.", "Sette di Vino Pienza"],
+      ["Marusco e Maria", "치즈 가게", "€", "피엔차 중심가의 치즈 가게입니다. 숙성 정도가 다른 페코리노를 맛볼 수 있습니다.", "진공 포장을 부탁하면 들고 다니기 편합니다.", "Marusco e Maria Pienza"]
+    ],
+    montepulciano: [
+      ["Osteria Acquacheta", "토스카나 요리 (고기)", "€€", "긴 공용 테이블에서 먹는 작은 식당입니다. 비스테카 알라 피오렌티나(T본 스테이크)로 유명합니다.", "예약이 아주 어렵습니다. 미리 전화나 메일로 하세요.", "Osteria Acquacheta Montepulciano"],
+      ["Caffè Poliziano", "역사적 카페·식당", "€€", "1868년에 연 아르누보 양식 카페입니다. 창가에서 발 디 키아나 평야가 보입니다.", "아침이나 오후 커피로 들르기 좋습니다.", "Caffè Poliziano Montepulciano"],
+      ["La Grotta", "토스카나 요리", "€€€", "산 비아조 성당 맞은편의 식당입니다. 정원 자리에서 성당이 보입니다.", "산 비아조 구경과 묶으면 좋습니다.", "Ristorante La Grotta Montepulciano"]
+    ],
+    colosseo: [
+      ["La Taverna dei Fori Imperiali", "로마 요리", "€€", "콜로세움에서 걸어서 5분 거리인 몬티 지구의 가족 식당입니다. 카치오 에 페페가 유명합니다.", "인기가 많아 예약이 필수입니다.", "La Taverna dei Fori Imperiali Roma"],
+      ["Li Rioni", "피자", "€", "콜로세움 뒤쪽 골목의 로마식 얇은 피자집입니다.", "저녁에만 엽니다.", "Li Rioni Roma"],
+      ["Ai Tre Scalini", "와인바", "€€", "담쟁이로 덮인 몬티의 와인바입니다. 치즈와 간단한 요리가 있습니다.", "아페리티보 시간대에 좋습니다.", "Ai Tre Scalini Roma"]
+    ],
+    foro: [
+      ["Trattoria Luzzi", "트라토리아", "€", "콜로세움 동쪽의 저렴하고 푸짐한 식당입니다.", "관광지 근처치고 가격이 착합니다. 줄이 생길 수 있습니다.", "Trattoria Luzzi Roma"],
+      ["Alle Carrette", "피자", "€", "포로 로마노 북쪽 몬티 골목의 피자집입니다.", "저녁에 붐빕니다.", "Alle Carrette Roma"],
+      ["Panella", "제과점·빵집", "€", "에스퀼리노 지구의 유명 빵집입니다. 피자 조각과 빵, 아침 메뉴가 있습니다.", "포로 관람 전 아침이나 간식으로 좋습니다.", "Panella Roma Via Merulana"]
+    ],
+    campidoglio: [
+      ["Terrazza Caffarelli", "박물관 카페", "€€", "카피톨리니 박물관 안 테라스 카페입니다. 로마 지붕들이 내려다보입니다.", "박물관 입장권이 있으면 관람 중에 쉬기 좋습니다.", "Terrazza Caffarelli Roma"],
+      ["La Taverna degli Amici", "로마 요리", "€€", "캄피돌리오 아래 조용한 광장의 식당입니다.", "바깥 자리는 겨울에도 난로를 켭니다.", "La Taverna degli Amici Roma"],
+      ["Vecchia Roma", "로마 요리", "€€€", "캄피텔리 광장의 오래된 식당입니다.", "캄피돌리오에서 유대인 지구로 가는 길에 있습니다.", "Ristorante Vecchia Roma Piazza Campitelli"]
+    ],
+    vittoriano: [
+      ["Antica Birreria Peroni", "맥주집·로마 요리", "€", "1906년부터 이어진 맥주집입니다. 소시지와 간단한 로마 요리를 냅니다.", "빠르고 저렴하게 먹기 좋습니다.", "Antica Birreria Peroni Roma"],
+      ["Ristorante Abruzzi", "로마 요리", "€€", "산티 아포스톨리 광장 근처의 오래된 식당입니다. 현지인 단골이 많습니다.", "점심 코스로 무난합니다.", "Ristorante Abruzzi Roma"],
+      ["Pizza Florida", "조각 피자", "€", "라르고 아르젠티나 근처의 조각 피자(알 탈리오)집입니다.", "무게로 계산합니다. 원하는 크기를 손으로 보여 주세요.", "Pizza Florida Roma"]
+    ],
+    vaticani: [
+      ["Pizzarium (Bonci)", "조각 피자", "€", "바티칸 박물관 근처의 유명 조각 피자집입니다. 토핑이 다양합니다.", "Cipro 역 근처입니다. 앉을 자리가 거의 없습니다.", "Pizzarium Bonci Roma"],
+      ["Old Bridge", "젤라테리아", "€", "바티칸 성벽 맞은편의 작은 젤라토 가게입니다. 양이 넉넉합니다.", "박물관 줄 서기 전후에 들르기 좋습니다.", "Old Bridge Gelateria Roma"],
+      ["Fa-Bìo", "샌드위치·샐러드", "€", "아주 작은 가게에서 신선한 재료로 샌드위치와 샐러드를 만듭니다.", "점심을 포장해서 가기 좋습니다.", "Fa-Bio Roma Via Germanico"]
+    ],
+    sanpietro: [
+      ["Dal Toscano", "토스카나 요리", "€€", "1937년부터 이어진 토스카나 식당입니다. 숯불 스테이크가 유명합니다.", "저녁 예약을 권합니다.", "Dal Toscano Roma"],
+      ["Hostaria Dino e Tony", "로마 요리", "€€", "바티칸 북쪽의 가족 식당입니다. 양이 많습니다.", "현금만 받는다는 후기가 많으니 확인하세요.", "Hostaria Dino e Tony Roma"],
+      ["Pastasciutta", "생파스타 테이크아웃", "€", "그 자리에서 뽑은 생면 파스타를 종이 그릇에 담아 주는 가게입니다.", "줄이 금방 줄어듭니다. 빠른 점심에 좋습니다.", "Pastasciutta Roma Via delle Grazie"]
+    ],
+    angelo: [
+      ["Il Sorpasso", "와인바·식당", "€€", "프라티 지구의 인기 비스트로입니다. 살루미와 제철 요리가 좋습니다.", "저녁은 예약하세요.", "Il Sorpasso Roma"],
+      ["Ristorante Da Cesare", "로마 요리", "€€", "산탄젤로 성에서 걸어서 10분인 오래된 식당입니다.", "점심 세트가 있는지 물어보세요.", "Ristorante Da Cesare Via Crescenzio Roma"],
+      ["Gelateria dei Gracchi", "젤라테리아", "€", "제철 재료로 만드는 젤라토 가게입니다.", "과일 맛을 추천합니다.", "Gelateria dei Gracchi Roma"]
+    ],
+    navona: [
+      ["Da Francesco", "로마 요리·피자", "€€", "나보나 광장 서쪽 골목의 활기찬 식당입니다. 피자와 파스타가 모두 있습니다.", "예약을 받지 않을 때가 많아 일찍 가세요.", "Da Francesco Roma Piazza del Fico"],
+      ["Cul de Sac", "와인바", "€€", "로마에서 가장 오래된 와인바 중 하나입니다. 와인 목록이 아주 깁니다.", "좁고 붐빕니다.", "Cul de Sac Roma"],
+      ["Pizzeria Da Baffetto", "피자", "€", "로마식 얇은 피자로 유명한 오래된 피자집입니다.", "저녁에 줄이 깁니다. 현금을 준비하세요.", "Pizzeria Da Baffetto Roma"]
+    ],
+    pantheon: [
+      ["Armando al Pantheon", "로마 요리", "€€", "판테온 바로 옆의 가족 식당입니다. 1961년부터 영업했습니다.", "몇 주 전에 온라인으로 예약하세요.", "Armando al Pantheon Roma"],
+      ["Tazza d'Oro", "카페", "€", "판테온 옆 커피 가게입니다. 여름에는 그라니타 디 카페가 유명하고 겨울에는 에스프레소를 마십니다.", "계산대에서 먼저 결제하고 영수증을 바에 내밉니다.", "Tazza d'Oro Roma"],
+      ["Giolitti", "젤라테리아·카페", "€", "1900년부터 이어진 젤라토 가게입니다.", "계산을 먼저 하고 주문합니다.", "Giolitti Roma"]
+    ],
+    trevi: [
+      ["Il Chianti", "토스카나 요리", "€€", "트레비 분수에서 몇 걸음 떨어진 토스카나 와인바 겸 식당입니다.", "관광지 한가운데치고 평이 좋습니다.", "Il Chianti Roma"],
+      ["Pane e Salame", "살루미·파니니", "€", "치즈와 살루미 모둠, 파니니를 파는 작은 가게입니다.", "자리가 적어 점심 피크는 피하세요.", "Pane e Salame Roma"],
+      ["Piccolo Buco", "피자", "€", "트레비 근처의 작은 피자집입니다. 반죽을 오래 숙성합니다.", "줄을 서는 경우가 많습니다.", "Piccolo Buco Roma"]
+    ],
+    borghese: [
+      ["Caffè delle Arti", "카페·식당", "€€", "보르게세 공원 안 국립현대미술관(GNAM) 옆의 카페입니다.", "미술관 관람 뒤 공원을 걸어가 쉬기 좋습니다.", "Caffè delle Arti Roma"],
+      ["Al Ceppo", "이탈리아 요리", "€€€", "파리올리 지구의 오래된 레스토랑입니다. 숯불 요리를 냅니다.", "저녁 예약을 권합니다.", "Al Ceppo Roma"],
+      ["Pinsere", "피사 (로마식 타원 피자)", "€", "작은 테이크아웃 가게입니다. 바삭한 피사를 조각으로 팝니다.", "평일 위주로 열 수 있으니 확인하세요.", "Pinsere Roma"]
+    ],
+    pincio: [
+      ["Casina Valadier", "레스토랑·카페", "€€€", "핀초 언덕 위 19세기 건물의 레스토랑입니다. 테라스에서 로마 시내가 보입니다.", "커피나 아페리티보만 마셔도 됩니다.", "Casina Valadier Roma"],
+      ["Canova / Rosati", "역사적 카페", "€€", "포폴로 광장 양쪽에 마주 보고 있는 두 오래된 카페입니다.", "광장 바깥 자리는 값이 비쌉니다.", "Caffè Rosati Piazza del Popolo"],
+      ["Dal Bolognese", "볼로냐 요리", "€€€", "포폴로 광장의 고급 식당입니다. 생햄과 라구 파스타가 유명합니다.", "예약하세요.", "Dal Bolognese Roma"]
+    ],
+    spagna: [
+      ["Babington's Tea Rooms", "찻집", "€€", "스페인 계단 바로 옆의 1893년 영국식 찻집입니다.", "가격이 높지만 분위기를 경험하기 좋습니다.", "Babington's Tea Rooms Roma"],
+      ["Antico Caffè Greco", "역사적 카페", "€€", "1760년에 연 카페입니다. 괴테, 바이런 같은 예술가가 드나들었습니다.", "바에 서서 마시면 훨씬 쌉니다. 최근 영업 여부를 꼭 확인하세요.", "Antico Caffè Greco Roma"],
+      ["Pastificio Guerra", "파스타 테이크아웃", "€", "스페인 계단 근처의 파스타 가게입니다. 점심 무렵 그날의 파스타를 아주 싸게 팝니다.", "일찍 떨어지니 13시 전에 가세요.", "Pastificio Guerra Roma"]
+    ],
+    sanluigi: [
+      ["Sant'Eustachio Il Caffè", "카페", "€", "1938년부터 이어진 로마의 유명 커피집입니다. 크림이 진한 에스프레소가 특징입니다.", "설탕이 미리 들어가니 원하지 않으면 '센차 추케로'라고 말하세요.", "Sant'Eustachio Il Caffè Roma"],
+      ["Gelateria Della Palma", "젤라테리아", "€", "맛이 아주 많은 젤라토 가게입니다. 판테온과 산 루이지 사이에 있습니다.", "아이스크림 고르기에 시간이 걸리니 미리 정해 가세요.", "Gelateria Della Palma Roma"],
+      ["Roscioli Caffè", "제과점·카페", "€", "로시올리 가족이 운영하는 카페입니다. 마리토초(크림빵)가 유명합니다.", "아침에 가기 좋습니다.", "Roscioli Caffè Pasticceria Roma"]
+    ],
+    ghetto: [
+      ["Nonna Betta", "로마 유대 요리", "€€", "유대인 지구의 식당입니다. 통째로 튀긴 아티초크(카르초피 알라 주디아)가 유명합니다.", "1~2월이 아티초크 제철입니다. 금요일 저녁과 토요일 점심 영업 여부를 확인하세요.", "Nonna Betta Roma"],
+      ["Pasticceria Boccione", "유대 제과점", "€", "간판 없는 오래된 제과점입니다. 리코타 체리 파이와 견과류 과자가 유명합니다.", "금요일 오후부터 토요일까지 닫습니다.", "Pasticceria Boccione Roma"],
+      ["Salumeria Roscioli", "로마 요리·델리", "€€€", "캄포 데 피오리 근처의 델리 겸 식당입니다. 카르보나라가 유명합니다.", "예약이 필수입니다. 근처 Antico Forno Roscioli 빵집의 피자 비앙카도 좋습니다.", "Salumeria Roscioli Roma"]
+    ],
+    trastevere: [
+      ["Da Enzo al 29", "로마 요리", "€€", "트라스테베레의 작은 가족 식당입니다. 카르보나라와 아티초크가 인기입니다.", "예약을 받지 않을 때가 많아 문 열기 전에 줄을 서세요.", "Da Enzo al 29 Roma"],
+      ["Ai Marmi (Panattoni)", "피자", "€", "대리석 테이블이 늘어선 오래된 피자집입니다. 별명이 '시체 안치소'일 만큼 테이블이 차갑습니다.", "저녁에만 엽니다. 수요일 휴무로 알려져 있습니다.", "Pizzeria Ai Marmi Roma"],
+      ["Supplì Roma", "튀김 간식", "€", "로마식 주먹밥 튀김(수플리)을 파는 작은 가게입니다.", "걸으면서 먹기 좋습니다.", "Supplì Roma Trastevere"]
+    ],
+    appia: [
+      ["Hostaria Antica Roma", "로마 요리", "€€", "아피아 가도 옆, 고대 무덤 유적 안에 자리 잡은 식당입니다.", "점심 예약을 권합니다.", "Hostaria Antica Roma Via Appia"],
+      ["Qui Nun Se More Mai", "트라토리아", "€€", "아피아 가도 입구 쪽의 소박한 로마 식당입니다. 숯불 고기가 좋습니다.", "카타콤베 관람 뒤 점심에 좋습니다.", "Qui Nun Se More Mai Roma"],
+      ["Appia Antica Caffè", "카페", "€", "자전거 대여점을 겸한 카페입니다. 샌드위치와 커피가 있습니다.", "가볍게 쉬어 가기 좋습니다.", "Appia Antica Caffè Roma"]
+    ],
+    maggiore: [
+      ["Trattoria Gianni", "볼로냐 요리", "€€", "마조레 광장 바로 옆 골목의 트라토리아입니다. 탈리아텔레 알 라구가 유명합니다.", "예약하세요.", "Trattoria Gianni Bologna"],
+      ["Ristorante Diana", "볼로냐 요리", "€€€", "1909년부터 이어진 볼로냐의 대표 노포입니다. 토르텔리니 인 브로도가 좋습니다.", "예약하세요.", "Ristorante Diana Bologna"],
+      ["Sfoglia Rina", "생파스타", "€€", "생파스타 가게 겸 식당입니다. 손으로 민 토르텔리니를 먹을 수 있습니다.", "점심에 줄이 깁니다.", "Sfoglia Rina Bologna"]
+    ],
+    quadrilatero: [
+      ["Osteria del Sole", "선술집", "€", "1465년부터 이어졌다는 선술집입니다. 와인만 팔고, 음식은 주변 가게에서 사 와서 먹습니다.", "옆 가게들에서 치즈와 햄을 사 오세요.", "Osteria del Sole Bologna"],
+      ["Tamburini", "델리·식당", "€€", "1932년부터 이어진 유명 식료품점입니다. 셀프 식당에서 파스타와 모둠을 먹을 수 있습니다.", "모르타델라를 꼭 맛보세요.", "Tamburini Bologna"],
+      ["Simoni", "살루미 가게", "€€", "콰드릴라테로 골목의 햄·치즈 가게입니다. 가게 앞에서 모둠 접시를 먹을 수 있습니다.", "아페리티보 시간대에 좋습니다.", "Salumeria Simoni Bologna"]
+    ],
+    archiginnasio: [
+      ["Caffè Zanarini", "역사적 카페", "€", "아르키진나시오 바로 앞 갈바니 광장의 오래된 카페입니다.", "아침 커피와 빵으로 좋습니다.", "Caffè Zanarini Bologna"],
+      ["Trattoria Anna Maria", "볼로냐 요리", "€€", "대학가 근처의 트라토리아입니다. 벽에 배우와 가수 사진이 가득합니다.", "예약하세요.", "Trattoria Anna Maria Bologna"],
+      ["Osteria dell'Orsa", "오스테리아", "€", "대학생이 많은 저렴하고 활기찬 식당입니다. 라구 파스타가 무난합니다.", "공용 테이블입니다. 예약을 받지 않습니다.", "Osteria dell'Orsa Bologna"]
+    ],
+    cenacolo: [
+      ["Pasticceria Marchesi", "제과점·카페", "€€", "1824년에 연 밀라노의 유서 깊은 제과점입니다. 최후의 만찬 성당에서 걸어서 몇 분 거리입니다.", "파네토네와 초콜릿이 유명합니다.", "Pasticceria Marchesi Santa Maria alla Porta"],
+      ["Biffi", "제과점·카페", "€€", "코르소 마젠타의 1847년 제과점입니다.", "관람 전후 커피를 마시기 좋습니다.", "Biffi Pasticceria Corso Magenta"],
+      ["La Brisa", "이탈리아 요리", "€€€", "조용한 정원이 있는 레스토랑입니다.", "점심 예약을 권합니다.", "Ristorante La Brisa Milano"]
+    ],
+    sforza: [
+      ["Trattoria Milanese", "밀라노 요리", "€€", "오래된 밀라노 가정식 식당입니다. 오소부코와 사프란 리소토가 대표 메뉴입니다.", "예약하세요.", "Trattoria Milanese Via Santa Marta"],
+      ["Bar Magenta", "역사적 바", "€", "1907년부터 이어진 바입니다. 샌드위치와 맥주가 있습니다.", "점심과 저녁 사이에도 엽니다.", "Bar Magenta Milano"],
+      ["Princi", "빵집", "€", "밀라노의 유명 빵집입니다. 피자 조각, 빵, 디저트를 고를 수 있습니다.", "성 근처와 브레라에 지점이 있습니다.", "Princi Milano"]
+    ],
+    brera: [
+      ["Latteria di San Marco", "가정식", "€€", "테이블 몇 개뿐인 작은 식당입니다. 매일 메뉴가 바뀝니다.", "예약을 받지 않을 때가 많아 일찍 가세요.", "Latteria di San Marco Milano"],
+      ["Bar Jamaica", "역사적 바", "€€", "20세기 화가와 작가들이 드나든 브레라의 바입니다.", "아페리티보로 들르기 좋습니다.", "Bar Jamaica Milano"],
+      ["Torre di Pisa", "토스카나 요리", "€€", "브레라 골목의 토스카나 식당입니다.", "저녁 예약을 권합니다.", "Trattoria Torre di Pisa Milano"]
+    ],
+    duomomi: [
+      ["Luini", "판체로티 (튀긴 만두빵)", "€", "두오모 뒤 골목의 판체로티 가게입니다. 1949년부터 영업했습니다.", "줄이 길지만 빨리 줄어듭니다.", "Luini Milano"],
+      ["Peck", "고급 식료품점", "€€€", "밀라노의 유명 식료품점입니다. 치즈와 햄, 위층에 카페가 있습니다.", "선물을 사기 좋습니다.", "Peck Milano Via Spadari"],
+      ["Rinascente 식품관", "푸드홀·테라스", "€€", "백화점 꼭대기 층 식품관입니다. 테라스에서 두오모 첨탑이 아주 가까이 보입니다.", "두오모 옥상에 오르지 못하면 대안으로 좋습니다.", "Rinascente Milano Duomo"]
+    ],
+    galleria: [
+      ["Camparino in Galleria", "역사적 바", "€€", "갤러리아 입구의 1915년 바입니다. 캄파리 소다를 처음 판 곳으로 유명합니다.", "바에 서서 마시면 저렴합니다. 17세에게는 무알코올 음료를 주문하세요.", "Camparino in Galleria Milano"],
+      ["Marchesi 1824 (갤러리아점)", "제과점·카페", "€€", "갤러리아 2층의 제과점 카페입니다. 창가에서 갤러리아가 내려다보입니다.", "아침이나 오후 디저트로 좋습니다.", "Marchesi 1824 Galleria"],
+      ["Savini", "고급 레스토랑", "€€€", "1867년부터 이어진 갤러리아의 레스토랑입니다. 오페라 전후 식사 장소로 유명했습니다.", "스칼라 공연 전 저녁으로 좋습니다. 예약하세요.", "Savini Milano"]
+    ],
+    navigli: [
+      ["Al Pont de Ferr", "오스테리아", "€€€", "나빌리오 그란데 옆의 오스테리아입니다. 창의적인 이탈리아 요리를 냅니다.", "예약하세요.", "Al Pont de Ferr Milano"],
+      ["El Brellin", "밀라노 요리", "€€", "빨래터 골목(비콜로 데이 라반다이) 옆의 식당입니다.", "아페리티보와 저녁 모두 가능합니다.", "El Brellin Milano"],
+      ["Mag Café", "칵테일 바", "€€", "나빌리의 인기 칵테일 바입니다.", "17세에게는 무알코올 칵테일을 주문하세요.", "Mag Cafe Milano"]
+    ]
+  };
+  var fIdx = document.getElementById("f-index");
+  var fList = document.getElementById("f-list");
+  CITIES.forEach(function (c) {
+    var items = G.filter(function (g) { return g.c === c[0] && FOOD[g.id]; });
+    if (!items.length) return;
+    var grp = document.createElement("div");
+    grp.className = "grp";
+    grp.innerHTML = "<b>" + c[1] + "</b><div class=\"links\">" + items.map(function (g) {
+      return "<a href=\"#f-" + g.id + "\">" + esc(g.ko) + "</a>";
+    }).join("") + "</div>";
+    fIdx.appendChild(grp);
+    var sec = document.createElement("section");
+    sec.className = "g-city";
+    sec.innerHTML = "<h2>" + c[1] + "</h2>" + items.map(function (g) {
+      return "<article class=\"g\" id=\"f-" + g.id + "\">" +
+        "<div class=\"g-head\"><h3>" + esc(g.ko) + "</h3><span class=\"it\">" + esc(g.it) + "</span><span class=\"when\">" + esc(g.when) + "</span></div>" +
+        "<div class=\"f-list\">" + FOOD[g.id].map(function (r) {
+          return "<div class=\"r\"><b>" + esc(r[0]) + "</b><span class=\"ty\"><span>" + esc(r[1]) + "</span><span class=\"pr\">" + r[2] + "</span></span>" +
+            "<p>" + esc(r[3]) + "</p><span class=\"tp\">" + esc(r[4]) + "</span>" +
+            "<a class=\"mp\" href=\"https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(r[5]) + "\" target=\"_blank\" rel=\"noopener\">지도에서 보기 ↗</a></div>";
+        }).join("") + "</div>" +
+        "<div class=\"g-links\"><a class=\"back\" href=\"#g-" + g.id + "\">← 명소 가이드</a><a class=\"back\" href=\"#plan\">← 일정으로 돌아가기</a></div>" +
+        "</article>";
+    }).join("");
+    fList.appendChild(sec);
+  });
+
+  // Ski page: photos of key spots, placed under each day's map. [file, artist, licence, page, w, h, title, note]
+  var WM = "Wolfgang Moroder";
+  var SKPH = {
+    corvara: ["img/sk-corvara.jpg", "Unterillertaler", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Corvara_mit_dem_Sassongher.jpg", 800, 600, "코르바라와 사소웅게르", "숙소 마을. 뒤의 뾰족한 봉우리가 사소웅게르입니다 (여름 사진)"],
+    campolongo: ["img/sk-campolongo.jpg", "Idéfix", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Campolongo0001.jpg", 500, 375, "캄폴롱고 고개", "③ 아라바 방향 리프트를 타는 곳 (여름 사진)"],
+    arabba: ["img/sk-arabba.jpg", "Alexander Hoernigk", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Arabba_2002-09-26_08.05.18.jpg", 800, 626, "아라바", "④ 길이 여러 갈래인 마을. 주황 표지를 잘 보세요"],
+    marmolada: ["img/sk-marmolada.jpg", "Michael 2015", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Marmolata,_3343m.jpg", 800, 450, "마르몰라다 (3,343m)", "④ 아라바–포르도이 구간에서 보이는 돌로미티 최고봉"],
+    pordoi: ["img/sk-pordoi.jpg", "Egil", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Passo_pordoi.jpg", 800, 482, "포르도이 고개", "⑤ 사스 포르도이 케이블카 출발점, 점심 후보지"],
+    boe: ["img/sk-boe.jpg", "Mauro742", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Piz_Bo%C3%A8_from_forcella_Pordoi.jpg", 800, 600, "피츠 보에 (3,152m)", "셀라 산군의 최고봉. 셀라론다가 이 산군을 한 바퀴 돕니다"],
+    passosella: ["img/sk-passosella.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Langkofel_group_from_Sellajoch_Col_Rodella_Fassa.jpg", 800, 718, "셀라 고개에서 본 사소룽고", "⑥~⑦ 콜 로델라·셀라 고개 구간의 대표 풍경"],
+    sassolungo: ["img/sk-sassolungo.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Saslonch_da_Mont_de_Seuc.jpg", 800, 376, "사소룽고 (겨울)", "⑦ 셀바로 내려가는 동안 오른쪽에 계속 보입니다"],
+    gardena: ["img/sk-gardena.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Frea_pass_Sella_group_Dolomites.jpg", 800, 382, "가르데나 고개와 셀라 산군", "⑧~⑨ 14:30까지 넘어야 하는 마지막 고개"],
+    granrisa: ["img/sk-granrisa.jpg", "Asenoner", "CC0", "https://commons.wikimedia.org/wiki/File:Gran_Risa_in_winter_at_the_middle_section.jpg", 800, 450, "그란 리사 (라 빌라)", "⑥ 월드컵 대회전 코스(검정). 상급자만"]
+  };
+  function lagPh(i, title, note) { var x = PHOTOS.lagazuoi[i]; return [x[0], x[1], x[2], x[3], x[4], x[5], title, note]; }
+  SKPH.falzarego = lagPh(1, "팔차레고 고개 케이블카 승강장", "① 택시에서 내리는 곳. 왼쪽 건물이 매표소입니다 (여름 사진)");
+  SKPH.lagazuoi = lagPh(0, "라가주오이 케이블카", "② 팔차레고 고개 → 정상(2,778m)");
+  var SKDAY = {
+    "s-27": ["corvara", "campolongo", "arabba", "marmolada", "pordoi", "passosella", "sassolungo", "gardena"],
+    "s-28": ["falzarego", "lagazuoi", "granrisa"],
+    "s-29": ["boe", "corvara"]
+  };
+  Object.keys(SKDAY).forEach(function (sid) {
+    var map = document.querySelector("#" + sid + " .s-map");
+    if (!map) return;
+    var box = document.createElement("div");
+    box.className = "s-ph";
+    box.innerHTML = SKDAY[sid].map(function (k) {
+      var x = SKPH[k];
+      return "<figure><img src=\"" + x[0] + "\" width=\"" + x[4] + "\" height=\"" + x[5] + "\" loading=\"lazy\" decoding=\"async\" alt=\"" + attr(x[6]) + "\">" +
+        "<figcaption><b>" + esc(x[6]) + "</b>" + esc(x[7]) + "<br>사진: " + attr(x[1]) + " · " + attr(x[2]) + " · <a href=\"" + attr(x[3]) + "\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a></figcaption></figure>";
+    }).join("");
+    map.parentNode.insertBefore(box, map.nextSibling);
   });
 
   // Travel Italian
@@ -1310,7 +1605,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     return '<figure class="s-map" style="margin:0">' + s + '<div class="s-legend">' + leg + '</div><figcaption>개략도입니다. 위치 관계만 나타내며 축척과 실제 길은 정확하지 않습니다. 현장에서는 Google 지도로 길을 찾으세요.</figcaption></figure>';
   }
   function renderDetail(D) {
-    var h = '<div class="g-bar"><a href="' + D.back + '">← ' + D.title.replace(" 동선", "") + ' 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+    var h = '<div class="g-bar"><a href="' + D.back + '">← ' + D.title.replace(" 동선", "") + ' 일정</a><a class="up" href="#pages">↑ 메인</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
       '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
       '<nav class="g-index" aria-label="날짜"><div class="grp"><b>날짜</b><div class="links">' +
       D.days.map(function (d) { return '<a href="#' + d.id + '">' + d.d + ' ' + d.short + '</a>'; }).join("") + '</div></div></nav>';
@@ -1729,7 +2024,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     "반 고흐 〈피에타〉": "vangogh", "마티스 · 샤갈 · 달리": "moderna", "예언자 요나": "giona", "델포이의 무녀": "delfica", "모세의 시련": "mose", "나선형 계단": "scala" };
   VTPH.scala = PHOTOS.vaticani[0];
   function renderMuseum(D) {
-    var h = '<div class="g-bar"><a href="#d-2-2">← 2/2 바티칸 일정</a><a class="up" href="#pages">↑ 메인 맨 위</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
+    var h = '<div class="g-bar"><a href="#d-2-2">← 2/2 바티칸 일정</a><a class="up" href="#pages">↑ 메인</a><span class="label">' + D.title + '</span></div><div class="g-wrap">' +
       '<div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">' + D.title + '</h1><p class="lede">' + D.lede + '</p></div>' +
       photosHTML({ id: "vaticani", ko: "바티칸 박물관" }) +
       '<nav class="g-index" aria-label="구역"><div class="grp"><b>구역</b><div class="links">' +
@@ -1785,6 +2080,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#rome" || h.indexOf("#r-") === 0) return "rome";
     if (h === "#milan" || h.indexOf("#m-") === 0) return "milan";
     if (h === "#vatican" || h.indexOf("#vt-") === 0) return "vatican";
+    if (h === "#food" || h.indexOf("#f-") === 0) return "food";
     return null;
   }
   function route() {
@@ -1798,8 +2094,9 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("rome", want === "rome");
     document.body.classList.toggle("milan", want === "milan");
     document.body.classList.toggle("vatican", want === "vatican");
+    document.body.classList.toggle("food", want === "food");
     if (want) {
-      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#vatican"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#vatican", "#food"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);

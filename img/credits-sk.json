@@ -1,0 +1,92 @@
+﻿{
+    "campolongo":  {
+                       "f":  "img/sk-campolongo.jpg",
+                       "file":  "Campolongo0001.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Campolongo0001.jpg",
+                       "artist":  "No machine-readable author provided. Idéfix~commonswiki assumed (based on copyright claims).",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  500,
+                       "h":  375
+                   },
+    "arabba":  {
+                   "f":  "img/sk-arabba.jpg",
+                   "file":  "Arabba_2002-09-26_08.05.18.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Arabba_2002-09-26_08.05.18.jpg",
+                   "artist":  "Alexander Hoernigk",
+                   "lic":  "CC BY 3.0",
+                   "w":  800,
+                   "h":  626
+               },
+    "pordoi":  {
+                   "f":  "img/sk-pordoi.jpg",
+                   "file":  "Passo_pordoi.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Passo_pordoi.jpg",
+                   "artist":  "No machine-readable author provided. Egil assumed (based on copyright claims).",
+                   "lic":  "CC BY 2.5",
+                   "w":  800,
+                   "h":  482
+               },
+    "marmolada":  {
+                      "f":  "img/sk-marmolada.jpg",
+                      "file":  "Marmolata,_3343m.jpg",
+                      "page":  "https://commons.wikimedia.org/wiki/File:Marmolata,_3343m.jpg",
+                      "artist":  "2015 Michael 2015",
+                      "lic":  "CC BY-SA 4.0",
+                      "w":  800,
+                      "h":  450
+                  },
+    "passosella":  {
+                       "f":  "img/sk-passosella.jpg",
+                       "file":  "Langkofel_group_from_Sellajoch_Col_Rodella_Fassa.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Langkofel_group_from_Sellajoch_Col_Rodella_Fassa.jpg",
+                       "artist":  "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  718
+                   },
+    "sassolungo":  {
+                       "f":  "img/sk-sassolungo.jpg",
+                       "file":  "Saslonch_da_Mont_de_Seuc.jpg",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Saslonch_da_Mont_de_Seuc.jpg",
+                       "artist":  "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+                       "lic":  "CC BY-SA 3.0",
+                       "w":  800,
+                       "h":  376
+                   },
+    "gardena":  {
+                    "f":  "img/sk-gardena.jpg",
+                    "file":  "Frea_pass_Sella_group_Dolomites.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Frea_pass_Sella_group_Dolomites.jpg",
+                    "artist":  "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+                    "lic":  "CC BY-SA 3.0",
+                    "w":  800,
+                    "h":  382
+                },
+    "corvara":  {
+                    "f":  "img/sk-corvara.jpg",
+                    "file":  "Corvara_mit_dem_Sassongher.jpg",
+                    "page":  "https://commons.wikimedia.org/wiki/File:Corvara_mit_dem_Sassongher.jpg",
+                    "artist":  "Unterillertaler",
+                    "lic":  "CC BY-SA 3.0",
+                    "w":  800,
+                    "h":  600
+                },
+    "granrisa":  {
+                     "f":  "img/sk-granrisa.jpg",
+                     "file":  "Gran_Risa_in_winter_at_the_middle_section.jpg",
+                     "page":  "https://commons.wikimedia.org/wiki/File:Gran_Risa_in_winter_at_the_middle_section.jpg",
+                     "artist":  "Asenoner",
+                     "lic":  "CC0",
+                     "w":  800,
+                     "h":  450
+                 },
+    "boe":  {
+                "f":  "img/sk-boe.jpg",
+                "file":  "Piz_Boè_from_forcella_Pordoi.jpg",
+                "page":  "https://commons.wikimedia.org/wiki/File:Piz_Bo%C3%A8_from_forcella_Pordoi.jpg",
+                "artist":  "Mauro742",
+                "lic":  "CC BY-SA 3.0",
+                "w":  800,
+                "h":  600
+            }
+}
