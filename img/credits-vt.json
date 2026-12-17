@@ -259,5 +259,14 @@
                  "lic":  "Public domain",
                  "w":  800,
                  "h":  501
-             }
+             },
+    "giona":  {
+                  "f":  "img/vt-giona.jpg",
+                  "file":  "Sistine_jonah.jpg",
+                  "page":  "https://commons.wikimedia.org/wiki/File:Sistine_jonah.jpg",
+                  "artist":  "Michelangelo",
+                  "lic":  "Public domain",
+                  "w":  483,
+                  "h":  570
+              }
 }
