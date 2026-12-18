@@ -289,7 +289,13 @@ body.food::before { content: ""; position: fixed; inset: 0 0 auto; height: env(s
 .s-ph figcaption b { display: block; font-size: .86rem; color: var(--ink); font-family: var(--f-display); }
 .s-ph figcaption a { color: inherit; }
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
+.to-rows { display: flex; flex-direction: column; gap: 16px; }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.to-row.alt .to-guide { border-color: var(--line); background: var(--surface); }
+body.info .wrap { display: none; }
+body.info #info { display: block; }
+body.info::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+#info section.ref { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
 body.words::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
 /* Words view */
 .w-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
@@ -366,7 +372,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <p class="sub">2027년 1월 25일 (월) ~ 2월 7일 (일) · 렌터카 일주</p>
   </div>
   <div class="flights">
-    <div class="flight"><span class="label">도착</span><b>1/25 20:45</b><span>말펜사 · LH719</span></div>
+    <div class="flight"><span class="label">도착</span><b>1/25 20:45</b><span>말펜사 · LH9514</span></div>
     <div class="flight"><span class="label">출국</span><b>2/7 13:20 탑승</b><span>말펜사 · LH9449 → LH718 16:00</span></div>
     <div class="flight"><span class="label">렌터카</span><b>1/26 11:00 인수</b><span>말펜사에서 인수 · 2/7 말펜사 반납</span></div>
   </div>
@@ -379,7 +385,10 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#firenze"><span class="d">2/4–5</span><span class="t">피렌체 · 볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">돌로미티 동선 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#florence">피렌체 동선 →</a><a class="to-guide" href="#bolo">볼로냐 동선 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-rows" id="pages">
+    <div class="to-row" aria-label="도시별 동선"><a class="to-guide" href="#ski">돌로미티 동선 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#florence">피렌체 동선 →</a><a class="to-guide" href="#bolo">볼로냐 동선 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a></div>
+    <div class="to-row alt" aria-label="참고 페이지"><a class="to-guide" href="#guide">명소 가이드 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a><a class="to-guide" href="#info">기타 정보 →</a></div>
+  </div>
 </header>
 
 <!-- DOLOMITI -->
@@ -434,7 +443,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <li><time>08:45</time><div class="body"><span class="what">코르바라 주변 오전 스키 <span class="chip ski">~11:30</span></span><span class="how">발론 검정 코스 3~4회, 마지막은 발론–보에 5km를 한 번에 내려옵니다. 짐은 아침에 미리 차에 실어 두세요. <a class="more" href="#s-29">리프트 순서·지도 →</a></span></div></li>
       <li><time>11:30</time><div class="body"><span class="what">Ski Service Boé에 장비 반납 → 호텔에서 점심 (샤워 가능한지 숙소에 확인)</span><span class="how"></span></div></li>
       <li class="move"><time>13:00</time><div class="body"><span class="what">메스트레로 출발 <span class="chip car">약 180km · 3시간 15분</span></span><span class="how">캄폴롱고 고개 → 팔차레고 고개 → 코르티나 담페초 → SS51 → A27 → 메스트레. 산길 구간은 해가 있을 때 지나가야 합니다</span></div></li>
-      <li class="move"><time>16:15</time><div class="body"><span class="what">Hotel Paris (메스트레) 도착, 주차 <span class="tag book">주차 미리 요청</span></span><span class="how">호텔 주차장은 하루 약 €15이고 몇 대밖에 못 세웁니다. 자리가 없으면 근처 유료 주차장을 쓰세요. 차는 1/31 아침까지 세워 둡니다</span></div></li>
+      <li class="move"><time>16:15</time><div class="body"><span class="what">Hotel Paris (메스트레) 도착, 주차 <span class="tag book">주차 예약 완료</span></span><span class="how">호텔 주차장은 하루 약 €15입니다. 차는 1/31 아침까지 세워 둡니다</span></div></li>
     </ol>
   </div>
 </section>
@@ -526,7 +535,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   <div class="day">
     <div class="day-head"><span class="d">2/2</span><h3>바티칸</h3><span class="w">화요일</span></div>
     <ol class="tl">
-      <li><time>07:30</time><div class="body"><span class="what">바티칸 박물관 얼리 엔트리 <span class="tag book">예약 필수</span></span><span class="how">호텔에서 걸어서 약 20분 (07:00 출발). <a class="more" href="#vatican">관내 동선·작품 위치 →</a></span></div></li>
+      <li><time>07:30</time><div class="body"><span class="what">바티칸 박물관 얼리 엔트리 <span class="tag book">예약 완료</span></span><span class="how">호텔에서 걸어서 약 20분 (07:00 출발). <a class="more" href="#vatican">관내 동선·작품 위치 →</a></span></div></li>
       <li><time>11:30</time><div class="body"><span class="what">성 베드로 대성당과 쿠폴라 <span class="tag free">대성당 무료</span></span><span class="how">쿠폴라는 551계단입니다. 수요일 오전에는 교황 일반알현 때문에 입장이 제한될 수 있어 이 날로 잡았습니다</span></div></li>
       <li class="meal"><time>13:30</time><div class="body"><span class="what">점심: Pizzarium</span><span class="how"><span class="st a"><i>A</i>Cipro</span> 바로 앞. 조각 피자집</span></div></li>
       <li><time>15:00</time><div class="body"><span class="what">산탄젤로 성 → 다리 → 나보나 광장</span><span class="how">옥상 테라스에서 보는 전망</span></div></li>
@@ -567,7 +576,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <ol class="tl">
       <li class="move"><time>11:30</time><div class="body"><span class="what">Hotel Embassy에 주차하고 짐 맡기기</span><span class="how">A1 Firenze Scandicci 출구 → Viale Fratelli Rosselli(순환로)를 따라 호텔로 갑니다. 체크인 시간 전이면 프런트에 짐만 맡기세요. 이날부터 다음 날 아침까지 차는 쓰지 않습니다</span></div></li>
       <li class="meal"><time>12:00</time><div class="body"><span class="what">점심: 메르카토 첸트랄레 (호텔에서 걸어서 약 10분)</span><span class="how">1층은 곱창 샌드위치 람프레도토 같은 전통 가게, 2층은 푸드홀입니다</span></div></li>
-      <li><time>13:30</time><div class="body"><span class="what">아카데미아 미술관 (다비드상) <span class="tag book">예약</span></span><span class="how">약 1시간. 월요일 휴관</span></div></li>
+      <li><time>13:30</time><div class="body"><span class="what">아카데미아 미술관 (다비드상) <span class="tag book">예약 완료</span></span><span class="how">약 1시간. 월요일 휴관</span></div></li>
       <li><time>14:45</time><div class="body"><span class="what">두오모 성당 내부 <span class="tag free">무료</span></span><span class="how">평일 관광객 입장은 15:45까지입니다</span></div></li>
       <li><time>15:15</time><div class="body"><span class="what">브루넬레스키 쿠폴라 오르기 <span class="tag book">시간 지정 예약</span></span><span class="how">463계단, 엘리베이터 없음. 약 1시간. 브루넬레스키 패스(€30)로만 오를 수 있고, 세례당과 종탑도 포함됩니다</span></div></li>
       <li><time>16:30</time><div class="body"><span class="what">시뇨리아 광장 → 베키오 다리</span><span class="how">우피치 미술관 앞을 지나갑니다</span></div></li>
@@ -626,7 +635,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <li><time>15:00</time><div class="body"><span class="what">두오모 대성당과 옥상 테라스 <span class="tag book">예약</span></span><span class="how">엘리베이터로 올라가 첨탑 사이를 걷습니다. 끝나면 갤러리아를 지나 스칼라 극장 위치를 미리 봐 두세요</span></div></li>
       <li class="move"><time>16:45</time><div class="body"><span class="what">호텔로 돌아가 휴식, 옷 갈아입기</span><span class="how"><span class="st m1"><i>M1</i>Duomo</span> → <span class="st m1"><i>M1</i>Sesto Marelli</span> 약 20분. 정장까지는 필요 없지만 깔끔한 차림(재킷, 원피스)이 좋고, 운동복과 반바지는 피하세요</span></div></li>
       <li class="meal"><time>18:30</time><div class="body"><span class="what">스칼라 광장 근처에서 이른 저녁 또는 아페리티보</span><span class="how">19:15까지는 식사를 마치세요. 큰 짐과 두꺼운 외투는 극장 보관소에 맡깁니다</span></div></li>
-      <li><time>20:00</time><div class="body"><span class="what">스칼라 극장: 모차르트 〈돈 조반니〉 <span class="tag book">예약 필수 · 잔여석 적음</span></span><span class="how">로버트 카슨 연출, 토마스 구게이스 지휘, 루카 미켈레티(돈 조반니) 출연. 인터미션을 포함해 약 3시간 15분 걸리고, 이탈리아어 공연에 좌석 화면으로 영어 자막이 나옵니다. 늦게 오면 막간까지 입장할 수 없습니다</span></div></li>
+      <li><time>20:00</time><div class="body"><span class="what">스칼라 극장: 모차르트 〈돈 조반니〉 <span class="tag book">예약 완료</span></span><span class="how">로버트 카슨 연출, 토마스 구게이스 지휘, 루카 미켈레티(돈 조반니) 출연. 인터미션을 포함해 약 3시간 15분 걸리고, 이탈리아어 공연에 좌석 화면으로 영어 자막이 나옵니다. 늦게 오면 막간까지 입장할 수 없습니다</span></div></li>
       <li class="move"><time>23:20</time><div class="body"><span class="what">호텔로 복귀</span><span class="how"><span class="st m1"><i>M1</i>Duomo</span> → <span class="st m1"><i>M1</i>Sesto Marelli</span>. 극장에서 Duomo역까지 걸어서 약 5분. 토요일 Duomo발 Sesto 방면 M1 막차는 약 00:34이고, 막차를 놓치면 심야버스 NM1(30분 간격)이나 택시(약 25분, €30~40 정도)를 타세요. 렌터카는 호텔에 두세요. 다음 날 09:15 출발이니 짐은 오후에 미리 싸 두세요</span></div></li>
     </ol>
   </div>
@@ -643,31 +652,44 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   </div>
 </section>
 
-<section class="ref">
+<footer>운영 시간, 요금, 이동 시간, 예약 시점은 계획용 정보입니다. 출발 전에 각 공식 사이트와 렌터카 회사, 숙소에 다시 확인하세요. 예약 목록과 운전 요령은 <a href="#info">기타 정보</a>에 있습니다.</footer>
+
+</div>
+
+<div class="detail-view" id="info">
+  <div class="g-bar"><a href="#plan">← 보던 일정 위치로</a><a class="up" href="#pages">↑ 메인</a><span class="label">기타 정보</span></div>
+  <div class="g-wrap">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">기타 정보</h1>
+      <p class="lede">미리 해야 할 예약과 운전·이동 요령을 모았습니다.</p>
+    </div>
+    <nav class="g-index" aria-label="목차"><div class="grp"><b>목차</b><div class="links"><a href="#i-book">미리 할 예약</a><a href="#i-drive">운전과 이동</a></div></div></nav>
+<section class="ref" id="i-book">
   <div class="label">예약</div>
   <h2>미리 할 예약</h2>
   <div class="tbl">
     <table>
       <thead><tr><th>순위</th><th>무엇</th><th>날짜</th><th>예약 시점</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td class="prio">1</td><td><b>스칼라 극장 〈돈 조반니〉</b> (밀라노)</td><td class="nowrap">2/6 20:00</td><td>지금 바로</td><td>공식 사이트(teatroallascala.org)에서 이미 잔여석 적음으로 표시됩니다. 밀라노에 있는 저녁 중 이 작품을 볼 수 있는 날은 2/6뿐입니다. 표가 없으면 공식 사이트에서 취소표가 나오는지 수시로 확인하세요</td></tr>
-        <tr><td class="prio">2</td><td><b>숙소 변경</b> (볼로냐 → 피렌체)</td><td class="nowrap">2/4 1박</td><td>지금 바로</td><td>피렌체 Hotel Embassy는 예약 완료. 볼로냐 iH Hotels Amadeus는 무료 취소 조건을 확인하고 취소하세요. Embassy 주차(하루 약 €25)는 자리가 적으니 이메일로 미리 요청하세요</td></tr>
+        <tr><td class="prio">1</td><td><b>숙소 주차 요청</b></td><td class="nowrap">피렌체 · 밀라노</td><td>지금 바로</td><td>피렌체 Embassy는 자리가 적습니다(하루 약 €25). 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 두 곳 모두 이메일로 미리 요청하세요</td></tr>
+        <tr><td class="prio">2</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>늦어도 1/25까지</td><td>1/27~29는 비수기 요금입니다. 3일권은 성인 €231이고, 17세는 주니어(2009~2018년생)라 30% 할인됩니다. 공식 사이트나 앱에서 첫 스키일 2일 전까지 사면 5% 더 할인되어, 4인 합계가 약 €810입니다</td></tr>
+        <tr><td class="prio">3</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
+        <tr><td class="prio">4</td><td>브루넬레스키 패스 (피렌체 쿠폴라)</td><td class="nowrap">2/4 15:15</td><td>2~3주 전</td><td>€30. 쿠폴라 오르는 시간을 지정해 예약합니다. 공식 사이트 duomo.firenze.it</td></tr>
+        <tr><td class="prio">5</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
+        <tr><td class="prio">6</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
+        <tr><td class="prio">✓</td><td><b>스칼라 극장 〈돈 조반니〉</b> (밀라노)</td><td class="nowrap">2/6 20:00</td><td>예약 완료</td><td></td></tr>
         <tr><td class="prio">✓</td><td><b>최후의 만찬</b> (밀라노)</td><td class="nowrap">2/6 09:30</td><td>예약 완료</td><td>가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
+        <tr><td class="prio">✓</td><td><b>바티칸 박물관</b></td><td class="nowrap">2/2 07:30</td><td>예약 완료</td><td>얼리 엔트리 가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>보르게세 미술관</b> (로마)</td><td class="nowrap">2/3 09:00</td><td>예약 완료</td><td>입장 30분 전(08:30)까지 도착해 표를 받으세요</td></tr>
-        <tr><td class="prio">3</td><td><b>바티칸 박물관</b></td><td class="nowrap">2/2 07:30</td><td>이미 예약 가능</td><td>얼리 엔트리는 가이드 투어로 판매합니다</td></tr>
-        <tr><td class="prio">4</td><td><b>숙소 주차 요청</b></td><td class="nowrap">전 구간</td><td>지금 바로</td><td>메스트레 Hotel Paris는 몇 대밖에 못 세웁니다. 피렌체 Embassy도 자리가 적습니다(하루 약 €25). 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 세 곳 모두 이메일로 미리 요청하세요</td></tr>
-        <tr><td class="prio">5</td><td><b>렌터카</b></td><td class="nowrap">1/26 11:00 ~ 2/7</td><td>지금 바로</td><td>겨울 타이어나 체인, Telepass 포함 여부. 이탈리아 안에서 반납하므로 편도 수수료는 없습니다</td></tr>
-        <tr><td class="prio">6</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>늦어도 1/25까지</td><td>1/27~29는 비수기 요금입니다. 3일권은 성인 €231이고, 17세는 주니어(2009~2018년생)라 30% 할인됩니다. 공식 사이트나 앱에서 첫 스키일 2일 전까지 사면 5% 더 할인되어, 4인 합계가 약 €810입니다</td></tr>
-        <tr><td class="prio">7</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
-        <tr><td class="prio">8</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
-        <tr><td class="prio">9</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
-        <tr><td class="prio">10</td><td>브루넬레스키 패스 (피렌체 쿠폴라)</td><td class="nowrap">2/4 15:15</td><td>2~3주 전</td><td>€30. 쿠폴라 오르는 시간을 지정해 예약합니다. 공식 사이트 duomo.firenze.it</td></tr>
-        <tr><td class="prio">11</td><td>아카데미아 미술관 (피렌체)</td><td class="nowrap">2/4 13:30</td><td>1~2주 전</td><td>약 €20 + 예약 수수료. 공식 판매처는 B-Ticket입니다</td></tr>      </tbody>
+        <tr><td class="prio">✓</td><td><b>아카데미아 미술관</b> (피렌체)</td><td class="nowrap">2/4 13:30</td><td>예약 완료</td><td>예약 시간 15분 전에 도착하세요</td></tr>
+        <tr><td class="prio">✓</td><td><b>피렌체 숙소</b> (Hotel Embassy)</td><td class="nowrap">2/4 1박</td><td>예약 완료</td><td></td></tr>
+        <tr><td class="prio">✓</td><td><b>메스트레 Hotel Paris 주차</b></td><td class="nowrap">1/29 ~ 1/31</td><td>예약 완료</td><td></td></tr>
+        <tr><td class="prio">✓</td><td><b>렌터카</b></td><td class="nowrap">1/26 11:00 ~ 2/7</td><td>예약 완료</td><td>받을 때 겨울 타이어나 체인, Telepass가 있는지 확인하세요</td></tr>      </tbody>
     </table>
   </div>
 </section>
 
-<section class="ref">
+<section class="ref" id="i-drive">
   <div class="label">알아 두면 편한 것</div>
   <h2>운전과 이동</h2>
   <div class="grid2">
@@ -705,9 +727,8 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     </div>
   </div>
 </section>
-
-<footer>운영 시간, 요금, 이동 시간, 예약 시점은 계획용 정보입니다. 출발 전에 각 공식 사이트와 렌터카 회사, 숙소에 다시 확인하세요.</footer>
-
+<p style="color:var(--muted);font-size:.85rem">운영 시간, 요금, 이동 시간, 예약 시점은 계획용 정보입니다. 출발 전에 각 공식 사이트와 렌터카 회사, 숙소에 다시 확인하세요.</p>
+  </div>
 </div>
 
 <div class="guide-view" id="guide">
@@ -1034,7 +1055,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     { id: "vaticani", c: "roma", when: "2/2", ko: "바티칸 박물관과 시스티나 예배당", it: "Musei Vaticani · Cappella Sistina", kw: ["바티칸 박물관"],
       p: "역대 교황이 모은 미술품을 전시하는 세계 최대급 박물관입니다. 관람 동선의 끝에 미켈란젤로가 천장화(1508~1512)와 〈최후의 심판〉(1536~1541)을 그린 시스티나 예배당이 있습니다.",
       see: ["시스티나 예배당 천장의 〈아담의 창조〉와 정면의 〈최후의 심판〉", "라파엘로의 방에 있는 〈아테네 학당〉", "고대 조각 〈라오콘〉과 금빛 천장의 지도의 회랑"],
-      t: "3~4시간", tk: "예약 필수 (공식 사이트). 얼리 엔트리는 가이드 투어로 판매", tip: "관내 동선과 작품 위치는 일정 페이지의 '바티칸 박물관' 상세를 보세요. 예배당 안에서는 사진 촬영이 금지되고 조용히 해야 합니다. 어깨와 무릎을 가리는 옷을 입으세요." },
+      t: "3~4시간", tk: "예약 완료 (2/2 07:30 얼리 엔트리 가이드 투어)", tip: "관내 동선과 작품 위치는 일정 페이지의 '바티칸 박물관' 상세를 보세요. 예배당 안에서는 사진 촬영이 금지되고 조용히 해야 합니다. 어깨와 무릎을 가리는 옷을 입으세요." },
     { id: "sanpietro", c: "roma", when: "2/2", ko: "성 베드로 대성당과 쿠폴라", it: "Basilica di San Pietro", kw: ["성 베드로"],
       p: "가톨릭의 중심이자 세계에서 가장 큰 성당 가운데 하나입니다. 사도 베드로의 무덤 위에 지어졌고, 돔은 미켈란젤로가 설계했습니다.",
       see: ["입구 오른쪽에 있는 미켈란젤로의 〈피에타〉", "제단 위에 서 있는 베르니니의 청동 천개(발다키노)", "쿠폴라 꼭대기에서 보는 성 베드로 광장의 열쇠 모양"],
@@ -1087,7 +1108,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     { id: "accademia", c: "firenze", when: "2/4", ko: "아카데미아 미술관", it: "Galleria dell'Accademia", kw: ["아카데미아"],
       p: "미켈란젤로의 〈다비드〉 진품이 있는 미술관입니다. 1873년에 시뇨리아 광장에서 이곳으로 옮겼고, 광장에 서 있는 것은 복제품입니다.",
       see: ["높이 약 5.2m의 〈다비드〉 (뒤쪽과 옆에서도 보세요)", "돌에서 빠져나오는 듯한 미완성 조각 〈노예〉 연작", "옛 악기 전시실"],
-      t: "약 1시간", tk: "약 €20 + 예약 수수료 (공식 판매처 B-Ticket). 월요일 휴관", tip: "다비드만 보면 30분이면 되지만, 미완성 〈노예〉 조각을 꼭 같이 보세요. 예약 시간보다 15분 일찍 가세요." },
+      t: "약 1시간", tk: "예약 완료 (2/4 13:30). 월요일 휴관", tip: "다비드만 보면 30분이면 되지만, 미완성 〈노예〉 조각을 꼭 같이 보세요. 예약 시간보다 15분 일찍 가세요." },
     { id: "signoria", c: "firenze", when: "2/4", ko: "시뇨리아 광장과 베키오 다리", it: "Piazza della Signoria · Ponte Vecchio", kw: ["시뇨리아 광장"],
       p: "시뇨리아 광장은 피렌체 공화국의 정치 중심지였습니다. 베키오 궁전 앞에는 조각이 늘어선 회랑(로자 데이 란치)이 있습니다. 베키오 다리는 아르노강의 가장 오래된 다리로, 다리 위에 금은방이 줄지어 있습니다.",
       see: ["로자 데이 란치의 첼리니 〈메두사의 머리를 든 페르세우스〉", "베키오 궁전 앞의 〈다비드〉 복제품", "베키오 다리 가운데 공간에서 보는 아르노강"],
@@ -1113,7 +1134,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     { id: "cenacolo", c: "milano", when: "2/6", ko: "최후의 만찬", it: "Cenacolo Vinciano", kw: ["최후의 만찬"],
       p: "레오나르도 다빈치가 1495~1498년에 산타 마리아 델레 그라치에 수도원 식당 벽에 그린 그림입니다. 프레스코가 아닌 실험적인 기법으로 그려 일찍부터 손상됐고, 여러 차례 복원을 거쳤습니다.",
       see: ["\"너희 중 하나가 나를 배신할 것이다\"라는 말에 술렁이는 제자들", "예수를 중심으로 한 원근법의 소실점", "맞은편 벽에 그려진 몬토르파노의 〈십자가형〉"],
-      t: "정확히 15분 (소규모 그룹)", tk: "예약 필수. 가장 먼저 매진되는 예약", tip: "20분 전에 도착해 표를 받아야 하고, 늦으면 들어갈 수 없습니다. 사진은 플래시 없이 찍을 수 있습니다." },
+      t: "정확히 15분 (소규모 그룹)", tk: "예약 완료 (2/6 09:30 가이드 투어)", tip: "20분 전에 도착해 표를 받아야 하고, 늦으면 들어갈 수 없습니다. 사진은 플래시 없이 찍을 수 있습니다." },
     { id: "sforza", c: "milano", when: "2/6", ko: "스포르체스코 성", it: "Castello Sforzesco", kw: ["스포르체스코"],
       p: "15세기 밀라노를 다스린 스포르차 가문의 성입니다. 지금은 여러 시립 박물관이 들어 있습니다. 레오나르도 다빈치도 이 가문을 위해 일했습니다.",
       see: ["미켈란젤로가 죽기 며칠 전까지 다듬은 미완성 조각 〈론다니니의 피에타〉", "레오나르도가 나무 덩굴 천장화를 그린 아세의 방", "성 뒤편으로 이어지는 셈피오네 공원"],
@@ -1181,7 +1202,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     "cenacolo":[["img/cenacolo-1.jpg","Leonardo da Vinci","Public domain","https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",800,400],["img/cenacolo-2.jpg","Marcin Białek","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Santa_Maria_delle_Grazie_Milan_2013.jpg",800,432]],
     "sforza":[["img/sforza-1.jpg","Jakub Hałun","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20110725_Castello_Sforzesco_Milan_5557.jpg",800,1204],["img/sforza-2.jpg","Julius Barclay","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Piet%C3%A0_Rondanini.jpg",800,1067]],
     "brera":[["img/brera-1.jpg","Jean-Christophe BENOIST","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg",800,532],["img/brera-2.jpg","Andrea Mantegna","Public domain","https://commons.wikimedia.org/wiki/File:The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg",800,664]],
-    "duomomi":[["img/duomomi-1.jpg","Jiuguang Wang","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",800,601],["img/duomomi-2.jpg","Sarah Samoraj","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_(Milan_Cathedral)_Rooftop.jpg",800,1422]],
+    "duomomi":[["img/duomomi-1.jpg","Jiuguang Wang","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",800,601],["img/duomomi-2.jpg","Daniel Case","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:View_west_along_Duomo_roof,_Milan.jpg",800,662]],
     "galleria":[["img/galleria-1.jpg","Marco Pagani","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Galleria_Milano_(179532365).jpeg",800,442],["img/galleria-2.jpg","John Picken","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",800,512]],
     "navigli":[["img/navigli-1.jpg","Flavmi","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Naviglio_Grande,_Milano.jpg",800,563],["img/navigli-2.jpg","FlavMi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Darsena-Porta_Genova,_Milan,_Italy.jpg",800,600]]
   };
@@ -2231,6 +2252,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#bolo" || h.indexOf("#bo-") === 0) return "bolo";
     if (h === "#vatican" || h.indexOf("#vt-") === 0) return "vatican";
     if (h === "#food" || h.indexOf("#f-") === 0) return "food";
+    if (h === "#info" || h.indexOf("#i-") === 0) return "info";
     return null;
   }
   function route() {
@@ -2247,8 +2269,9 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("bolo", want === "bolo");
     document.body.classList.toggle("vatican", want === "vatican");
     document.body.classList.toggle("food", want === "food");
+    document.body.classList.toggle("info", want === "info");
     if (want) {
-      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#florence", "#bolo", "#vatican", "#food"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#florence", "#bolo", "#vatican", "#food", "#info"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);
