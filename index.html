@@ -244,6 +244,8 @@ body.vatican #vatican { display: block; }
 body.vatican::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
 .s-map .seg.alt { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 6 6; }
 .s-legend i.alt { border-top: 3px dashed var(--muted); }
+.s-map .seg.rain { stroke: #2a7fd4; stroke-width: 3; stroke-dasharray: 6 6; }
+.s-legend i.rain { border-top: 3px dashed #2a7fd4; }
 .s-steps .k.alt { background: var(--muted); }
 .vt-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
 .vt-sec > h2 { border-bottom: 3px solid var(--ink); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; }
@@ -1667,7 +1669,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   }).join("");
 
   // City detail pages (Venice, Rome): data-driven maps and step lists
-  var KIND = { walk: "도보", mA: "지하철 A", mB: "지하철 B", m1: "지하철 M1", m2: "지하철 M2", tram: "트램", vap: "수상버스", train: "기차", taxi: "택시", car: "렌터카", see: "관람", meal: "식사", alt: "선택 동선" };
+  var KIND = { walk: "도보", mA: "지하철 A", mB: "지하철 B", m1: "지하철 M1", m2: "지하철 M2", tram: "트램", vap: "수상버스", train: "기차", taxi: "택시", car: "렌터카", see: "관람", meal: "식사", alt: "선택 동선", rain: "우천 시 경로" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function mapSVG(base, m) {
     var P = base.p, s = '<svg viewBox="0 0 ' + base.w + ' ' + base.h + '" role="img" aria-label="' + esc(m.label) + '">';
@@ -2136,7 +2138,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     areas: [
       ["park", "M265,250 C320,215 470,225 500,270 C520,310 470,360 380,362 C300,364 240,330 245,295 C247,275 252,260 265,250Z"]
     ],
-    tags: [[390, 385, "발도르차 (유네스코 세계유산)"], [430, 140, "시에나–베톨레 전용도로"]],
+    tags: [[390, 385, "발도르차 (유네스코 세계유산)"], [395, 140, "우천 시: 시에나–베톨레 전용도로"]],
     p: {
       VE: [600, 30, "메스트레 출발", "A4 → A13 → A1", "hub", -95, 26],
       FI: [330, 60, "Firenze Impruneta 출구", "A1 → 시에나 연결도로", "", 10, 18],
@@ -2154,7 +2156,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       { id: "ts-131", d: "1/31", dow: "일", short: "시에나·발도르차", t: "시에나와 발도르차 드라이브",
         sum: [["이동", "메스트레 → 시에나 약 320km, 3시간 20분"], ["드라이브", "SR2 → SP146, 약 1시간 15분"], ["주차", "시에나 산타 카테리나 · 피엔차 성벽 밖"], ["숙소", "몬테풀차노 Albergo San Biagio"]],
         map: { label: "1월 31일 토스카나 동선 개략도", show: ["VE", "FI", "SI", "BT", "SQ", "VT", "PZ", "MP"],
-          segs: [["car", "VE", "FI", [470, 30], 1], ["car", "FI", "SI", [240, 100], 2], ["car", "SI", "SQ", [220, 260], 3], ["car", "SQ", "VT", null, 4], ["car", "VT", "PZ", null, 5], ["car", "PZ", "MP", [500, 300], 6], ["alt", "SI", "BT", [360, 150], ""], ["alt", "BT", "MP", null, ""]] },
+          segs: [["car", "VE", "FI", [470, 30], 1], ["car", "FI", "SI", [240, 100], 2], ["car", "SI", "SQ", [220, 260], 3], ["car", "SQ", "VT", null, 4], ["car", "VT", "PZ", null, 5], ["car", "PZ", "MP", [500, 300], 6], ["rain", "SI", "BT", [360, 150], ""], ["rain", "BT", "MP", null, ""]] },
         steps: [
           [1, "08:00", "car", "메스트레 → A4 → A13 → A1 → Firenze Impruneta 출구 (약 2시간 40분)", "볼로냐를 지나 아펜니노 산맥을 넘습니다. 휴게소에서 한 번 쉬세요."],
           [2, "10:50", "car", "피렌체–시에나 연결도로 → 산타 카테리나 주차장 (약 50분)", "내비 목적지는 'Parcheggio Santa Caterina Siena'입니다. 성 안은 전부 ZTL이고, 주차장에서 에스컬레이터를 타고 올라갑니다."],
@@ -2167,7 +2169,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
           [6, "17:30", "car", "피엔차 → 몬테풀차노 Albergo San Biagio (SP146, 약 20분)", "가로등이 없고 안개가 낄 수 있습니다. 해가 지면 바로 숙소로 가세요."],
           ["", "19:30", "meal", "저녁: 호텔 레스토랑", "몬테풀차노 와인 비노 노빌레를 곁들여 보세요."]
         ],
-        notes: ["Google 지도 경로 옵션에서 '비포장도로 피하기'를 켜세요.", "비가 오거나 안개가 짙으면 발도르차를 빼고, 지도의 점선(시에나–베톨레 전용도로)으로 몬테풀차노에 바로 갑니다. 자세한 대안은 <a href=\"#t-rain\">일정표의 우천 대안</a>에 있습니다.", "대성당 관람이 늦어지면 4번(비탈레타)은 건너뜁니다."] }
+        notes: ["Google 지도 경로 옵션에서 '비포장도로 피하기'를 켜세요.", "비가 오거나 안개가 짙으면 발도르차를 빼고, 지도의 파란 점선(우천 시 경로, 시에나–베톨레 전용도로)으로 몬테풀차노에 바로 갑니다. 자세한 대안은 <a href=\"#t-rain\">일정표의 우천 대안</a>에 있습니다.", "대성당 관람이 늦어지면 4번(비탈레타)은 건너뜁니다."] }
     ] };
   var FLO = { w: 640, h: 420,
     areas: [
