@@ -194,9 +194,9 @@ body.ski::before { content: ""; position: fixed; inset: 0 0 auto; height: env(sa
 .s-note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 /* City detail views (Venice, Rome) */
 .detail-view { display: none; }
-body.venice .wrap, body.rome .wrap, body.florence .wrap, body.bolo .wrap { display: none; }
-body.venice #venice, body.rome #rome, body.florence #florence, body.bolo #bolo { display: block; }
-body.venice::before, body.rome::before, body.florence::before, body.bolo::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+body.venice .wrap, body.rome .wrap, body.tus .wrap, body.florence .wrap, body.bolo .wrap { display: none; }
+body.venice #venice, body.rome #rome, body.tus #tus, body.florence #florence, body.bolo #bolo { display: block; }
+body.venice::before, body.rome::before, body.tus::before, body.florence::before, body.bolo::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
 .s-map .land { fill: var(--tint); stroke: var(--line); }
 .s-map .water { fill: rgba(42,127,212,.07); stroke: none; }
 .s-map .canal { fill: none; stroke: rgba(42,127,212,.35); stroke-width: 9; stroke-linecap: round; }
@@ -291,6 +291,8 @@ body.food::before { content: ""; position: fixed; inset: 0 0 auto; height: env(s
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
 .to-rows { display: flex; flex-direction: column; gap: 16px; }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.to-row.routes { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.to-row.routes .to-guide { flex: 1 0 auto; text-align: center; white-space: nowrap; padding: 7px 9px; font-size: .88rem; }
 .to-row.alt .to-guide { border-color: var(--line); background: var(--surface); }
 body.info .wrap { display: none; }
 body.info #info { display: block; }
@@ -386,7 +388,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
   <div class="to-rows" id="pages">
-    <div class="to-row" aria-label="도시별 동선"><a class="to-guide" href="#ski">돌로미티 동선 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#florence">피렌체 동선 →</a><a class="to-guide" href="#bolo">볼로냐 동선 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a></div>
+    <div class="to-row routes" aria-label="도시별 동선"><a class="to-guide" href="#ski">돌로미티 동선</a><a class="to-guide" href="#venice">베네치아 동선</a><a class="to-guide" href="#tus">토스카나 동선</a><a class="to-guide" href="#rome">로마 동선</a><a class="to-guide" href="#vatican">바티칸 박물관</a><a class="to-guide" href="#florence">피렌체 동선</a><a class="to-guide" href="#bolo">볼로냐 동선</a><a class="to-guide" href="#milan">밀라노 동선</a></div>
     <div class="to-row alt" aria-label="참고 페이지"><a class="to-guide" href="#guide">명소 가이드 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a><a class="to-guide" href="#info">기타 정보 →</a></div>
   </div>
 </header>
@@ -568,7 +570,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 <section class="city" id="firenze">
   <div class="city-head">
     <div class="row"><h2>피렌체</h2><span class="n">2/4 · 1박 · 경유</span></div>
-    <p class="base"><b>숙소: Hotel Embassy</b> (Via Jacopo da Diacceto 8). 산타 마리아 노벨라역에서 약 80m이고, 호텔 안내로는 ZTL 바로 바깥입니다. 호텔 주차장은 하루 약 €25이고 자리가 적어 <b>미리 요청</b>해야 합니다. 두오모까지 걸어서 약 10분이라 이날은 차를 쓰지 않습니다. ZTL 경계가 아주 가까우니 내비가 성 안 골목으로 안내하지 않는지 잘 보세요. 들어가는 길은 호텔에 미리 물어 두면 안전합니다.</p>
+    <p class="base"><b>숙소: Hotel Embassy</b> (Via Jacopo da Diacceto 8). 산타 마리아 노벨라역에서 약 80m이고, 호텔 안내로는 ZTL 바로 바깥입니다. 호텔 주차장(하루 약 €25)은 <b>예약 완료</b>입니다. 두오모까지 걸어서 약 10분이라 이날은 차를 쓰지 않습니다. ZTL 경계가 아주 가까우니 내비가 성 안 골목으로 안내하지 않는지 잘 보세요. 들어가는 길은 호텔에 미리 물어 두면 안전합니다.</p>
   </div>
   <div class="day">
     <div class="day-head"><span class="d">2/4</span><h3>다비드, 쿠폴라, 미켈란젤로 광장 노을</h3><span class="w">목요일 · 일몰 약 17:25</span></div>
@@ -613,7 +615,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 <section class="city" id="milano">
   <div class="city-head">
     <div class="row"><h2>밀라노</h2><span class="n">2/5 – 2/7 · 2박 · 출국</span></div>
-    <p class="base"><b>숙소: iH Hotels Milano St. John</b> (Via Bruno Buozzi 97, 세스토 산 조반니). 밀라노 북동쪽 바로 바깥이라 혼잡통행료 구역(Area C)과 상관없습니다. 호텔 지하 주차장은 하루 약 €7~10이고, 자리가 정해져 있고 높이 제한이 있으니 미리 요청하세요. 지하철 M1 Sesto Marelli역까지 약 600m이고, 이 노선 하나로 두오모와 최후의 만찬까지 한 번에 갑니다.</p>
+    <p class="base"><b>숙소: iH Hotels Milano St. John</b> (Via Bruno Buozzi 97, 세스토 산 조반니). 밀라노 북동쪽 바로 바깥이라 혼잡통행료 구역(Area C)과 상관없습니다. 호텔 지하 주차장(하루 약 €7~10)은 예약 완료입니다. 자리가 정해져 있고 높이 제한이 있습니다. 지하철 M1 Sesto Marelli역까지 약 600m이고, 이 노선 하나로 두오모와 최후의 만찬까지 한 번에 갑니다.</p>
   </div>
   <div class="day">
     <div class="day-head"><span class="d">2/5</span><h3>두오모 야경</h3><span class="w">금요일</span></div>
@@ -671,19 +673,18 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <table>
       <thead><tr><th>순위</th><th>무엇</th><th>날짜</th><th>예약 시점</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td class="prio">1</td><td><b>숙소 주차 요청</b></td><td class="nowrap">피렌체 · 밀라노</td><td>지금 바로</td><td>피렌체 Embassy는 자리가 적습니다(하루 약 €25). 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 두 곳 모두 이메일로 미리 요청하세요</td></tr>
-        <tr><td class="prio">2</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>늦어도 1/25까지</td><td>1/27~29는 비수기 요금입니다. 3일권은 성인 €231이고, 17세는 주니어(2009~2018년생)라 30% 할인됩니다. 공식 사이트나 앱에서 첫 스키일 2일 전까지 사면 5% 더 할인되어, 4인 합계가 약 €810입니다</td></tr>
-        <tr><td class="prio">3</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
-        <tr><td class="prio">4</td><td>브루넬레스키 패스 (피렌체 쿠폴라)</td><td class="nowrap">2/4 15:15</td><td>2~3주 전</td><td>€30. 쿠폴라 오르는 시간을 지정해 예약합니다. 공식 사이트 duomo.firenze.it</td></tr>
-        <tr><td class="prio">5</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
-        <tr><td class="prio">6</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
+        <tr><td class="prio">1</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>늦어도 1/25까지</td><td>1/27~29는 비수기 요금입니다. 3일권은 성인 €231이고, 17세는 주니어(2009~2018년생)라 30% 할인됩니다. 공식 사이트나 앱에서 첫 스키일 2일 전까지 사면 5% 더 할인되어, 4인 합계가 약 €810입니다</td></tr>
+        <tr><td class="prio">2</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
+        <tr><td class="prio">3</td><td>브루넬레스키 패스 (피렌체 쿠폴라)</td><td class="nowrap">2/4 15:15</td><td>2~3주 전</td><td>€30. 쿠폴라 오르는 시간을 지정해 예약합니다. 공식 사이트 duomo.firenze.it</td></tr>
+        <tr><td class="prio">4</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
+        <tr><td class="prio">5</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
         <tr><td class="prio">✓</td><td><b>스칼라 극장 〈돈 조반니〉</b> (밀라노)</td><td class="nowrap">2/6 20:00</td><td>예약 완료</td><td></td></tr>
         <tr><td class="prio">✓</td><td><b>최후의 만찬</b> (밀라노)</td><td class="nowrap">2/6 09:30</td><td>예약 완료</td><td>가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>바티칸 박물관</b></td><td class="nowrap">2/2 07:30</td><td>예약 완료</td><td>얼리 엔트리 가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>보르게세 미술관</b> (로마)</td><td class="nowrap">2/3 09:00</td><td>예약 완료</td><td>입장 30분 전(08:30)까지 도착해 표를 받으세요</td></tr>
         <tr><td class="prio">✓</td><td><b>아카데미아 미술관</b> (피렌체)</td><td class="nowrap">2/4 13:30</td><td>예약 완료</td><td>예약 시간 15분 전에 도착하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>피렌체 숙소</b> (Hotel Embassy)</td><td class="nowrap">2/4 1박</td><td>예약 완료</td><td></td></tr>
-        <tr><td class="prio">✓</td><td><b>메스트레 Hotel Paris 주차</b></td><td class="nowrap">1/29 ~ 1/31</td><td>예약 완료</td><td></td></tr>
+        <tr><td class="prio">✓</td><td><b>숙소 주차</b> (메스트레 · 피렌체 · 밀라노)</td><td class="nowrap">1/29 ~ 2/7</td><td>예약 완료</td><td>메스트레 Hotel Paris, 피렌체 Embassy, 밀라노 St. John</td></tr>
         <tr><td class="prio">✓</td><td><b>렌터카</b></td><td class="nowrap">1/26 11:00 ~ 2/7</td><td>예약 완료</td><td>받을 때 겨울 타이어나 체인, Telepass가 있는지 확인하세요</td></tr>      </tbody>
     </table>
   </div>
@@ -943,6 +944,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 
 <div class="detail-view" id="venice"></div>
 <div class="detail-view" id="rome"></div>
+<div class="detail-view" id="tus"></div>
 <div class="detail-view" id="florence"></div>
 <div class="detail-view" id="bolo"></div>
 <div class="detail-view" id="milan"></div>
@@ -2130,6 +2132,43 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     h += '<p style="color:var(--muted);font-size:.85rem">' + D.foot + '</p></div>';
     return h;
   }
+  var TUS = { w: 640, h: 420,
+    areas: [
+      ["park", "M265,250 C320,215 470,225 500,270 C520,310 470,360 380,362 C300,364 240,330 245,295 C247,275 252,260 265,250Z"]
+    ],
+    tags: [[390, 385, "발도르차 (유네스코 세계유산)"], [430, 140, "시에나–베톨레 전용도로"]],
+    p: {
+      VE: [600, 30, "메스트레 출발", "A4 → A13 → A1", "hub", -95, 26],
+      FI: [330, 60, "Firenze Impruneta 출구", "A1 → 시에나 연결도로", "", 10, 18],
+      SI: [180, 175, "시에나", "산타 카테리나 주차장", "hub", -40, 32],
+      BT: [560, 165, "Valdichiana", "베톨레", "", 10, -6],
+      SQ: [300, 285, "산 퀴리코 사이프러스", "SR2 갓길", "", -150, 18],
+      VT: [365, 318, "비탈레타 예배당", "길가 전망", "", -70, 28],
+      PZ: [430, 290, "피엔차", "성벽 밖 주차 · 일몰", "hub", -20, 28],
+      MP: [545, 255, "몬테풀차노", "San Biagio", "hub", 0, 30]
+    } };
+  var TUSCANY = { title: "토스카나 동선", back: "#toscana", base: [TUS],
+    lede: "메스트레에서 고속도로로 시에나까지 내려간 뒤, 오후에는 발도르차 시골길을 달려 피엔차에서 해 지는 것을 보고 몬테풀차노 숙소로 갑니다. 시에나, 피엔차, 몬테풀차노 성 안은 모두 ZTL이라 차는 성 밖에 세웁니다. 지도와 단계 목록의 번호가 서로 맞습니다.",
+    foot: "시간은 예상치입니다. 겨울에는 해가 짧고 시골길에 가로등이 없으니, 해 지기 전에 숙소에 도착하도록 움직이세요.",
+    days: [
+      { id: "ts-131", d: "1/31", dow: "일", short: "시에나·발도르차", t: "시에나와 발도르차 드라이브",
+        sum: [["이동", "메스트레 → 시에나 약 320km, 3시간 20분"], ["드라이브", "SR2 → SP146, 약 1시간 15분"], ["주차", "시에나 산타 카테리나 · 피엔차 성벽 밖"], ["숙소", "몬테풀차노 Albergo San Biagio"]],
+        map: { label: "1월 31일 토스카나 동선 개략도", show: ["VE", "FI", "SI", "BT", "SQ", "VT", "PZ", "MP"],
+          segs: [["car", "VE", "FI", [470, 30], 1], ["car", "FI", "SI", [240, 100], 2], ["car", "SI", "SQ", [220, 260], 3], ["car", "SQ", "VT", null, 4], ["car", "VT", "PZ", null, 5], ["car", "PZ", "MP", [500, 300], 6], ["alt", "SI", "BT", [360, 150], ""], ["alt", "BT", "MP", null, ""]] },
+        steps: [
+          [1, "08:00", "car", "메스트레 → A4 → A13 → A1 → Firenze Impruneta 출구 (약 2시간 40분)", "볼로냐를 지나 아펜니노 산맥을 넘습니다. 휴게소에서 한 번 쉬세요."],
+          [2, "10:50", "car", "피렌체–시에나 연결도로 → 산타 카테리나 주차장 (약 50분)", "내비 목적지는 'Parcheggio Santa Caterina Siena'입니다. 성 안은 전부 ZTL이고, 주차장에서 에스컬레이터를 타고 올라갑니다."],
+          ["", "11:30", "meal", "캄포 광장 → 점심", "굵은 수제 파스타 피치를 맛보세요."],
+          ["", "13:30", "see", "시에나 대성당", "일요일은 오후에만 열고 관람 시간이 짧습니다."],
+          [3, "15:00", "car", "주차장 → SR2 카시아 가도 → 산 퀴리코 사이프러스 (약 45분)", "내비 목적지 'Cipressi di San Quirico d'Orcia'. 갓길에 잠깐 세우고 10~15분 봅니다. 차가 빠르니 길을 건널 때 조심하세요."],
+          [4, "16:00", "car", "→ 비탈레타 예배당 전망 (SP146, 약 10분)", "'Cappella della Madonna di Vitaleta'. 길가에서 내려다보기만 합니다. 예배당까지는 비포장 길이니 내비가 농로로 안내해도 따르지 마세요."],
+          [5, "16:20", "car", "→ 피엔차 성벽 밖 유료 주차장 (약 10분)", "'Parcheggio Pienza'. 성 안은 ZTL입니다."],
+          ["", "16:45", "see", "피엔차 성벽길 산책과 일몰 (약 17:15)", "성벽 남쪽 산책로에서 발도르차 골짜기가 내려다보입니다."],
+          [6, "17:30", "car", "피엔차 → 몬테풀차노 Albergo San Biagio (SP146, 약 20분)", "가로등이 없고 안개가 낄 수 있습니다. 해가 지면 바로 숙소로 가세요."],
+          ["", "19:30", "meal", "저녁: 호텔 레스토랑", "몬테풀차노 와인 비노 노빌레를 곁들여 보세요."]
+        ],
+        notes: ["Google 지도 경로 옵션에서 '비포장도로 피하기'를 켜세요.", "비가 오거나 안개가 짙으면 발도르차를 빼고, 지도의 점선(시에나–베톨레 전용도로)으로 몬테풀차노에 바로 갑니다. 자세한 대안은 <a href=\"#t-rain\">일정표의 우천 대안</a>에 있습니다.", "대성당 관람이 늦어지면 4번(비탈레타)은 건너뜁니다."] }
+    ] };
   var FLO = { w: 640, h: 420,
     areas: [
       ["land", "M215,110 C260,80 400,75 455,110 C500,140 500,250 470,300 C430,340 300,345 250,320 C205,295 195,250 198,200 C200,160 200,125 215,110Z"],
@@ -2175,7 +2214,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
           ["", "19:00", "meal", "저녁: 비스테카 알라 피오렌티나", "Trattoria 4 Leoni, Il Santo Bevitore 등. 예약하세요."],
           [9, "21:00", "walk", "올트라르노 → 호텔 (약 25분, 또는 택시)", "카라이아 다리를 건너 북쪽으로 갑니다."]
         ],
-        notes: ["우피치를 보고 싶다면 13:30~15:30에 아카데미아와 쿠폴라 대신 넣으세요. 18세 미만은 무료입니다.", "역사 지구와 베키오 다리 주변은 소매치기가 많습니다.", "호텔 주차장은 자리가 적으니 미리 이메일로 요청하세요."] }
+        notes: ["우피치를 보고 싶다면 13:30~15:30에 아카데미아와 쿠폴라 대신 넣으세요. 18세 미만은 무료입니다.", "역사 지구와 베키오 다리 주변은 소매치기가 많습니다.", "호텔 주차장은 예약해 두었습니다 (하루 약 €25)."] }
     ] };
   var BOL = { w: 640, h: 380,
     areas: [
@@ -2215,6 +2254,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         ],
         notes: ["구시가지 ZTL은 매일 07:00~20:00이고 카메라로 단속합니다.", "모르타델라 같은 육가공품은 한국에 가져갈 수 없습니다. 진공 포장 치즈는 부치는 짐에 넣으세요."] }
     ] };
+  document.getElementById("tus").innerHTML = renderDetail(TUSCANY);
   document.getElementById("florence").innerHTML = renderDetail(FLORENCE);
   document.getElementById("bolo").innerHTML = renderDetail(BOLOGNA);
   document.getElementById("vatican").innerHTML = renderMuseum(VATICAN);
@@ -2222,7 +2262,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   document.getElementById("rome").innerHTML = renderDetail(ROME);
   document.getElementById("milan").innerHTML = renderDetail(MILAN);
   // Link itinerary days to the detail pages
-  [["venezia", "v-1", VENICE], ["roma", "r-", ROME], ["firenze", "fi-", FLORENCE], ["bologna", "bo-", BOLOGNA], ["milano", "m-", MILAN]].forEach(function (c) {
+  [["venezia", "v-1", VENICE], ["toscana", "ts-", TUSCANY], ["roma", "r-", ROME], ["firenze", "fi-", FLORENCE], ["bologna", "bo-", BOLOGNA], ["milano", "m-", MILAN]].forEach(function (c) {
     var ids = {}; c[2].days.forEach(function (d) { ids[d.d] = d.id; });
     document.querySelectorAll("#" + c[0] + " .day").forEach(function (day) {
       var dt = day.querySelector(".day-head .d"); if (!dt || !ids[dt.textContent.trim()]) return;
@@ -2248,6 +2288,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#venice" || h.indexOf("#v-") === 0) return "venice";
     if (h === "#rome" || h.indexOf("#r-") === 0) return "rome";
     if (h === "#milan" || h.indexOf("#m-") === 0) return "milan";
+    if (h === "#tus" || h.indexOf("#ts-") === 0) return "tus";
     if (h === "#florence" || h.indexOf("#fi-") === 0) return "florence";
     if (h === "#bolo" || h.indexOf("#bo-") === 0) return "bolo";
     if (h === "#vatican" || h.indexOf("#vt-") === 0) return "vatican";
@@ -2265,13 +2306,14 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("venice", want === "venice");
     document.body.classList.toggle("rome", want === "rome");
     document.body.classList.toggle("milan", want === "milan");
+    document.body.classList.toggle("tus", want === "tus");
     document.body.classList.toggle("florence", want === "florence");
     document.body.classList.toggle("bolo", want === "bolo");
     document.body.classList.toggle("vatican", want === "vatican");
     document.body.classList.toggle("food", want === "food");
     document.body.classList.toggle("info", want === "info");
     if (want) {
-      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#florence", "#bolo", "#vatican", "#food", "#info"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#tus", "#florence", "#bolo", "#vatican", "#food", "#info"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);
