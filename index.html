@@ -262,6 +262,10 @@ body.vatican::before { content: ""; position: fixed; inset: 0 0 auto; height: en
 .vt-w p { margin: 0; font-size: .9rem; }
 .tl .how .nav { display: block; margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 4px; font-size: .88rem; }
 .tl .how .nav ol { margin: 4px 0 6px; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.day .alt { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--muted); background: var(--surface); border-radius: 4px; font-size: .88rem; max-width: 72ch; }
+.day .alt > b { display: block; margin-bottom: 4px; }
+.day .alt ol { margin: 6px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.day .alt p { margin: 4px 0 0; color: var(--muted); }
 /* Food view */
 body.food .wrap { display: none; }
 body.food #food { display: block; }
@@ -480,11 +484,22 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <li class="move"><time>08:00</time><div class="body"><span class="what">메스트레 호텔에서 시에나로 출발 <span class="chip car">약 320km · 3시간 20분</span></span><span class="how">A4 → A13 → A1 → Firenze Impruneta 출구 → 피렌체–시에나 연결도로 → 산타 카테리나 주차장</span></div></li>
       <li><time>11:30</time><div class="body"><span class="what">캄포 광장 → 점심 (굵은 수제 파스타 피치)</span><span class="how">시에나 성 안은 전부 ZTL입니다. 성 밖 주차장에서 에스컬레이터로 올라가세요</span></div></li>
       <li><time>13:30</time><div class="body"><span class="what">시에나 대성당</span><span class="how">일요일은 오후에만 열고 시간이 짧습니다</span></div></li>
-      <li class="move"><time>15:00</time><div class="body"><span class="what">발도르차 드라이브 <span class="chip car">SR2 카시아 가도 · 약 1시간 15분</span></span><span class="how">산 퀴리코의 사이프러스 언덕 → 비탈레타 예배당 → 피엔차<span class="nav"><b>내비 경유지 (순서대로)</b><ol><li><b>Cipressi di San Quirico d'Orcia</b> · SR2 갓길에 잠깐 정차, 10~15분. 차가 빠른 국도라 길을 건널 때 조심</li><li><b>Cappella della Madonna di Vitaleta</b> · SP146 길가에서 내려다보기, 10~15분. 예배당까지는 비포장 길 왕복 40분이라 생략. 내비가 농로로 안내하면 따르지 않기</li><li><b>Parcheggio Pienza</b> · 성벽 밖 유료 주차장 선택 (성 안은 ZTL). 16:30~16:45 도착</li></ol>Google 지도 경로 옵션에서 <b>"비포장도로 피하기"</b>를 켜세요. 대성당 관람이 늦어지면 2번은 건너뜁니다.</span></span></div></li>
+      <li class="move"><time>15:00</time><div class="body"><span class="what">발도르차 드라이브 <span class="chip car">SR2 카시아 가도 · 약 1시간 15분</span></span><span class="how">산 퀴리코의 사이프러스 언덕 → 비탈레타 예배당 → 피엔차<span class="nav"><b>내비 경유지 (순서대로)</b><ol><li><b>Cipressi di San Quirico d'Orcia</b> · SR2 갓길에 잠깐 정차, 10~15분. 차가 빠른 국도라 길을 건널 때 조심</li><li><b>Cappella della Madonna di Vitaleta</b> · SP146 길가에서 내려다보기, 10~15분. 예배당까지는 비포장 길 왕복 40분이라 생략. 내비가 농로로 안내하면 따르지 않기</li><li><b>Parcheggio Pienza</b> · 성벽 밖 유료 주차장 선택 (성 안은 ZTL). 16:30~16:45 도착</li></ol>Google 지도 경로 옵션에서 <b>"비포장도로 피하기"</b>를 켜세요. 대성당 관람이 늦어지면 2번은 건너뜁니다.</span> 비가 오거나 안개가 짙으면 아래 <b>우천 대안</b>으로 바꾸세요.</span></div></li>
       <li><time>17:00</time><div class="body"><span class="what">피엔차 성벽길에서 일몰</span><span class="how"></span></div></li>
       <li class="move"><time>17:30</time><div class="body"><span class="what">몬테풀차노 숙소로 <span class="chip car">SP146 · 약 20분</span></span><span class="how">시골길은 가로등이 없고 안개가 낄 수 있으니 해가 지면 바로 숙소로 가세요</span></div></li>
       <li class="meal"><time>19:30</time><div class="body"><span class="what">저녁: 호텔 레스토랑</span><span class="how">몬테풀차노 와인 비노 노빌레를 곁들여 보세요</span></div></li>
     </ol>
+    <div class="alt" id="t-rain">
+      <b>☔ 우천 대안 (비나 짙은 안개일 때)</b>
+      대성당 관람을 마친 14:30쯤 하늘을 보고 정하세요. 발도르차는 경치를 보러 가는 길이라 비나 안개가 끼면 볼 것이 거의 없습니다. 이때는 드라이브를 빼고 실내 관람과 와인 저장고로 바꿉니다.
+      <ol>
+        <li><b>14:45 시에나 시립 박물관</b> (Museo Civico, 캄포 광장의 푸블리코 궁전). 로렌체티의 프레스코화 〈좋은 정부와 나쁜 정부〉가 있습니다. 겨울에는 10:00~18:00, 마지막 입장 17:15이고 약 1시간이 걸립니다. 대성당 앞의 <b>산타 마리아 델라 스칼라</b>(옛 병원 건물 박물관, 일요일 10:00~19:00, 화요일 휴관)로 대신해도 됩니다. 두 곳 통합권은 약 €14입니다.</li>
+        <li><b>16:00 산타 카테리나 주차장 → 몬테풀차노</b> <span class="chip car">약 1시간</span>. 시골길(SR2) 대신 <b>시에나–베톨레 자동차 전용도로</b>(Raccordo Siena–Bettolle)를 타고 Valdichiana 방면으로 간 뒤 몬테풀차노로 올라갑니다. 해 지기 전인 17:00쯤 호텔에 도착합니다.</li>
+        <li><b>17:30 몬테풀차노 지하 와인 저장고</b>. <b>Cantina Ercolani</b>(Via di Gracciano del Corso 82)는 매일 열고, 무료 안내와 시음이 있습니다. 성 안은 ZTL이라 차는 호텔에 두고, 걸어서 오르막 15~20분 올라가거나 호텔에 택시를 불러 달라고 하세요.</li>
+        <li><b>19:30 저녁: 호텔 레스토랑</b> (원래 일정과 같습니다)</li>
+      </ol>
+      <p>운영 시간은 2026년 겨울 기준입니다. 출발 전에 공식 사이트에서 다시 확인하세요. 비가 약하고 시야가 괜찮으면 원래대로 산 퀴리코의 사이프러스 언덕만 들렀다가 몬테풀차노로 가는 것도 방법입니다.</p>
+    </div>
   </div>
 </section>
 
