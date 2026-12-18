@@ -194,9 +194,9 @@ body.ski::before { content: ""; position: fixed; inset: 0 0 auto; height: env(sa
 .s-note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 /* City detail views (Venice, Rome) */
 .detail-view { display: none; }
-body.venice .wrap, body.rome .wrap { display: none; }
-body.venice #venice, body.rome #rome { display: block; }
-body.venice::before, body.rome::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+body.venice .wrap, body.rome .wrap, body.florence .wrap, body.bolo .wrap { display: none; }
+body.venice #venice, body.rome #rome, body.florence #florence, body.bolo #bolo { display: block; }
+body.venice::before, body.rome::before, body.florence::before, body.bolo::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
 .s-map .land { fill: var(--tint); stroke: var(--line); }
 .s-map .water { fill: rgba(42,127,212,.07); stroke: none; }
 .s-map .canal { fill: none; stroke: rgba(42,127,212,.35); stroke-width: 9; stroke-linecap: round; }
@@ -370,16 +370,16 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     <div class="flight"><span class="label">출국</span><b>2/7 13:20 탑승</b><span>말펜사 · LH9449 → LH718 16:00</span></div>
     <div class="flight"><span class="label">렌터카</span><b>1/26 11:00 인수</b><span>말펜사에서 인수 · 2/7 말펜사 반납</span></div>
   </div>
-  <p class="lede">돌로미티에서 스키를 타고, 베네치아를 거쳐 남쪽 로마까지 내려갔다가, 볼로냐를 거쳐 밀라노로 돌아오는 일정입니다. 토스카나와 볼로냐는 하루씩 들르는 경유지입니다. 박물관과 명소는 요일별 휴관일을 피해 배치했습니다.</p>
+  <p class="lede">돌로미티에서 스키를 타고, 베네치아를 거쳐 남쪽 로마까지 내려갔다가, 피렌체와 볼로냐를 거쳐 밀라노로 돌아오는 일정입니다. 토스카나, 피렌체, 볼로냐는 하루씩 들르는 경유지입니다. 박물관과 명소는 요일별 휴관일을 피해 배치했습니다.</p>
   <nav class="cities" aria-label="도시별 바로가기">
     <a href="#dolomiti"><span class="d">1/26–29</span><span class="t">돌로미티</span><span class="w">3박 · 스키</span></a>
     <a href="#venezia"><span class="d">1/29–31</span><span class="t">베네치아</span><span class="w">2박</span></a>
     <a href="#toscana"><span class="d">1/31</span><span class="t">토스카나</span><span class="w">1박 · 경유</span></a>
     <a href="#roma"><span class="d">2/1–4</span><span class="t">로마</span><span class="w">3박</span></a>
-    <a href="#bologna"><span class="d">2/4–5</span><span class="t">볼로냐</span><span class="w">1박 · 경유</span></a>
+    <a href="#firenze"><span class="d">2/4–5</span><span class="t">피렌체 · 볼로냐</span><span class="w">1박 · 경유</span></a>
     <a href="#milano"><span class="d">2/5–7</span><span class="t">밀라노</span><span class="w">2박 · 출국</span></a>
   </nav>
-  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
+  <div class="to-row" id="pages"><a class="to-guide" href="#guide">명소 가이드 보기 →</a><a class="to-guide" href="#ski">스키 상세 →</a><a class="to-guide" href="#venice">베네치아 동선 →</a><a class="to-guide" href="#rome">로마 동선 →</a><a class="to-guide" href="#vatican">바티칸 박물관 →</a><a class="to-guide" href="#florence">피렌체 동선 →</a><a class="to-guide" href="#bolo">볼로냐 동선 →</a><a class="to-guide" href="#milan">밀라노 동선 →</a><a class="to-guide" href="#food">스팟별 맛집 →</a><a class="to-guide" href="#words">여행 이탈리아어 →</a></div>
 </header>
 
 <!-- DOLOMITI -->
@@ -548,39 +548,53 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
   </div>
 
   <div class="day">
-    <div class="day-head"><span class="d">2/4</span><h3>로마 → 볼로냐 (오전 이동)</h3><span class="w">목요일</span></div>
+    <div class="day-head"><span class="d">2/4</span><h3>로마 → 피렌체 (오전 이동)</h3><span class="w">목요일</span></div>
     <ol class="tl">
-      <li class="move"><time>08:15</time><div class="body"><span class="what">체크아웃 후 바로 볼로냐로 출발 <span class="chip car">약 400km · 4시간 15분</span></span><span class="how">순환도로(GRA) → A1 북쪽 → 볼로냐 → 보르고 파니갈레의 호텔. 중간에 휴게소에서 한 번 쉬면 13:00쯤 도착합니다. 짐을 실은 차를 로마 관광지에 세워 두지 않아도 됩니다</span></div></li>
+      <li class="move"><time>08:15</time><div class="body"><span class="what">체크아웃 후 바로 피렌체로 출발 <span class="chip car">약 285km · 3시간</span></span><span class="how">순환도로(GRA) → A1 북쪽 → 피렌체 Hotel Embassy. 중간에 휴게소에서 한 번 쉬면 11:30쯤 도착합니다. 짐을 실은 차를 로마 관광지에 세워 두지 않아도 됩니다</span></div></li>
     </ol>
+  </div>
+</section>
+
+<!-- FIRENZE -->
+<section class="city" id="firenze">
+  <div class="city-head">
+    <div class="row"><h2>피렌체</h2><span class="n">2/4 · 1박 · 경유</span></div>
+    <p class="base"><b>숙소: Hotel Embassy</b> (Via Jacopo da Diacceto 8). 산타 마리아 노벨라역에서 약 80m이고, 호텔 안내로는 ZTL 바로 바깥입니다. 호텔 주차장은 하루 약 €25이고 자리가 적어 <b>미리 요청</b>해야 합니다. 두오모까지 걸어서 약 10분이라 이날은 차를 쓰지 않습니다. ZTL 경계가 아주 가까우니 내비가 성 안 골목으로 안내하지 않는지 잘 보세요. 들어가는 길은 호텔에 미리 물어 두면 안전합니다.</p>
+  </div>
+  <div class="day">
+    <div class="day-head"><span class="d">2/4</span><h3>다비드, 쿠폴라, 미켈란젤로 광장 노을</h3><span class="w">목요일 · 일몰 약 17:25</span></div>
+    <p class="why">목요일이라 미술관과 두오모 성당 내부가 모두 엽니다. 피렌체 미술관은 대부분 월요일에 쉬고, 두오모 성당 내부는 일요일에 관광객을 받지 않습니다.</p>
+    <ol class="tl">
+      <li class="move"><time>11:30</time><div class="body"><span class="what">Hotel Embassy에 주차하고 짐 맡기기</span><span class="how">A1 Firenze Scandicci 출구 → Viale Fratelli Rosselli(순환로)를 따라 호텔로 갑니다. 체크인 시간 전이면 프런트에 짐만 맡기세요. 이날부터 다음 날 아침까지 차는 쓰지 않습니다</span></div></li>
+      <li class="meal"><time>12:00</time><div class="body"><span class="what">점심: 메르카토 첸트랄레 (호텔에서 걸어서 약 10분)</span><span class="how">1층은 곱창 샌드위치 람프레도토 같은 전통 가게, 2층은 푸드홀입니다</span></div></li>
+      <li><time>13:30</time><div class="body"><span class="what">아카데미아 미술관 (다비드상) <span class="tag book">예약</span></span><span class="how">약 1시간. 월요일 휴관</span></div></li>
+      <li><time>14:45</time><div class="body"><span class="what">두오모 성당 내부 <span class="tag free">무료</span></span><span class="how">평일 관광객 입장은 15:45까지입니다</span></div></li>
+      <li><time>15:15</time><div class="body"><span class="what">브루넬레스키 쿠폴라 오르기 <span class="tag book">시간 지정 예약</span></span><span class="how">463계단, 엘리베이터 없음. 약 1시간. 브루넬레스키 패스(€30)로만 오를 수 있고, 세례당과 종탑도 포함됩니다</span></div></li>
+      <li><time>16:30</time><div class="body"><span class="what">시뇨리아 광장 → 베키오 다리</span><span class="how">우피치 미술관 앞을 지나갑니다</span></div></li>
+      <li><time>17:10</time><div class="body"><span class="what">미켈란젤로 광장에서 일몰</span><span class="how">베키오 다리에서 걸어서 오르막 약 25분, 또는 버스 12·13번</span></div></li>
+      <li class="meal"><time>19:00</time><div class="body"><span class="what">저녁: 올트라르노에서 비스테카 알라 피오렌티나</span><span class="how">피렌체식 티본 스테이크로, 보통 1kg 단위로 시켜 나눠 먹습니다. 호텔까지는 걸어서 약 25분, 피곤하면 택시를 타세요</span></div></li>
+    </ol>
+    <div class="alt">
+      <b>🖼 우피치를 보고 싶다면</b>
+      13:30~15:30에 아카데미아와 쿠폴라 대신 우피치 미술관(예약 약 €29, 18세 미만 무료)을 넣으세요. 15:45 두오모 성당 내부는 시간이 빠듯하니 밖에서 보고, 16:30부터는 같습니다.
+    </div>
   </div>
 </section>
 
 <!-- BOLOGNA -->
 <section class="city" id="bologna">
   <div class="city-head">
-    <div class="row"><h2>볼로냐</h2><span class="n">2/4 – 2/5 · 1박 · 경유</span></div>
-    <p class="base"><b>숙소: iH Hotels Bologna Amadeus</b> (Via Marco Emilio Lepido 39, 보르고 파니갈레). 시내 중심에서 서쪽으로 약 5.6km 떨어져 있고, 무료로 주차할 수 있습니다. 고속도로에서 가까워 차로 다니기 편합니다. 시내까지는 13번 버스로 약 15분 걸립니다. 구시가지 ZTL은 매일 07:00~20:00에 운영합니다.</p>
+    <div class="row"><h2>볼로냐</h2><span class="n">2/5 · 경유 (숙박 없음)</span></div>
+    <p class="base">아침에 피렌체에서 와서 구시가지를 보고 점심을 먹은 뒤 밀라노로 갑니다. 구시가지 ZTL은 매일 07:00~20:00에 운영하므로, 차는 성 밖 <b>8월 8일 광장 주차장</b>(Parcheggio VIII Agosto)에 세웁니다.</p>
   </div>
   <div class="day">
-    <div class="day-head"><span class="d">2/4</span><h3>람보르기니 박물관 · 산 루카 노을</h3><span class="w">목요일</span></div>
+    <div class="day-head"><span class="d">2/5</span><h3>피렌체 → 볼로냐 구시가지 → 밀라노</h3><span class="w">금요일</span></div>
     <ol class="tl">
-      <li class="move"><time>13:00</time><div class="body"><span class="what">호텔 도착, 짐 맡기기 → 근처에서 점심</span><span class="how">체크인 시간 전이면 프런트에 짐만 맡기세요. 차 안에 짐을 남기지 않습니다</span></div></li>
-      <li class="move"><time>14:15</time><div class="body"><span class="what">차로 산타가타 볼로녜세 <span class="chip car">약 30분</span></span><span class="how">내비 목적지: 'Museo Automobili Lamborghini' (Via Modena 12). 박물관 앞에 주차합니다</span></div></li>
-      <li><time>14:45</time><div class="body"><span class="what">람보르기니 박물관 (MUDETEC) <span class="tag pay">온라인 예약</span></span><span class="how">겨울 09:30~18:00, 마지막 입장 17:00, 매일 운영. 성인 €18, 19세 미만 €6. 생산 라인 투어(평일만, 약 40분)는 별도 예약이며 추가 요금이 있습니다. 관람 약 1시간~1시간 30분</span></div></li>
-      <li class="move"><time>16:20</time><div class="body"><span class="what">차로 산 루카 성소 <span class="chip car">약 40분</span></span><span class="how">내비 목적지: 'Santuario della Madonna di San Luca'. 포르티코 옆 오르막길은 주민 전용이라, Via Saragozza → Via di Casaglia로 올라갑니다. 꼭대기 주차장은 무료입니다</span></div></li>
-      <li><time>17:00</time><div class="body"><span class="what">산 루카 성소와 전망 테라스, 노을</span><span class="how">성당은 18:00까지, 성당 앞 광장은 19:30까지 열려 있습니다. 테라스(나선 계단 110칸)는 유료이고 겨울에는 18:00쯤 닫습니다. 해는 17:25 전후로 집니다. 성당 입장은 무료입니다</span></div></li>
-      <li class="move"><time>18:00</time><div class="body"><span class="what">호텔로 <span class="chip car">약 20분</span> → 체크인</span><span class="how"></span></div></li>
-      <li class="meal"><time>19:45</time><div class="body"><span class="what">택시나 13번 버스로 시내 → 저녁</span><span class="how">탈리아텔레 알 라구(볼로네제의 원조), 토르텔리니 인 브로도(작은 만두 수프), 모르타델라. 피곤하면 호텔 근처에서 드세요</span></div></li>
-    </ol>
-  </div>
-  <div class="day">
-    <div class="day-head"><span class="d">2/5</span><h3>오전 구시가지 → 밀라노</h3><span class="w">금요일</span></div>
-    <ol class="tl">
-      <li class="move"><time>08:30</time><div class="body"><span class="what">체크아웃 → 차로 8월 8일 광장 주차장(Parcheggio VIII Agosto)까지 <span class="chip car">약 20분</span></span><span class="how">순환로(Viali)를 따라가면 ZTL 밖입니다. 오후에 이 주차장에서 바로 밀라노로 떠나면 호텔로 돌아갈 필요가 없습니다</span></div></li>
-      <li><time>09:00</time><div class="body"><span class="what">마조레 광장, 넵투누스 분수, 산 페트로니오 성당</span><span class="how"></span></div></li>
-      <li><time>10:00</time><div class="body"><span class="what">콰드릴라테로 옛 시장 골목</span><span class="how">모르타델라와 파르미자노 시식</span></div></li>
-      <li><time>11:00</time><div class="body"><span class="what">아르키진나시오(해부학 극장), 두 탑</span><span class="how">아시넬리 탑은 안전 문제로 오를 수 없을 수 있으니 확인하세요</span></div></li>
-      <li class="meal"><time>12:30</time><div class="body"><span class="what">점심</span><span class="how"></span></div></li>
+      <li class="move"><time>08:15</time><div class="body"><span class="what">체크아웃 → A1 볼로냐 방면 → 8월 8일 광장 주차장 <span class="chip car">약 105km · 1시간 15분</span></span><span class="how">호텔에서 순환로를 따라 A1으로 나갑니다(성 안을 지나지 않는 길로). Bologna Casalecchio 출구 → 순환로(Viali)를 따라가면 ZTL 밖입니다. 오후에 이 주차장에서 바로 밀라노로 떠납니다</span></div></li>
+      <li><time>09:45</time><div class="body"><span class="what">마조레 광장, 넵투누스 분수, 산 페트로니오 성당</span><span class="how"></span></div></li>
+      <li><time>10:45</time><div class="body"><span class="what">콰드릴라테로 옛 시장 골목</span><span class="how">모르타델라와 파르미자노 시식</span></div></li>
+      <li><time>11:45</time><div class="body"><span class="what">아르키진나시오(해부학 극장), 두 탑</span><span class="how">아시넬리 탑은 안전 문제로 오를 수 없을 수 있으니 확인하세요</span></div></li>
+      <li class="meal"><time>12:45</time><div class="body"><span class="what">점심: 탈리아텔레 알 라구, 토르텔리니</span><span class="how">탈리아텔레 알 라구는 볼로네제의 원조입니다. 토르텔리니 인 브로도(작은 만두 수프)도 맛보세요</span></div></li>
       <li class="move"><time>14:00</time><div class="body"><span class="what">밀라노로 출발 <span class="chip car">약 215km · 2시간 30분</span></span><span class="how">A1 북쪽 → Milano Sud 톨게이트 → 동쪽 순환도로(Tangenziale Est) → 세스토 산 조반니. 도심을 지나지 않습니다</span></div></li>
     </ol>
   </div>
@@ -637,17 +651,18 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <thead><tr><th>순위</th><th>무엇</th><th>날짜</th><th>예약 시점</th><th>메모</th></tr></thead>
       <tbody>
         <tr><td class="prio">1</td><td><b>스칼라 극장 〈돈 조반니〉</b> (밀라노)</td><td class="nowrap">2/6 20:00</td><td>지금 바로</td><td>공식 사이트(teatroallascala.org)에서 이미 잔여석 적음으로 표시됩니다. 밀라노에 있는 저녁 중 이 작품을 볼 수 있는 날은 2/6뿐입니다. 표가 없으면 공식 사이트에서 취소표가 나오는지 수시로 확인하세요</td></tr>
+        <tr><td class="prio">2</td><td><b>숙소 변경</b> (볼로냐 → 피렌체)</td><td class="nowrap">2/4 1박</td><td>지금 바로</td><td>피렌체 Hotel Embassy는 예약 완료. 볼로냐 iH Hotels Amadeus는 무료 취소 조건을 확인하고 취소하세요. Embassy 주차(하루 약 €25)는 자리가 적으니 이메일로 미리 요청하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>최후의 만찬</b> (밀라노)</td><td class="nowrap">2/6 09:30</td><td>예약 완료</td><td>가이드 투어. 집합 시간과 장소는 바우처를 확인하세요</td></tr>
         <tr><td class="prio">✓</td><td><b>보르게세 미술관</b> (로마)</td><td class="nowrap">2/3 09:00</td><td>예약 완료</td><td>입장 30분 전(08:30)까지 도착해 표를 받으세요</td></tr>
         <tr><td class="prio">3</td><td><b>바티칸 박물관</b></td><td class="nowrap">2/2 07:30</td><td>이미 예약 가능</td><td>얼리 엔트리는 가이드 투어로 판매합니다</td></tr>
-        <tr><td class="prio">4</td><td><b>숙소 주차 요청</b></td><td class="nowrap">전 구간</td><td>지금 바로</td><td>메스트레 Hotel Paris는 몇 대밖에 못 세웁니다. 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 두 곳 모두 이메일로 미리 요청하세요</td></tr>
+        <tr><td class="prio">4</td><td><b>숙소 주차 요청</b></td><td class="nowrap">전 구간</td><td>지금 바로</td><td>메스트레 Hotel Paris는 몇 대밖에 못 세웁니다. 피렌체 Embassy도 자리가 적습니다(하루 약 €25). 밀라노 St. John은 자리가 정해져 있고 높이 제한이 있습니다. 세 곳 모두 이메일로 미리 요청하세요</td></tr>
         <tr><td class="prio">5</td><td><b>렌터카</b></td><td class="nowrap">1/26 11:00 ~ 2/7</td><td>지금 바로</td><td>겨울 타이어나 체인, Telepass 포함 여부. 이탈리아 안에서 반납하므로 편도 수수료는 없습니다</td></tr>
         <tr><td class="prio">6</td><td><b>Dolomiti Superski 3일권, 스키 장비</b></td><td class="nowrap">1/27 ~ 29</td><td>늦어도 1/25까지</td><td>1/27~29는 비수기 요금입니다. 3일권은 성인 €231이고, 17세는 주니어(2009~2018년생)라 30% 할인됩니다. 공식 사이트나 앱에서 첫 스키일 2일 전까지 사면 5% 더 할인되어, 4인 합계가 약 €810입니다</td></tr>
         <tr><td class="prio">7</td><td><b>콜로세움</b></td><td class="nowrap">2/1 11:00</td><td>약 30일 전 (1월 초)</td><td>판매 시작 직후에 매진됩니다</td></tr>
         <tr><td class="prio">8</td><td>산 마르코 대성당, 두칼레 궁전</td><td class="nowrap">1/30</td><td>1~2주 전</td><td></td></tr>
         <tr><td class="prio">9</td><td>밀라노 두오모 옥상</td><td class="nowrap">2/6 15:00</td><td>1~2주 전</td><td></td></tr>
-        <tr><td class="prio">10</td><td>람보르기니 박물관 (볼로냐 근교)</td><td class="nowrap">2/4 14:45</td><td>1~2주 전</td><td>표는 공식 사이트에서만 팝니다. 하루 입장 인원에 제한이 있습니다. 성인 €18, 19세 미만 €6</td></tr>
-      </tbody>
+        <tr><td class="prio">10</td><td>브루넬레스키 패스 (피렌체 쿠폴라)</td><td class="nowrap">2/4 15:15</td><td>2~3주 전</td><td>€30. 쿠폴라 오르는 시간을 지정해 예약합니다. 공식 사이트 duomo.firenze.it</td></tr>
+        <tr><td class="prio">11</td><td>아카데미아 미술관 (피렌체)</td><td class="nowrap">2/4 13:30</td><td>1~2주 전</td><td>약 €20 + 예약 수수료. 공식 판매처는 B-Ticket입니다</td></tr>      </tbody>
     </table>
   </div>
 </section>
@@ -661,7 +676,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <ul>
         <li><b>국제운전면허증</b>과 한국 면허증을 함께 가지고 다니세요</li>
         <li>11/15~4/15에는 A22 고속도로와 산길에서 <b>겨울 장비가 의무</b>입니다</li>
-        <li><b>ZTL(차량 진입 제한구역)</b>에 들어가면 몇 달 뒤 렌터카 회사를 통해 벌금이 청구됩니다. 시에나, 로마, 볼로냐, 밀라노 도심은 차로 들어가지 마세요</li>
+        <li><b>ZTL(차량 진입 제한구역)</b>에 들어가면 몇 달 뒤 렌터카 회사를 통해 벌금이 청구됩니다. 시에나, 로마, 피렌체, 볼로냐, 밀라노 도심은 차로 들어가지 마세요</li>
         <li>고속도로 제한속도는 130km/h(비 오면 110km/h)이고, 구간 평균속도 단속(Tutor)이 많습니다</li>
         <li>노상 주차는 <b>EasyPark</b> 앱으로 결제하면 편합니다</li>
       </ul>
@@ -684,7 +699,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         <li><b>노란색 "Telepass"</b> 차선은 단말기가 있는 차만 들어갑니다. 잘못 들어갔다면 멈추고 도움 버튼(Assistenza)을 눌러 미납 확인서를 받은 뒤, 15일 안에 autostrade.it에서 내세요. 그냥 지나가면 렌터카 회사를 통해 벌금과 수수료가 청구됩니다</li>
         <li><b>렌터카 Telepass</b>: 하루 몇 유로에 빌릴 수 있지만 꼭 필요하지는 않습니다. 카드 결제도 1~2분이면 끝납니다</li>
         <li><b>밀라노 주변</b>: Tangenziale(순환도로)와 A4 동쪽 구간에는 통행권 없이 정액만 내는 중간 요금소가 있습니다. 요금소 없이 번호판을 찍어 요금을 매기는 <b>페데몬타나(A36)</b>는 15일 안에 온라인으로 내야 하니, 말펜사 오갈 때는 A4 → A8로 가세요</li>
-        <li><b>예상 합계 약 €120~130</b> (대략): 말펜사→브레사노네 €30~35, 메스트레→시에나 €25, 몬테풀차노→로마 €15, 로마→볼로냐 €30, 볼로냐→밀라노 €15, 밀라노→말펜사 €5. 로마 순환도로(GRA)는 무료입니다. 정확한 금액은 autostrade.it 경로 요금 계산으로 확인하세요</li>
+        <li><b>예상 합계 약 €120~130</b> (대략): 말펜사→브레사노네 €30~35, 메스트레→시에나 €25, 몬테풀차노→로마 €15, 로마→피렌체 약 €20, 피렌체→볼로냐 약 €8, 볼로냐→밀라노 €15, 밀라노→말펜사 €5. 로마 순환도로(GRA)는 무료입니다. 정확한 금액은 autostrade.it 경로 요금 계산으로 확인하세요</li>
         <li>해외 카드가 거절될 때를 대비해 <b>다른 카드 1장과 동전·소액 지폐</b>를 차에 두세요</li>
       </ul>
     </div>
@@ -907,6 +922,8 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 
 <div class="detail-view" id="venice"></div>
 <div class="detail-view" id="rome"></div>
+<div class="detail-view" id="florence"></div>
+<div class="detail-view" id="bolo"></div>
 <div class="detail-view" id="milan"></div>
 <div class="detail-view" id="vatican"></div>
 
@@ -939,7 +956,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 (function () {
   var CITIES = [
     ["dolomiti", "돌로미티"], ["venezia", "베네치아"], ["toscana", "토스카나"],
-    ["roma", "로마"], ["bologna", "볼로냐"], ["milano", "밀라노"]
+    ["roma", "로마"], ["firenze", "피렌체"], ["bologna", "볼로냐"], ["milano", "밀라노"]
   ];
   // kw: words in the itinerary that link here
   var G = [
@@ -1066,6 +1083,23 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       p: "아피아 가도는 기원전 312년에 만든 로마 최초의 대로로, '도로의 여왕'이라 불립니다. 길가 지하에는 초기 그리스도교인의 공동묘지인 카타콤베가 있습니다. 산 칼리스토 카타콤베에는 3세기 교황들의 묘역이 있습니다.",
       see: ["여러 층으로 뻗은 카타콤베 지하 회랑 (가이드 투어)", "2천 년 된 큰 돌을 깐 옛길과 우산 소나무 가로수", "원통형의 체칠리아 메텔라 묘"],
       t: "카타콤베 40분 + 산책 1~2시간", tk: "카타콤베는 가이드 투어 요금. 길은 무료", tip: "산 칼리스토는 수요일에 쉬고, 점심시간에 잠시 문을 닫습니다. 돌길이 미끄러우니 운동화를 신고, 자전거는 안내소에서 빌릴 수 있습니다." },
+
+    { id: "duomofi", c: "firenze", when: "2/4", ko: "피렌체 두오모와 브루넬레스키 쿠폴라", it: "Cattedrale di Santa Maria del Fiore · Cupola", kw: ["두오모 성당 내부", "브루넬레스키"],
+      p: "피렌체 대성당은 흰색, 초록색, 분홍색 대리석으로 겉을 덮은 고딕 성당입니다. 15세기에 브루넬레스키가 받침틀 없이 쌓아 올린 붉은 벽돌 쿠폴라(둥근 지붕)는 지금도 벽돌로 만든 돔 중 가장 큽니다.",
+      see: ["쿠폴라 안쪽 천장의 〈최후의 심판〉 프레스코화 (오르는 길에 가까이 봅니다)", "꼭대기 전망대에서 보는 붉은 지붕의 피렌체 시내", "세례당의 황금빛 천장 모자이크와 기베르티의 〈천국의 문〉"],
+      t: "성당 30분 + 쿠폴라 약 1시간", tk: "성당 내부는 무료. 쿠폴라는 브루넬레스키 패스(€30, 시간 지정 예약)로만 오를 수 있습니다", tip: "463계단에 엘리베이터가 없고, 두 겹 지붕 사이의 좁은 통로를 지나갑니다. 큰 가방은 들고 갈 수 없습니다. 성당 내부는 평일 15:45까지만 관람할 수 있습니다." },
+    { id: "accademia", c: "firenze", when: "2/4", ko: "아카데미아 미술관", it: "Galleria dell'Accademia", kw: ["아카데미아"],
+      p: "미켈란젤로의 〈다비드〉 진품이 있는 미술관입니다. 1873년에 시뇨리아 광장에서 이곳으로 옮겼고, 광장에 서 있는 것은 복제품입니다.",
+      see: ["높이 약 5.2m의 〈다비드〉 (뒤쪽과 옆에서도 보세요)", "돌에서 빠져나오는 듯한 미완성 조각 〈노예〉 연작", "옛 악기 전시실"],
+      t: "약 1시간", tk: "약 €20 + 예약 수수료 (공식 판매처 B-Ticket). 월요일 휴관", tip: "다비드만 보면 30분이면 되지만, 미완성 〈노예〉 조각을 꼭 같이 보세요. 예약 시간보다 15분 일찍 가세요." },
+    { id: "signoria", c: "firenze", when: "2/4", ko: "시뇨리아 광장과 베키오 다리", it: "Piazza della Signoria · Ponte Vecchio", kw: ["시뇨리아 광장"],
+      p: "시뇨리아 광장은 피렌체 공화국의 정치 중심지였습니다. 베키오 궁전 앞에는 조각이 늘어선 회랑(로자 데이 란치)이 있습니다. 베키오 다리는 아르노강의 가장 오래된 다리로, 다리 위에 금은방이 줄지어 있습니다.",
+      see: ["로자 데이 란치의 첼리니 〈메두사의 머리를 든 페르세우스〉", "베키오 궁전 앞의 〈다비드〉 복제품", "베키오 다리 가운데 공간에서 보는 아르노강"],
+      t: "30분~1시간", tk: "무료", tip: "베키오 다리 위쪽으로 지나가는 통로가 메디치 가문의 바사리 회랑입니다. 다리 위는 붐비니 소지품을 조심하세요." },
+    { id: "michelangelo", c: "firenze", when: "2/4", ko: "미켈란젤로 광장", it: "Piazzale Michelangelo", kw: ["미켈란젤로 광장"],
+      p: "아르노강 남쪽 언덕 위의 전망 광장입니다. 두오모, 베키오 궁전, 베키오 다리가 한눈에 들어와 피렌체에서 가장 유명한 노을 명소입니다.",
+      see: ["해 질 녘 붉게 물드는 두오모와 시내", "광장 가운데 청동 〈다비드〉 복제품", "시간이 되면 조금 더 위의 산 미니아토 알 몬테 성당"],
+      t: "30분~1시간", tk: "무료", tip: "해 지기 30분 전에 도착하세요. 내려올 때는 올트라르노 골목으로 걸어가 저녁을 먹으면 됩니다. 언덕길이 어두우니 휴대폰 손전등을 준비하세요." },
 
     { id: "maggiore", c: "bologna", when: "2/5", ko: "마조레 광장과 산 페트로니오", it: "Piazza Maggiore · San Petronio", kw: ["마조레 광장"],
       p: "볼로냐의 중심 광장으로, 중세 시청 건물과 거대한 산 페트로니오 성당이 둘러싸고 있습니다. 성당 정면은 윗부분이 미완성이라 아래만 대리석으로 덮여 있습니다.",
@@ -1355,6 +1389,26 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       ["Hostaria Antica Roma", "로마 요리", "€€", "아피아 가도 옆, 고대 무덤 유적 안에 자리 잡은 식당입니다.", "점심 예약을 권합니다.", "Hostaria Antica Roma Via Appia"],
       ["Qui Nun Se More Mai", "트라토리아", "€€", "아피아 가도 입구 쪽의 소박한 로마 식당입니다. 숯불 고기가 좋습니다.", "카타콤베 관람 뒤 점심에 좋습니다.", "Qui Nun Se More Mai Roma"],
       ["Appia Antica Caffè", "카페", "€", "자전거 대여점을 겸한 카페입니다. 샌드위치와 커피가 있습니다.", "가볍게 쉬어 가기 좋습니다.", "Appia Antica Caffè Roma"]
+    ],
+    duomofi: [
+      ["Da Nerbone", "곱창 샌드위치", "€", "메르카토 첸트랄레 1층에서 오래 영업한 가게입니다. 람프레도토(소 곱창) 샌드위치가 대표 메뉴입니다.", "점심에만 열고 일요일에 쉽니다. 매운 초록 소스를 곁들이세요.", "Da Nerbone Mercato Centrale Firenze"],
+      ["Trattoria Mario", "트라토리아", "€€", "메르카토 첸트랄레 옆의 오래된 점심 전용 식당입니다. 합석이 기본입니다.", "평일 점심에만 열고 예약을 받지 않으니 일찍 가세요.", "Trattoria Mario Via Rosina Firenze"],
+      ["Caffè Gilli", "역사적 카페", "€€", "레푸블리카 광장의 18세기 카페입니다.", "서서 마시면 자리에 앉는 것보다 쌉니다.", "Caffè Gilli Firenze"]
+    ],
+    accademia: [
+      ["Trattoria Zà Zà", "토스카나 요리", "€€", "메르카토 첸트랄레 광장의 인기 트라토리아입니다.", "예약하세요.", "Trattoria Zà Zà Firenze"],
+      ["Forno Pugi", "빵집", "€", "산 마르코 광장 근처의 빵집입니다. 납작한 빵 스키아차타가 유명합니다.", "관람 전에 간식으로 좋습니다.", "Forno Pugi Piazza San Marco Firenze"],
+      ["Carabè", "젤라토", "€", "아카데미아 근처의 시칠리아식 젤라토 가게입니다. 그라니타도 있습니다.", "관람 뒤에 들르기 좋습니다.", "Gelateria Carabè Firenze"]
+    ],
+    signoria: [
+      ["All'Antico Vinaio", "샌드위치", "€", "스키아차타 빵에 햄과 치즈를 넣는 샌드위치로 유명합니다.", "줄이 길지만 빨리 줄어듭니다.", "All'Antico Vinaio Via dei Neri Firenze"],
+      ["Rivoire", "카페", "€€", "시뇨리아 광장의 오래된 카페입니다. 진한 핫초콜릿이 유명합니다.", "겨울 오후에 몸을 녹이기 좋습니다.", "Rivoire Piazza della Signoria Firenze"],
+      ["Gelateria dei Neri", "젤라토", "€", "산타 크로체 쪽의 동네 젤라토 가게입니다.", "", "Gelateria dei Neri Firenze"]
+    ],
+    michelangelo: [
+      ["Trattoria 4 Leoni", "토스카나 요리", "€€€", "올트라르노의 트라토리아입니다. 비스테카 알라 피오렌티나가 좋습니다.", "예약하세요.", "Trattoria 4 Leoni Firenze"],
+      ["Il Santo Bevitore", "현대 토스카나 요리", "€€€", "산토 스피리토 근처의 와인 바 겸 식당입니다.", "예약하세요.", "Il Santo Bevitore Firenze"],
+      ["Osteria Santo Spirito", "오스테리아", "€€", "산토 스피리토 광장의 활기찬 식당입니다. 트러플 뇨키가 유명합니다.", "예약하면 좋습니다.", "Osteria Santo Spirito Firenze"]
     ],
     maggiore: [
       ["Trattoria Gianni", "볼로냐 요리", "€€", "마조레 광장 바로 옆 골목의 트라토리아입니다. 탈리아텔레 알 라구가 유명합니다.", "예약하세요.", "Trattoria Gianni Bologna"],
@@ -1710,7 +1764,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       H: [175, 190, "호텔", "Grand Hotel Tiberio", "hub", -40, 28],
       SC: [395, 330, "산 칼리스토 카타콤베", "방문객 주차장", "hub", 10, 4],
       CM: [430, 365, "체칠리아 메텔라 묘", "", "", 10, 6],
-      A1: [600, 90, "A1 → 볼로냐", "약 400km", "hub", -100, -14]
+      A1: [600, 90, "A1 → 피렌체", "약 285km", "hub", -100, -14]
     } };
 
   var VENICE = { title: "베네치아 동선", back: "#venezia", base: [VEN],
@@ -1814,15 +1868,15 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
           ["", "20:00", "meal", "로마의 마지막 저녁", ""],
           [9, "22:00", "taxi", "호텔로 (약 20분)", "다음 날 08:15 체크아웃이니 짐을 미리 싸 두세요."]
         ] },
-      { id: "r-204", d: "2/4", dow: "목", short: "볼로냐로", t: "로마 → 볼로냐 (오전 이동)",
-        sum: [["이동", "렌터카, 순환도로(GRA) → A1 북쪽"], ["출발", "08:15 체크아웃 후 바로"], ["도착", "13:00쯤 볼로냐 호텔"], ["거리", "약 400km, 4시간 15분"]],
+      { id: "r-204", d: "2/4", dow: "목", short: "피렌체로", t: "로마 → 피렌체 (오전 이동)",
+        sum: [["이동", "렌터카, 순환도로(GRA) → A1 북쪽"], ["출발", "08:15 체크아웃 후 바로"], ["도착", "11:30쯤 피렌체 Hotel Embassy"], ["거리", "약 285km, 3시간"]],
         base: 1,
         map: { label: "2월 4일 로마 출발 동선 개략도", show: ["H", "A1"],
           segs: [["car", "H", "A1", [230, 20], 1]] },
         steps: [
-          [1, "08:15", "car", "체크아웃 → 순환도로(GRA) → A1 북쪽 → 볼로냐 (약 4시간 15분)", "시내를 가로지르는 경로가 나오면 GRA를 경유하도록 바꾸세요. 휴게소에서 한 번 쉬면 13:00쯤 보르고 파니갈레의 호텔에 도착합니다. 오후 일정(람보르기니 박물관, 산 루카)은 볼로냐 일정에 있습니다."]
+          [1, "08:15", "car", "체크아웃 → 순환도로(GRA) → A1 북쪽 → 피렌체 (약 3시간)", "시내를 가로지르는 경로가 나오면 GRA를 경유하도록 바꾸세요. 휴게소에서 한 번 쉬면 11:30쯤 피렌체 Hotel Embassy(산타 마리아 노벨라역 근처)에 도착합니다. 오후 일정은 메인 일정표의 피렌체 부분에 있습니다."]
         ],
-        notes: ["로마 순환도로(GRA)는 통행료가 없습니다. 로마→볼로냐 고속도로 통행료는 약 €30입니다.", "아피아 가도와 카타콤베는 일정에서 뺐습니다. 안내는 가이드 페이지에 남겨 두었습니다."] }
+        notes: ["로마 순환도로(GRA)는 통행료가 없습니다. 로마→피렌체 고속도로 통행료는 약 €20입니다.", "아피아 가도와 카타콤베는 일정에서 뺐습니다. 안내는 가이드 페이지에 남겨 두었습니다."] }
     ] };
   var MIL = { w: 640, h: 420,
     areas: [
@@ -2063,12 +2117,99 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     h += '<p style="color:var(--muted);font-size:.85rem">' + D.foot + '</p></div>';
     return h;
   }
+  var FLO = { w: 640, h: 420,
+    areas: [
+      ["land", "M215,110 C260,80 400,75 455,110 C500,140 500,250 470,300 C430,340 300,345 250,320 C205,295 195,250 198,200 C200,160 200,125 215,110Z"],
+      ["river", "M0,312 C150,296 300,318 450,300 C530,290 590,296 640,288"],
+      ["park", "M400,345 C430,335 490,340 505,370 C510,395 470,410 430,405 C400,400 390,370 400,345Z"]
+    ],
+    tags: [[392, 282, "역사 지구 (ZTL)"], [520, 282, "아르노강"], [30, 270, "순환로 Viale F.lli Rosselli"]],
+    p: {
+      SC: [40, 395, "A1 Firenze Scandicci", "고속도로 출구", "hub", 12, 4],
+      H: [180, 140, "호텔", "Hotel Embassy", "hub", -150, -30],
+      MC: [262, 128, "메르카토 첸트랄레", "", "", -80, -22],
+      AC: [355, 108, "아카데미아", "다비드", "", 10, -6],
+      DU: [330, 185, "두오모 · 쿠폴라", "", "hub", 12, -4],
+      SG: [318, 252, "시뇨리아 광장", "우피치", "", 12, 2],
+      PV: [298, 305, "베키오 다리", "", "", -84, -6],
+      PM: [455, 372, "미켈란젤로 광장", "일몰", "hub", 14, 4],
+      OL: [215, 352, "올트라르노", "산토 스피리토 · 저녁", "", -120, 12]
+    } };
+  var FLORENCE = { title: "피렌체 동선", back: "#firenze", base: [FLO],
+    lede: "산타 마리아 노벨라역 옆 <b>Hotel Embassy</b>에 차를 세우고, 이날은 모두 걸어서 다닙니다. 역사 지구는 카메라로 단속하는 ZTL이라 렌터카로 들어가지 않습니다. 지도와 단계 목록의 번호가 서로 맞습니다.",
+    foot: "시간은 예상치입니다. 아카데미아와 쿠폴라는 예약 시간에 맞춰 조정하세요. 운영 시간은 2026년 비공식 안내 기준이니 공식 사이트(duomo.firenze.it, galleriaaccademiafirenze.it)에서 다시 확인하세요.",
+    days: [
+      { id: "fi-204", d: "2/4", dow: "목", short: "다비드·쿠폴라·노을", t: "다비드, 쿠폴라, 미켈란젤로 광장 노을",
+        sum: [["숙소", "Hotel Embassy (산타 마리아 노벨라역 근처)"], ["예약", "아카데미아 13:30 · 쿠폴라 15:15"], ["걷기", "약 7km (오르막 포함)"], ["차", "호텔 주차장, 2/5 아침까지 (하루 약 €25)"]],
+        map: { label: "2월 4일 피렌체 동선 개략도", show: ["SC", "H", "MC", "AC", "DU", "SG", "PV", "PM", "OL"],
+          segs: [["car", "SC", "H", [70, 230], 1], ["walk", "H", "MC", null, 2], ["walk", "MC", "AC", null, 3], ["walk", "AC", "DU", null, 4], ["walk", "DU", "SG", null, 5], ["walk", "SG", "PV", null, 6], ["walk", "PV", "PM", [400, 300], 7], ["walk", "PM", "OL", [330, 410], 8], ["walk", "OL", "H", [170, 250], 9]] },
+        steps: [
+          [1, "08:15", "car", "로마 → A1 → Firenze Scandicci 출구 → 호텔 (약 3시간)", "출구 뒤 순환로 Viale Fratelli Rosselli를 따라 호텔로 갑니다. 내비가 성 안 골목으로 안내하면 따르지 마세요. 들어가는 길은 호텔에 미리 물어 두세요."],
+          ["", "11:30", "car", "Hotel Embassy 주차 → 짐 맡기기", "체크인 시간 전이면 프런트에 짐만 맡깁니다. 차는 다음 날 아침까지 쓰지 않습니다."],
+          [2, "11:50", "walk", "호텔 → 메르카토 첸트랄레 (약 10분)", ""],
+          ["", "12:00", "meal", "점심: 메르카토 첸트랄레", "1층 Da Nerbone의 람프레도토(곱창 샌드위치), 2층 푸드홀."],
+          [3, "13:15", "walk", "메르카토 → 아카데미아 (약 7분)", "Via Ricasoli를 따라갑니다. 예약 시간 15분 전에 도착하세요."],
+          ["", "13:30", "see", "아카데미아 미술관 · 〈다비드〉", "약 1시간. 미완성 〈노예〉 연작도 꼭 보세요."],
+          [4, "14:35", "walk", "아카데미아 → 두오모 (약 8분)", ""],
+          ["", "14:45", "see", "두오모 성당 내부 (무료)", "평일 관광객 입장은 15:45까지입니다."],
+          ["", "15:15", "see", "브루넬레스키 쿠폴라 (463계단, 예약 시간)", "약 1시간. 큰 가방은 들고 갈 수 없습니다."],
+          [5, "16:20", "walk", "두오모 → 시뇨리아 광장 (약 8분)", "Via dei Calzaiuoli를 따라 남쪽으로 갑니다."],
+          ["", "16:30", "see", "시뇨리아 광장 · 로자 데이 란치", "첼리니의 〈페르세우스〉."],
+          [6, "16:45", "walk", "우피치 회랑 → 베키오 다리 (약 5분)", ""],
+          [7, "16:50", "walk", "베키오 다리 → 미켈란젤로 광장 (오르막 약 25분)", "강을 따라 동쪽 산 니콜로 문까지 간 뒤 언덕 계단길로 오릅니다. 힘들면 버스 12·13번을 타세요."],
+          ["", "17:15", "see", "미켈란젤로 광장에서 일몰 (약 17:25)", ""],
+          [8, "18:15", "walk", "광장 → 올트라르노 산토 스피리토 (내리막 약 25분)", "언덕길이 어두우니 휴대폰 손전등을 켜세요."],
+          ["", "19:00", "meal", "저녁: 비스테카 알라 피오렌티나", "Trattoria 4 Leoni, Il Santo Bevitore 등. 예약하세요."],
+          [9, "21:00", "walk", "올트라르노 → 호텔 (약 25분, 또는 택시)", "카라이아 다리를 건너 북쪽으로 갑니다."]
+        ],
+        notes: ["우피치를 보고 싶다면 13:30~15:30에 아카데미아와 쿠폴라 대신 넣으세요. 18세 미만은 무료입니다.", "역사 지구와 베키오 다리 주변은 소매치기가 많습니다.", "호텔 주차장은 자리가 적으니 미리 이메일로 요청하세요."] }
+    ] };
+  var BOL = { w: 640, h: 380,
+    areas: [
+      ["land", "M200,110 C250,70 420,70 470,110 C520,150 515,260 470,300 C420,340 260,340 215,300 C170,260 160,150 200,110Z"],
+      ["ring", "M200,110 C250,70 420,70 470,110 C520,150 515,260 470,300 C420,340 260,340 215,300 C170,260 160,150 200,110Z"]
+    ],
+    tags: [[300, 312, "구시가지 (ZTL 07:00~20:00)"], [522, 205, "순환로 Viali"]],
+    p: {
+      A1: [40, 340, "A1 Bologna Casalecchio", "피렌체에서", "hub", 12, 4],
+      MI: [40, 40, "A1 → 밀라노", "약 215km", "hub", 4, 26],
+      PK: [330, 92, "8월 8일 광장 주차장", "Parcheggio VIII Agosto", "hub", 12, -6],
+      MG: [285, 195, "마조레 광장", "산 페트로니오", "", -92, 4],
+      QD: [378, 232, "콰드릴라테로", "", "", 12, 4],
+      AR: [292, 270, "아르키진나시오", "", "", -104, 10],
+      DT: [410, 172, "두 탑", "", "", 10, -6]
+    } };
+  var BOLOGNA = { title: "볼로냐 동선", back: "#bologna", base: [BOL],
+    lede: "피렌체에서 아침에 와서 성 밖 <b>8월 8일 광장 주차장</b>에 차를 세우고, 구시가지를 걸어서 본 뒤 점심을 먹고 밀라노로 떠납니다. 회랑(포르티코)이 길게 이어져 비가 와도 우산 없이 다닐 수 있습니다. 지도와 단계 목록의 번호가 서로 맞습니다.",
+    foot: "시간은 예상치입니다. 주차장 요금과 운영 시간은 현지에서 확인하세요.",
+    days: [
+      { id: "bo-205", d: "2/5", dow: "금", short: "구시가지 오전", t: "볼로냐 구시가지 → 밀라노",
+        sum: [["주차", "8월 8일 광장 주차장 (ZTL 밖)"], ["머무는 시간", "09:30~14:00"], ["걷기", "약 3~4km"], ["출발", "14:00 밀라노로 (약 2시간 30분)"]],
+        map: { label: "2월 5일 볼로냐 동선 개략도", show: ["A1", "MI", "PK", "MG", "QD", "AR", "DT"],
+          segs: [["car", "A1", "PK", [150, 140], 1], ["walk", "PK", "MG", [305, 150], 2], ["walk", "MG", "QD", null, 3], ["walk", "QD", "AR", null, 4], ["walk", "AR", "DT", [440, 285], 5], ["walk", "DT", "PK", [400, 115], 6], ["car", "PK", "MI", [200, 50], 7]] },
+        steps: [
+          [1, "08:15", "car", "Hotel Embassy → A1 → Bologna Casalecchio 출구 → 주차장 (약 1시간 15분)", "내비 목적지는 'Parcheggio VIII Agosto'로 하세요. 성 안(ZTL)으로 들어가는 경로가 나오면 순환로(Viali)를 지나도록 바꾸세요."],
+          [2, "09:35", "walk", "주차장 → 인디펜덴차 거리 → 마조레 광장 (약 12분)", "회랑 아래로 걷습니다."],
+          ["", "09:45", "see", "마조레 광장, 넵투누스 분수, 산 페트로니오 성당", "성당 바닥을 가로지르는 해시계 자오선을 찾아보세요."],
+          [3, "10:40", "walk", "광장 → 콰드릴라테로 (약 3분)", ""],
+          ["", "10:45", "see", "콰드릴라테로 옛 시장 골목 · 시식", "Tamburini, Simoni에서 모르타델라와 파르미자노를 맛보세요."],
+          [4, "11:40", "walk", "콰드릴라테로 → 아르키진나시오 (약 5분)", ""],
+          ["", "11:45", "see", "아르키진나시오 · 해부학 극장", "소액 유료."],
+          [5, "12:15", "walk", "아르키진나시오 → 두 탑 (약 8분)", "가리센다 탑 주변은 통제 중일 수 있습니다."],
+          ["", "12:45", "meal", "점심: 탈리아텔레 알 라구, 토르텔리니", "대학가의 Trattoria Anna Maria, Osteria dell'Orsa 등."],
+          [6, "13:45", "walk", "두 탑 → 주차장 (약 15분)", "인디펜덴차 거리 회랑을 따라 북쪽으로 갑니다."],
+          [7, "14:00", "car", "주차장 → 순환로 → A1 → 밀라노 세스토 산 조반니 (약 2시간 30분)", "Milano Sud 톨게이트 → 동쪽 순환도로(Tangenziale Est). 16:30쯤 호텔에 도착합니다."]
+        ],
+        notes: ["구시가지 ZTL은 매일 07:00~20:00이고 카메라로 단속합니다.", "모르타델라 같은 육가공품은 한국에 가져갈 수 없습니다. 진공 포장 치즈는 부치는 짐에 넣으세요."] }
+    ] };
+  document.getElementById("florence").innerHTML = renderDetail(FLORENCE);
+  document.getElementById("bolo").innerHTML = renderDetail(BOLOGNA);
   document.getElementById("vatican").innerHTML = renderMuseum(VATICAN);
   document.getElementById("venice").innerHTML = renderDetail(VENICE);
   document.getElementById("rome").innerHTML = renderDetail(ROME);
   document.getElementById("milan").innerHTML = renderDetail(MILAN);
   // Link itinerary days to the detail pages
-  [["venezia", "v-1", VENICE], ["roma", "r-", ROME], ["milano", "m-", MILAN]].forEach(function (c) {
+  [["venezia", "v-1", VENICE], ["roma", "r-", ROME], ["firenze", "fi-", FLORENCE], ["bologna", "bo-", BOLOGNA], ["milano", "m-", MILAN]].forEach(function (c) {
     var ids = {}; c[2].days.forEach(function (d) { ids[d.d] = d.id; });
     document.querySelectorAll("#" + c[0] + " .day").forEach(function (day) {
       var dt = day.querySelector(".day-head .d"); if (!dt || !ids[dt.textContent.trim()]) return;
@@ -2094,6 +2235,8 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     if (h === "#venice" || h.indexOf("#v-") === 0) return "venice";
     if (h === "#rome" || h.indexOf("#r-") === 0) return "rome";
     if (h === "#milan" || h.indexOf("#m-") === 0) return "milan";
+    if (h === "#florence" || h.indexOf("#fi-") === 0) return "florence";
+    if (h === "#bolo" || h.indexOf("#bo-") === 0) return "bolo";
     if (h === "#vatican" || h.indexOf("#vt-") === 0) return "vatican";
     if (h === "#food" || h.indexOf("#f-") === 0) return "food";
     return null;
@@ -2108,10 +2251,12 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
     document.body.classList.toggle("venice", want === "venice");
     document.body.classList.toggle("rome", want === "rome");
     document.body.classList.toggle("milan", want === "milan");
+    document.body.classList.toggle("florence", want === "florence");
+    document.body.classList.toggle("bolo", want === "bolo");
     document.body.classList.toggle("vatican", want === "vatican");
     document.body.classList.toggle("food", want === "food");
     if (want) {
-      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#vatican", "#food"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
+      var el = ["#guide", "#words", "#ski", "#venice", "#rome", "#milan", "#florence", "#bolo", "#vatican", "#food"].indexOf(h) >= 0 ? null : document.getElementById(h.slice(1));
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } else if (h === "#plan" || h === "") {
       if (inView) window.scrollTo(0, planY);
