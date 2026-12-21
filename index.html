@@ -123,6 +123,7 @@ a { color: var(--line-b); }
 
 /* Tables */
 .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.tbl td .sub { color: var(--muted); font-size: .85em; }
 table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .9rem; }
 th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
@@ -404,7 +405,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
 
   <div class="day">
     <div class="day-head"><span class="d">1/26</span><h3>말펜사 → 코르바라</h3><span class="w">화요일</span></div>
-    <p class="why">1/25 숙소는 <b>Idea Hotel Milano Malpensa Airport</b>(소마 롬바르도, 공항에서 약 1km)입니다. 렌터카는 1/26 11:00에 T1에서 받습니다. 호텔 셔틀은 시간과 요금이 자주 바뀌니 체크인할 때 10:30 셔틀을 예약하세요. 11시에 출발하면 코르바라에 해 진 뒤(일몰 약 17:00)에 도착하므로, 마지막 산길 구간(SS244 발 바디아)은 어두울 때 달리게 됩니다. 점심은 차 안에서 간단히 해결해 이동 시간을 줄이고, 도착하면 호텔보다 렌탈샵에 먼저 들러 장비를 맞춥니다.</p>
+    <p class="why">1/25 숙소는 <b>Holiday Inn Express Milan-Malpensa Airport</b>(소마 롬바르도 Case Nuove, 1·2터미널 사이)입니다. 도착하는 밤에는 공항 터미널 순환버스를 타고 'Case Nuove' 정류장에서 내려 약 300m 걸어가거나, 호텔 셔틀(요청 시 운행, 1인 야간 약 €10)이나 택시를 타세요. 렌터카는 1/26 11:00에 T1에서 받습니다. 호텔 셔틀은 운행 여부와 요금이 자주 바뀌니 체크인할 때 10:30 셔틀을 예약하세요. 11시에 출발하면 코르바라에 해 진 뒤(일몰 약 17:00)에 도착하므로, 마지막 산길 구간(SS244 발 바디아)은 어두울 때 달리게 됩니다. 점심은 차 안에서 간단히 해결해 이동 시간을 줄이고, 도착하면 호텔보다 렌탈샵에 먼저 들러 장비를 맞춥니다.</p>
     <ol class="tl">
       <li><time>09:00</time><div class="body"><span class="what">호텔에서 느긋하게 아침 식사, 체크아웃</span><span class="how">전날 밤늦게 도착했으니 쉬어 가세요</span></div></li>
       <li class="move"><time>11:00</time><div class="body"><span class="what">말펜사 T1에서 렌터카 인수</span><span class="how">겨울 타이어와 체인이 있는지, Telepass가 달려 있는지 확인하세요. 1월 하순 남티롤은 겨울 장비가 의무입니다</span></div></li>
@@ -667,7 +668,25 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">기타 정보</h1>
       <p class="lede">미리 해야 할 예약과 운전·이동 요령을 모았습니다.</p>
     </div>
-    <nav class="g-index" aria-label="목차"><div class="grp"><b>목차</b><div class="links"><a href="#i-book">미리 할 예약</a><a href="#i-drive">운전과 이동</a></div></div></nav>
+    <nav class="g-index" aria-label="목차"><div class="grp"><b>목차</b><div class="links"><a href="#i-stay">숙소</a><a href="#i-book">미리 할 예약</a><a href="#i-drive">운전과 이동</a></div></div></nav>
+<section class="ref" id="i-stay">
+  <div class="label">숙소</div>
+  <h2>숙소 (13박)</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>체크인</th><th>박</th><th>지역</th><th>숙소</th><th>객실</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">1/25</td><td class="nowrap">1박</td><td>밀라노 (말펜사)</td><td><b>Holiday Inn Express Milan-Malpensa Airport By IHG</b><br><span class="sub">Via De Pinedo ang. Via Oldrini, Case Nuove (소마 롬바르도)</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Holiday%20Inn%20Express%20Milan%20Malpensa%20Airport" target="_blank" rel="noopener">지도</a></td><td>트윈 스탠더드 2실 (2인 × 2)</td></tr>
+        <tr><td class="nowrap">1/26</td><td class="nowrap">3박</td><td>돌로미티</td><td><b>Hotel Miramonti Corvara</b><br><span class="sub">Strada Sassongher 34, 코르바라</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Miramonti%20Corvara" target="_blank" rel="noopener">지도</a></td><td>트리플룸 (퀸베드 1, 소파베드 2)</td></tr>
+        <tr><td class="nowrap">1/29</td><td class="nowrap">2박</td><td>베네치아</td><td><b>Hotel Paris</b><br><span class="sub">Viale Venezia 11, 메스트레</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Paris%20Viale%20Venezia%2011%20Mestre" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (더블베드 1, 싱글베드 2)</td></tr>
+        <tr><td class="nowrap">1/31</td><td class="nowrap">1박</td><td>토스카나</td><td><b>Albergo Ristorante San Biagio</b><br><span class="sub">Via San Bartolomeo 2, 몬테풀차노</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Albergo%20San%20Biagio%20Montepulciano" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (더블베드 1, 싱글베드 2)</td></tr>
+        <tr><td class="nowrap">2/1</td><td class="nowrap">3박</td><td>로마</td><td><b>Grand Hotel Tiberio</b><br><span class="sub">Via Lattanzio 51</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Hotel%20Tiberio%20Roma" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (싱글베드 4)</td></tr>
+        <tr><td class="nowrap">2/4</td><td class="nowrap">1박</td><td>피렌체</td><td><b>Hotel Embassy</b><br><span class="sub">Via Jacopo da Diacceto 8</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Embassy%20Firenze" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (더블베드 1, 퀸베드 1)</td></tr>
+        <tr><td class="nowrap">2/5</td><td class="nowrap">2박</td><td>밀라노</td><td><b>iH Hotels Milano St. John</b> (Sesto San Giovanni)<br><span class="sub">Via Bruno Buozzi 97, 세스토 산 조반니</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=iH%20Hotels%20Milano%20St%20John%20Sesto%20San%20Giovanni" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (퀸베드 1, 싱글베드 2)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 <section class="ref" id="i-book">
   <div class="label">예약</div>
   <h2>미리 할 예약</h2>
