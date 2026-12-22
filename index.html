@@ -124,6 +124,9 @@ a { color: var(--line-b); }
 /* Tables */
 .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .tbl td .sub { color: var(--muted); font-size: .85em; }
+.s-steps .loc { display: block; font-size: .78rem; color: var(--muted); margin: 2px 0 3px; overflow-wrap: anywhere; }
+.s-steps .loc code { font-size: .95em; user-select: all; }
+.s-steps .loc a { color: inherit; }
 table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .9rem; }
 th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
@@ -285,12 +288,6 @@ body.food::before { content: ""; position: fixed; inset: 0 0 auto; height: env(s
 .f-list .r a.mp { font-size: .8rem; font-weight: 600; color: var(--line-b); text-decoration: none; margin-top: auto; }
 .f-list .r a.mp:hover { text-decoration: underline; }
 /* Ski spot photos */
-.s-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.s-ph figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.s-ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tint); display: block; }
-.s-ph figcaption { font-size: .68rem; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
-.s-ph figcaption b { display: block; font-size: .86rem; color: var(--ink); font-family: var(--f-display); }
-.s-ph figcaption a { color: inherit; }
 @media (max-width: 560px) { .s-steps li { grid-template-columns: 26px 1fr; } .s-steps time { grid-column: 2; padding-top: 0; } .s-steps .b { grid-column: 2; } }
 .to-rows { display: flex; flex-direction: column; gap: 16px; }
 .to-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -668,7 +665,7 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
       <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">기타 정보</h1>
       <p class="lede">미리 해야 할 예약과 운전·이동 요령을 모았습니다.</p>
     </div>
-    <nav class="g-index" aria-label="목차"><div class="grp"><b>목차</b><div class="links"><a href="#i-stay">숙소</a><a href="#i-ski">스키 지점 좌표</a><a href="#i-book">미리 할 예약</a><a href="#i-drive">운전과 이동</a></div></div></nav>
+    <nav class="g-index" aria-label="목차"><div class="grp"><b>목차</b><div class="links"><a href="#i-stay">숙소</a><a href="#i-book">미리 할 예약</a><a href="#i-drive">운전과 이동</a></div></div></nav>
 <section class="ref" id="i-stay">
   <div class="label">숙소</div>
   <h2>숙소 (13박)</h2>
@@ -683,43 +680,6 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         <tr><td class="nowrap">2/1</td><td class="nowrap">3박</td><td>로마</td><td><b>Grand Hotel Tiberio</b><br><span class="sub">Via Lattanzio 51</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Hotel%20Tiberio%20Roma" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (싱글베드 4)</td></tr>
         <tr><td class="nowrap">2/4</td><td class="nowrap">1박</td><td>피렌체</td><td><b>Hotel Embassy</b><br><span class="sub">Via Jacopo da Diacceto 8</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Embassy%20Firenze" target="_blank" rel="noopener">지도</a></td><td>패밀리룸 (더블베드 1, 퀸베드 1)</td></tr>
         <tr><td class="nowrap">2/5</td><td class="nowrap">2박</td><td>밀라노</td><td><b>B&amp;B Hotel Milano Sesto Marelli</b><br><span class="sub">Viale Ercole Marelli 303, 세스토 산 조반니</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=B%26B%20Hotel%20Milano%20Sesto%20Marelli" target="_blank" rel="noopener">지도</a></td><td>트윈룸 2실 (2인 × 2)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-<section class="ref" id="i-ski">
-  <div class="label">돌로미티</div>
-  <h2>스키 일정 지점 좌표</h2>
-  <p class="h" style="color:var(--muted);font-size:.9rem;margin:0 0 10px">돌로미티 동선(1/26~29)에 나오는 지점입니다. 좌표를 구글 지도 검색창에 그대로 붙여 넣거나 '지도'를 누르세요. 번호는 <a href="#ski">돌로미티 동선</a>의 단계 번호입니다. 좌표는 OpenStreetMap 기준이라 리프트 승강장 입구와 몇십 m 차이가 날 수 있습니다.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>날짜</th><th>지점</th><th>좌표 (위도, 경도)</th><th>지도</th></tr></thead>
-      <tbody>
-        <tr><td class="nowrap">1/26~29</td><td><b>숙소 Hotel Miramonti Corvara</b></td><td class="nowrap"><code>46.55512, 11.87048</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55512,11.87048" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/26~29</td><td><b>Ski Service Boé · 보에 곤돌라 하부</b><br><span class="sub">장비 대여·보관</span></td><td class="nowrap"><code>46.54874, 11.87151</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.54874,11.87151" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>보에 곤돌라 상부 (Crep de Sela)</b><br><span class="sub">①</span></td><td class="nowrap"><code>46.52665, 11.86269</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.52665,11.86269" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>캄폴롱고 고개</b><br><span class="sub">② 아라바 방향 리프트</span></td><td class="nowrap"><code>46.51386, 11.87237</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.51386,11.87237" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>아라바</b><br><span class="sub">③</span></td><td class="nowrap"><code>46.49718, 11.87409</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.49718,11.87409" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>포르도이 고개</b><br><span class="sub">④ 점심 후보</span></td><td class="nowrap"><code>46.48755, 11.81219</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.48755,11.81219" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>루포 비안코 (Pian Frataces 리프트)</b><br><span class="sub">⑤</span></td><td class="nowrap"><code>46.49065, 11.78294</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.49065,11.78294" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>콜 로델라</b><br><span class="sub">⑥</span></td><td class="nowrap"><code>46.49534, 11.74862</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.49534,11.74862" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>셀라 고개</b><br><span class="sub">⑥ 점심 후보</span></td><td class="nowrap"><code>46.50807, 11.76733</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.50807,11.76733" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>플란 데 그랄바</b><br><span class="sub">⑦</span></td><td class="nowrap"><code>46.53257, 11.77269</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.53257,11.77269" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>단테르체피스 곤돌라 하부 (셀바)</b><br><span class="sub">⑧ 14:30 전 탑승</span></td><td class="nowrap"><code>46.55601, 11.76750</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55601,11.76750" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>가르데나 고개</b><br><span class="sub">⑨</span></td><td class="nowrap"><code>46.54982, 11.80839</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.54982,11.80839" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/27</td><td><b>보레스트 리프트 (콜포스코 쪽)</b><br><span class="sub">⑩</span></td><td class="nowrap"><code>46.54982, 11.85410</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.54982,11.85410" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>Hotel Armentarola 주차장</b><br><span class="sub">차 세우는 곳</span></td><td class="nowrap"><code>46.56110, 11.95284</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.56110,11.95284" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>아르멘타롤라 택시 승차장</b><br><span class="sub">① 팔차레고행</span></td><td class="nowrap"><code>46.56102, 11.95427</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.56102,11.95427" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>팔차레고 고개 · 라가주오이 케이블카 하부</b><br><span class="sub">②</span></td><td class="nowrap"><code>46.51911, 12.00845</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.51911,12.00845" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>라가주오이 정상 · Rifugio Lagazuoi</b><br><span class="sub">② 상부</span></td><td class="nowrap"><code>46.52775, 12.00813</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.52775,12.00813" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>Rifugio Scotoni</b><br><span class="sub">③ 히든 밸리 중간</span></td><td class="nowrap"><code>46.55310, 11.99840</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55310,11.99840" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>Capanna Alpina</b><br><span class="sub">④ 말 견인 근처·택시 대안</span></td><td class="nowrap"><code>46.55999, 11.98218</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55999,11.98218" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>아르멘타롤라 리프트 하부</b><br><span class="sub">⑤</span></td><td class="nowrap"><code>46.55906, 11.95306</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55906,11.95306" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>피츠 소레가</b><br><span class="sub">⑤⑥</span></td><td class="nowrap"><code>46.55636, 11.92220</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.55636,11.92220" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>피츠 라 일라</b><br><span class="sub">⑥⑦</span></td><td class="nowrap"><code>46.56424, 11.90519</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.56424,11.90519" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/28</td><td><b>그란 리사 결승 지점 (Hotel Gran Risa 옆)</b><br><span class="sub">⑦ 라 빌라</span></td><td class="nowrap"><code>46.58132, 11.90094</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.58132,11.90094" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/29</td><td><b>발론 체어리프트 하부</b><br><span class="sub">②</span></td><td class="nowrap"><code>46.52561, 11.86222</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.52561,11.86222" target="_blank" rel="noopener">지도</a></td></tr>
-        <tr><td class="nowrap">1/29</td><td><b>발론 체어리프트 상부</b><br><span class="sub">② 검정 코스 출발</span></td><td class="nowrap"><code>46.52230, 11.84966</code></td><td class="nowrap"><a href="https://www.google.com/maps?q=46.52230,11.84966" target="_blank" rel="noopener">지도</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -869,16 +829,16 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         <figcaption>개략도입니다. 축척과 실제 방향은 정확하지 않습니다.</figcaption>
       </figure>
       <ol class="s-steps">
-        <li><span class="n">1</span><time>08:45</time><div class="b"><span class="sw"><span class="k">리프트</span>보에 곤돌라 (Boè)</span><span class="h">Ski Service Boé 보관소에서 장비를 꺼내 바로 탑니다. 출발 전에 오렌지색 "Sellaronda" 표지를 확인하세요.</span></div></li>
-        <li><span class="n">2</span><time>09:05</time><div class="b"><span class="sw"><span class="k p">슬로프</span>캄폴롱고 고개까지 활강</span><span class="h">주황 표지만 따라 내려갑니다.</span></div></li>
-        <li><span class="n">3</span><time>09:20</time><div class="b"><span class="sw"><span class="k">리프트</span>캄폴롱고 체어리프트 → <span class="k p">슬로프</span>아라바</span><span class="h">고개에 리프트가 두 개 있습니다. <b>아라바 방향(Campolongo)</b>을 타세요. 반대쪽 Costoratta는 보에로 되돌아갑니다.</span></div></li>
-        <li><span class="n">4</span><time>10:00</time><div class="b"><span class="sw"><span class="k">리프트</span>아라바 → 포르도이 고개 (리프트 2~3개)</span><span class="h">아라바 마을에서 포르타 베스코보 방면 리프트를 지나 포르도이 고개로 올라갑니다. 마르몰라다 빙하가 보이는 구간입니다. 아라바는 길이 여러 갈래라 주황 표지를 잘 보세요.</span></div></li>
-        <li><span class="n">5</span><time>11:00</time><div class="b"><span class="sw"><span class="k p">슬로프</span>포르도이 → 루포 비안코 (Pian Frataces)</span><span class="h">발 디 파사 쪽으로 내려가는 긴 슬로프입니다.</span></div></li>
-        <li><span class="n">6</span><time>11:30</time><div class="b"><span class="sw"><span class="k">리프트</span>프라델–로델라 → 콜 로델라 → 셀라 고개</span><span class="h">콜 로델라 전망이 좋습니다. 점심은 셀라 고개나 포르도이 고개 산장에서 12:30 전후로 드세요.</span></div></li>
-        <li><span class="n">7</span><time>13:30</time><div class="b"><span class="sw"><span class="k p">슬로프</span>셀라 고개 → 플란 데 그랄바 → 셀바</span><span class="h">발 가르데나 쪽으로 내려가는 긴 활강입니다.</span></div></li>
-        <li><span class="n">8</span><time>14:00</time><div class="b"><span class="sw"><span class="k">리프트</span>단테르체피스 곤돌라 (Dantercepies, 2구간)</span><span class="h">셀바에서 가르데나 고개로 올라갑니다. <b>이 곤돌라를 14:30 전에 타야</b> 리프트로 코르바라에 돌아올 수 있습니다.</span></div></li>
-        <li><span class="n">9</span><time>14:30</time><div class="b"><span class="sw"><span class="k p">슬로프</span>가르데나 고개 → 콜포스코</span><span class="h">알타 바디아로 돌아오는 내리막입니다.</span></div></li>
-        <li><span class="n">10</span><time>15:00</time><div class="b"><span class="sw"><span class="k">리프트</span>보레스트 (Borest) → <span class="k p">슬로프</span>코르바라</span><span class="h">코르바라에 도착하면 장비를 Ski Service Boé가 아니라 <b>호텔로 가져갑니다</b> (1/28 아침에 차로 출발하기 때문). 15:30 전후 도착.</span></div></li>
+        <li><span class="n">1</span><time>08:45</time><div class="b"><span class="sw"><span class="k">리프트</span>보에 곤돌라 (Boè)</span><span class="loc">📍 보에 곤돌라 하부·Ski Service Boé <code>46.54874, 11.87151</code> <a href="https://www.google.com/maps?q=46.54874,11.87151" target="_blank" rel="noopener">지도</a> · 보에 상부 <code>46.52665, 11.86269</code> <a href="https://www.google.com/maps?q=46.52665,11.86269" target="_blank" rel="noopener">지도</a></span><span class="h">Ski Service Boé 보관소에서 장비를 꺼내 바로 탑니다. 출발 전에 오렌지색 "Sellaronda" 표지를 확인하세요.</span></div></li>
+        <li><span class="n">2</span><time>09:05</time><div class="b"><span class="sw"><span class="k p">슬로프</span>캄폴롱고 고개까지 활강</span><span class="loc">📍 캄폴롱고 고개 <code>46.51386, 11.87237</code> <a href="https://www.google.com/maps?q=46.51386,11.87237" target="_blank" rel="noopener">지도</a></span><span class="h">주황 표지만 따라 내려갑니다.</span></div></li>
+        <li><span class="n">3</span><time>09:20</time><div class="b"><span class="sw"><span class="k">리프트</span>캄폴롱고 체어리프트 → <span class="k p">슬로프</span>아라바</span><span class="loc">📍 아라바 <code>46.49718, 11.87409</code> <a href="https://www.google.com/maps?q=46.49718,11.87409" target="_blank" rel="noopener">지도</a></span><span class="h">고개에 리프트가 두 개 있습니다. <b>아라바 방향(Campolongo)</b>을 타세요. 반대쪽 Costoratta는 보에로 되돌아갑니다.</span></div></li>
+        <li><span class="n">4</span><time>10:00</time><div class="b"><span class="sw"><span class="k">리프트</span>아라바 → 포르도이 고개 (리프트 2~3개)</span><span class="loc">📍 포르도이 고개 <code>46.48755, 11.81219</code> <a href="https://www.google.com/maps?q=46.48755,11.81219" target="_blank" rel="noopener">지도</a></span><span class="h">아라바 마을에서 포르타 베스코보 방면 리프트를 지나 포르도이 고개로 올라갑니다. 마르몰라다 빙하가 보이는 구간입니다. 아라바는 길이 여러 갈래라 주황 표지를 잘 보세요.</span></div></li>
+        <li><span class="n">5</span><time>11:00</time><div class="b"><span class="sw"><span class="k p">슬로프</span>포르도이 → 루포 비안코 (Pian Frataces)</span><span class="loc">📍 루포 비안코 <code>46.49065, 11.78294</code> <a href="https://www.google.com/maps?q=46.49065,11.78294" target="_blank" rel="noopener">지도</a></span><span class="h">발 디 파사 쪽으로 내려가는 긴 슬로프입니다.</span></div></li>
+        <li><span class="n">6</span><time>11:30</time><div class="b"><span class="sw"><span class="k">리프트</span>프라델–로델라 → 콜 로델라 → 셀라 고개</span><span class="loc">📍 콜 로델라 <code>46.49534, 11.74862</code> <a href="https://www.google.com/maps?q=46.49534,11.74862" target="_blank" rel="noopener">지도</a> · 셀라 고개 <code>46.50807, 11.76733</code> <a href="https://www.google.com/maps?q=46.50807,11.76733" target="_blank" rel="noopener">지도</a></span><span class="h">콜 로델라 전망이 좋습니다. 점심은 셀라 고개나 포르도이 고개 산장에서 12:30 전후로 드세요.</span></div></li>
+        <li><span class="n">7</span><time>13:30</time><div class="b"><span class="sw"><span class="k p">슬로프</span>셀라 고개 → 플란 데 그랄바 → 셀바</span><span class="loc">📍 플란 데 그랄바 <code>46.53257, 11.77269</code> <a href="https://www.google.com/maps?q=46.53257,11.77269" target="_blank" rel="noopener">지도</a></span><span class="h">발 가르데나 쪽으로 내려가는 긴 활강입니다.</span></div></li>
+        <li><span class="n">8</span><time>14:00</time><div class="b"><span class="sw"><span class="k">리프트</span>단테르체피스 곤돌라 (Dantercepies, 2구간)</span><span class="loc">📍 단테르체피스 하부 <code>46.55601, 11.76750</code> <a href="https://www.google.com/maps?q=46.55601,11.76750" target="_blank" rel="noopener">지도</a></span><span class="h">셀바에서 가르데나 고개로 올라갑니다. <b>이 곤돌라를 14:30 전에 타야</b> 리프트로 코르바라에 돌아올 수 있습니다.</span></div></li>
+        <li><span class="n">9</span><time>14:30</time><div class="b"><span class="sw"><span class="k p">슬로프</span>가르데나 고개 → 콜포스코</span><span class="loc">📍 가르데나 고개 <code>46.54982, 11.80839</code> <a href="https://www.google.com/maps?q=46.54982,11.80839" target="_blank" rel="noopener">지도</a></span><span class="h">알타 바디아로 돌아오는 내리막입니다.</span></div></li>
+        <li><span class="n">10</span><time>15:00</time><div class="b"><span class="sw"><span class="k">리프트</span>보레스트 (Borest) → <span class="k p">슬로프</span>코르바라</span><span class="loc">📍 보레스트 리프트 <code>46.54982, 11.85410</code> <a href="https://www.google.com/maps?q=46.54982,11.85410" target="_blank" rel="noopener">지도</a></span><span class="h">코르바라에 도착하면 장비를 Ski Service Boé가 아니라 <b>호텔로 가져갑니다</b> (1/28 아침에 차로 출발하기 때문). 15:30 전후 도착.</span></div></li>
       </ol>
       <div class="s-note"><b>주의</b>
         <ul>
@@ -942,15 +902,15 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         <figcaption>개략도입니다. 축척과 실제 방향은 정확하지 않습니다.</figcaption>
       </figure>
       <ol class="s-steps">
-        <li><span class="n x">🚗</span><time>08:00</time><div class="b"><span class="sw">호텔 → 아르멘타롤라, 차로 약 20분</span><span class="h">전날 저녁 호텔로 가져온 장비를 싣고 출발합니다. Hotel Armentarola 주차장에 세웁니다.</span></div></li>
-        <li><span class="n">1</span><time>08:30</time><div class="b"><span class="sw"><span class="k t">택시</span>아르멘타롤라 → 팔차레고 고개 (약 20분)</span><span class="h">Hotel Armentarola 앞 정류장에서 스키어용 택시가 기다립니다. 1인 €8, 최소 €40이라 4명이면 €40입니다. 현금을 준비하세요. 리프트권으로는 탈 수 없습니다.</span></div></li>
-        <li><span class="n">2</span><time>09:00</time><div class="b"><span class="sw"><span class="k">리프트</span>라가주오이 케이블카 (해발 2,778m)</span><span class="h">리프트권으로 탑니다. 정상 산장 테라스에서 1차 세계대전 참호와 돌로미티 전망을 보세요. 강풍이면 운행하지 않습니다.</span></div></li>
-        <li><span class="n">3</span><time>09:30</time><div class="b"><span class="sw"><span class="k r">슬로프</span>히든 밸리 (라가주오이–아르멘타롤라 코스, 빨강 7.5km)</span><span class="h">쉬지 않으면 약 30분, 사진을 찍으며 내려오면 1시간쯤 걸립니다. 중간에 Rifugio Scotoni 산장이 있습니다. 끝부분은 평지라 속도를 유지하세요.</span></div></li>
-        <li><span class="n">4</span><time>10:45</time><div class="b"><span class="sw"><span class="k hh">말 견인</span>사스 들라차 → 아르멘타롤라 리프트</span><span class="h">말 두 마리가 끄는 줄을 잡고 약 15분 갑니다. 1인 약 €5, 현금. 눈이 많거나 코스가 닫히면 운행하지 않으니 그때는 Capanna Alpina 근처에서 택시(1인 €4, 최소 €20)를 부르세요.</span></div></li>
-        <li><span class="n">5</span><time>11:15</time><div class="b"><span class="sw"><span class="k">리프트</span>아르멘타롤라 리프트 → 소레가 곤돌라 → 피츠 소레가</span><span class="h">알타 바디아 스키장으로 돌아옵니다.</span></div></li>
-        <li><span class="n">6</span><time>12:00</time><div class="b"><span class="sw"><span class="k p">슬로프</span>피츠 소레가 → 피츠 라 일라, 이른 점심</span><span class="h">고원 위 슬로프와 리프트를 따라 피츠 라 일라 쪽으로 넘어갑니다. 그란 리사 전에 체력을 채우도록 12시쯤 산장에서 일찍 점심을 먹으세요.</span></div></li>
-        <li><span class="n">7</span><time>13:00</time><div class="b"><span class="sw"><span class="k bk">검정</span>그란 리사 2~3회 ↔ <span class="k">리프트</span>피츠 라 일라 곤돌라</span><span class="h">1985년부터 남자 스키 월드컵 대회전이 열리는 코스입니다. 길이 약 1.2km, 고도차 약 450m이고, 숲 사이 좁은 협곡 구간에서 가장 가파릅니다. <b>북향이라 하루 종일 그늘이고 얼음판인 날이 많습니다.</b> 첫 번째는 천천히 내려가며 코스를 익히세요. 라 빌라에 내려오면 피츠 라 일라 곤돌라로 다시 올라갑니다. 자신 없는 사람은 옆의 빨강 코스로 내려가 라 빌라 곤돌라 승강장에서 만나세요.</span></div></li>
-        <li><span class="n">8</span><time>15:15</time><div class="b"><span class="sw"><span class="k">리프트</span>라 빌라 → 피츠 라 일라 → <span class="k p">슬로프</span>피츠 소레가 → 아르멘타롤라 주차장</span><span class="h">마지막 그란 리사는 15:00 전에 끝내고 곤돌라로 올라가 고원을 건너 돌아갑니다. 아르멘타롤라로 내려가는 슬로프는 중간에 갈라지니 <b>오른쪽</b>을 유지하세요. 마지막 리프트 전에 내려와 차로 호텔에 돌아갑니다. 장비는 호텔 스키실에 둡니다.</span></div></li>
+        <li><span class="n x">🚗</span><time>08:00</time><div class="b"><span class="sw">호텔 → 아르멘타롤라, 차로 약 20분</span><span class="loc">📍 Hotel Armentarola 주차장 <code>46.56110, 11.95284</code> <a href="https://www.google.com/maps?q=46.56110,11.95284" target="_blank" rel="noopener">지도</a></span><span class="h">전날 저녁 호텔로 가져온 장비를 싣고 출발합니다. Hotel Armentarola 주차장에 세웁니다.</span></div></li>
+        <li><span class="n">1</span><time>08:30</time><div class="b"><span class="sw"><span class="k t">택시</span>아르멘타롤라 → 팔차레고 고개 (약 20분)</span><span class="loc">📍 택시 승차장 <code>46.56102, 11.95427</code> <a href="https://www.google.com/maps?q=46.56102,11.95427" target="_blank" rel="noopener">지도</a></span><span class="h">Hotel Armentarola 앞 정류장에서 스키어용 택시가 기다립니다. 1인 €8, 최소 €40이라 4명이면 €40입니다. 현금을 준비하세요. 리프트권으로는 탈 수 없습니다.</span></div></li>
+        <li><span class="n">2</span><time>09:00</time><div class="b"><span class="sw"><span class="k">리프트</span>라가주오이 케이블카 (해발 2,778m)</span><span class="loc">📍 케이블카 하부 (팔차레고) <code>46.51911, 12.00845</code> <a href="https://www.google.com/maps?q=46.51911,12.00845" target="_blank" rel="noopener">지도</a> · 정상 Rifugio Lagazuoi <code>46.52775, 12.00813</code> <a href="https://www.google.com/maps?q=46.52775,12.00813" target="_blank" rel="noopener">지도</a></span><span class="h">리프트권으로 탑니다. 정상 산장 테라스에서 1차 세계대전 참호와 돌로미티 전망을 보세요. 강풍이면 운행하지 않습니다.</span></div></li>
+        <li><span class="n">3</span><time>09:30</time><div class="b"><span class="sw"><span class="k r">슬로프</span>히든 밸리 (라가주오이–아르멘타롤라 코스, 빨강 7.5km)</span><span class="loc">📍 Rifugio Scotoni <code>46.55310, 11.99840</code> <a href="https://www.google.com/maps?q=46.55310,11.99840" target="_blank" rel="noopener">지도</a></span><span class="h">쉬지 않으면 약 30분, 사진을 찍으며 내려오면 1시간쯤 걸립니다. 중간에 Rifugio Scotoni 산장이 있습니다. 끝부분은 평지라 속도를 유지하세요.</span></div></li>
+        <li><span class="n">4</span><time>10:45</time><div class="b"><span class="sw"><span class="k hh">말 견인</span>사스 들라차 → 아르멘타롤라 리프트</span><span class="loc">📍 Capanna Alpina <code>46.55999, 11.98218</code> <a href="https://www.google.com/maps?q=46.55999,11.98218" target="_blank" rel="noopener">지도</a></span><span class="h">말 두 마리가 끄는 줄을 잡고 약 15분 갑니다. 1인 약 €5, 현금. 눈이 많거나 코스가 닫히면 운행하지 않으니 그때는 Capanna Alpina 근처에서 택시(1인 €4, 최소 €20)를 부르세요.</span></div></li>
+        <li><span class="n">5</span><time>11:15</time><div class="b"><span class="sw"><span class="k">리프트</span>아르멘타롤라 리프트 → 소레가 곤돌라 → 피츠 소레가</span><span class="loc">📍 아르멘타롤라 리프트 <code>46.55906, 11.95306</code> <a href="https://www.google.com/maps?q=46.55906,11.95306" target="_blank" rel="noopener">지도</a> · 피츠 소레가 <code>46.55636, 11.92220</code> <a href="https://www.google.com/maps?q=46.55636,11.92220" target="_blank" rel="noopener">지도</a></span><span class="h">알타 바디아 스키장으로 돌아옵니다.</span></div></li>
+        <li><span class="n">6</span><time>12:00</time><div class="b"><span class="sw"><span class="k p">슬로프</span>피츠 소레가 → 피츠 라 일라, 이른 점심</span><span class="loc">📍 피츠 라 일라 <code>46.56424, 11.90519</code> <a href="https://www.google.com/maps?q=46.56424,11.90519" target="_blank" rel="noopener">지도</a></span><span class="h">고원 위 슬로프와 리프트를 따라 피츠 라 일라 쪽으로 넘어갑니다. 그란 리사 전에 체력을 채우도록 12시쯤 산장에서 일찍 점심을 먹으세요.</span></div></li>
+        <li><span class="n">7</span><time>13:00</time><div class="b"><span class="sw"><span class="k bk">검정</span>그란 리사 2~3회 ↔ <span class="k">리프트</span>피츠 라 일라 곤돌라</span><span class="loc">📍 그란 리사 결승 (라 빌라) <code>46.58132, 11.90094</code> <a href="https://www.google.com/maps?q=46.58132,11.90094" target="_blank" rel="noopener">지도</a></span><span class="h">1985년부터 남자 스키 월드컵 대회전이 열리는 코스입니다. 길이 약 1.2km, 고도차 약 450m이고, 숲 사이 좁은 협곡 구간에서 가장 가파릅니다. <b>북향이라 하루 종일 그늘이고 얼음판인 날이 많습니다.</b> 첫 번째는 천천히 내려가며 코스를 익히세요. 라 빌라에 내려오면 피츠 라 일라 곤돌라로 다시 올라갑니다. 자신 없는 사람은 옆의 빨강 코스로 내려가 라 빌라 곤돌라 승강장에서 만나세요.</span></div></li>
+        <li><span class="n">8</span><time>15:15</time><div class="b"><span class="sw"><span class="k">리프트</span>라 빌라 → 피츠 라 일라 → <span class="k p">슬로프</span>피츠 소레가 → 아르멘타롤라 주차장</span><span class="loc">📍 Hotel Armentarola 주차장 <code>46.56110, 11.95284</code> <a href="https://www.google.com/maps?q=46.56110,11.95284" target="_blank" rel="noopener">지도</a></span><span class="h">마지막 그란 리사는 15:00 전에 끝내고 곤돌라로 올라가 고원을 건너 돌아갑니다. 아르멘타롤라로 내려가는 슬로프는 중간에 갈라지니 <b>오른쪽</b>을 유지하세요. 마지막 리프트 전에 내려와 차로 호텔에 돌아갑니다. 장비는 호텔 스키실에 둡니다.</span></div></li>
       </ol>
       <div class="s-note"><b>주의</b>
         <ul>
@@ -989,10 +949,10 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         <figcaption>개략도입니다. 리프트 이름은 현장 지도에서 다시 확인하세요.</figcaption>
       </figure>
       <ol class="s-steps">
-        <li><span class="n x">🚶</span><time>08:00</time><div class="b"><span class="sw">체크아웃, 짐을 차에 싣기</span><span class="h">장비를 들고 호텔 앞 스키버스나 걸어서 보에 곤돌라로 갑니다. 차는 13:00까지 호텔에 세워 둬도 되는지 체크인 때 물어 두세요.</span></div></li>
-        <li><span class="n">1</span><time>08:45</time><div class="b"><span class="sw"><span class="k">리프트</span>보에 곤돌라</span><span class="h">첫 운행에 맞춰 타면 정비된 눈을 가장 먼저 탈 수 있습니다.</span></div></li>
-        <li><span class="n">2</span><time>09:00</time><div class="b"><span class="sw"><span class="k">리프트</span>발론 체어리프트 ↔ <span class="k bk">검정</span>발론 코스 3~4회</span><span class="h">알타 바디아에서 가장 높은 슬로프입니다. 코르바라에서 하나뿐인 검정 코스로, 그란 리사보다 경사는 덜하지만 넓고 길어 속도를 내기 좋습니다. 위쪽 전망도 좋습니다. 체어리프트를 타고 다시 올라가며 반복합니다.</span></div></li>
-        <li><span class="n">3</span><time>10:45</time><div class="b"><span class="sw"><span class="k bk">검정</span>발론 → <span class="k r">빨강</span>보에 → 코르바라, 한 번에 내려오기</span><span class="h">마지막은 발론 꼭대기에서 코르바라 마을까지 쉬지 않고 내려옵니다. 약 5km, 고도차 약 1,000m입니다. 보에 곤돌라 중간역 근처부터 빨강으로 바뀝니다. 11:30까지 Ski Service Boé에 장비를 반납하고 호텔로 돌아와 점심을 먹은 뒤 13:00에 출발합니다.</span></div></li>
+        <li><span class="n x">🚶</span><time>08:00</time><div class="b"><span class="sw">체크아웃, 짐을 차에 싣기</span><span class="loc">📍 호텔 <code>46.55512, 11.87048</code> <a href="https://www.google.com/maps?q=46.55512,11.87048" target="_blank" rel="noopener">지도</a></span><span class="h">장비를 들고 호텔 앞 스키버스나 걸어서 보에 곤돌라로 갑니다. 차는 13:00까지 호텔에 세워 둬도 되는지 체크인 때 물어 두세요.</span></div></li>
+        <li><span class="n">1</span><time>08:45</time><div class="b"><span class="sw"><span class="k">리프트</span>보에 곤돌라</span><span class="loc">📍 보에 곤돌라 하부·Ski Service Boé <code>46.54874, 11.87151</code> <a href="https://www.google.com/maps?q=46.54874,11.87151" target="_blank" rel="noopener">지도</a></span><span class="h">첫 운행에 맞춰 타면 정비된 눈을 가장 먼저 탈 수 있습니다.</span></div></li>
+        <li><span class="n">2</span><time>09:00</time><div class="b"><span class="sw"><span class="k">리프트</span>발론 체어리프트 ↔ <span class="k bk">검정</span>발론 코스 3~4회</span><span class="loc">📍 발론 리프트 하부 <code>46.52561, 11.86222</code> <a href="https://www.google.com/maps?q=46.52561,11.86222" target="_blank" rel="noopener">지도</a> · 발론 리프트 상부 <code>46.52230, 11.84966</code> <a href="https://www.google.com/maps?q=46.52230,11.84966" target="_blank" rel="noopener">지도</a></span><span class="h">알타 바디아에서 가장 높은 슬로프입니다. 코르바라에서 하나뿐인 검정 코스로, 그란 리사보다 경사는 덜하지만 넓고 길어 속도를 내기 좋습니다. 위쪽 전망도 좋습니다. 체어리프트를 타고 다시 올라가며 반복합니다.</span></div></li>
+        <li><span class="n">3</span><time>10:45</time><div class="b"><span class="sw"><span class="k bk">검정</span>발론 → <span class="k r">빨강</span>보에 → 코르바라, 한 번에 내려오기</span><span class="loc">📍 보에 곤돌라 하부·Ski Service Boé <code>46.54874, 11.87151</code> <a href="https://www.google.com/maps?q=46.54874,11.87151" target="_blank" rel="noopener">지도</a></span><span class="h">마지막은 발론 꼭대기에서 코르바라 마을까지 쉬지 않고 내려옵니다. 약 5km, 고도차 약 1,000m입니다. 보에 곤돌라 중간역 근처부터 빨강으로 바뀝니다. 11:30까지 Ski Service Boé에 장비를 반납하고 호텔로 돌아와 점심을 먹은 뒤 13:00에 출발합니다.</span></div></li>
       </ol>
     </section>
 
@@ -1556,41 +1516,6 @@ body.guide::before { content: ""; position: fixed; inset: 0 0 auto; height: env(
         "</article>";
     }).join("");
     fList.appendChild(sec);
-  });
-
-  // Ski page: photos of key spots, placed under each day's map. [file, artist, licence, page, w, h, title, note]
-  var WM = "Wolfgang Moroder";
-  var SKPH = {
-    corvara: ["img/sk-corvara.jpg", "Unterillertaler", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Corvara_mit_dem_Sassongher.jpg", 800, 600, "코르바라와 사소웅게르", "숙소 마을. 뒤의 뾰족한 봉우리가 사소웅게르입니다 (여름 사진)"],
-    campolongo: ["img/sk-campolongo.jpg", "Idéfix", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Campolongo0001.jpg", 500, 375, "캄폴롱고 고개", "③ 아라바 방향 리프트를 타는 곳 (여름 사진)"],
-    arabba: ["img/sk-arabba.jpg", "Alexander Hoernigk", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Arabba_2002-09-26_08.05.18.jpg", 800, 626, "아라바", "④ 길이 여러 갈래인 마을. 주황 표지를 잘 보세요"],
-    marmolada: ["img/sk-marmolada.jpg", "Michael 2015", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Marmolata,_3343m.jpg", 800, 450, "마르몰라다 (3,343m)", "④ 아라바–포르도이 구간에서 보이는 돌로미티 최고봉"],
-    pordoi: ["img/sk-pordoi.jpg", "Egil", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Passo_pordoi.jpg", 800, 482, "포르도이 고개", "⑤ 사스 포르도이 케이블카 출발점, 점심 후보지"],
-    boe: ["img/sk-boe.jpg", "Mauro742", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Piz_Bo%C3%A8_from_forcella_Pordoi.jpg", 800, 600, "피츠 보에 (3,152m)", "셀라 산군의 최고봉. 셀라론다가 이 산군을 한 바퀴 돕니다"],
-    passosella: ["img/sk-passosella.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Langkofel_group_from_Sellajoch_Col_Rodella_Fassa.jpg", 800, 718, "셀라 고개에서 본 사소룽고", "⑥~⑦ 콜 로델라·셀라 고개 구간의 대표 풍경"],
-    sassolungo: ["img/sk-sassolungo.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Saslonch_da_Mont_de_Seuc.jpg", 800, 376, "사소룽고 (겨울)", "⑦ 셀바로 내려가는 동안 오른쪽에 계속 보입니다"],
-    gardena: ["img/sk-gardena.jpg", WM, "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Frea_pass_Sella_group_Dolomites.jpg", 800, 382, "가르데나 고개와 셀라 산군", "⑧~⑨ 14:30까지 넘어야 하는 마지막 고개"],
-    granrisa: ["img/sk-granrisa.jpg", "Asenoner", "CC0", "https://commons.wikimedia.org/wiki/File:Gran_Risa_in_winter_at_the_middle_section.jpg", 800, 450, "그란 리사 (라 빌라)", "⑦ 월드컵 대회전 코스(검정). 이날 오후의 핵심"]
-  };
-  function lagPh(i, title, note) { var x = PHOTOS.lagazuoi[i]; return [x[0], x[1], x[2], x[3], x[4], x[5], title, note]; }
-  SKPH.falzarego = lagPh(1, "팔차레고 고개 케이블카 승강장", "① 택시에서 내리는 곳. 왼쪽 건물이 매표소입니다 (여름 사진)");
-  SKPH.lagazuoi = lagPh(0, "라가주오이 케이블카", "② 팔차레고 고개 → 정상(2,778m)");
-  var SKDAY = {
-    "s-27": ["corvara", "campolongo", "arabba", "marmolada", "pordoi", "passosella", "sassolungo", "gardena"],
-    "s-28": ["falzarego", "lagazuoi", "granrisa"],
-    "s-29": ["boe", "corvara"]
-  };
-  Object.keys(SKDAY).forEach(function (sid) {
-    var map = document.querySelector("#" + sid + " .s-map");
-    if (!map) return;
-    var box = document.createElement("div");
-    box.className = "s-ph";
-    box.innerHTML = SKDAY[sid].map(function (k) {
-      var x = SKPH[k];
-      return "<figure><img src=\"" + x[0] + "\" width=\"" + x[4] + "\" height=\"" + x[5] + "\" loading=\"lazy\" decoding=\"async\" alt=\"" + attr(x[6]) + "\">" +
-        "<figcaption><b>" + esc(x[6]) + "</b>" + esc(x[7]) + "<br>사진: " + attr(x[1]) + " · " + attr(x[2]) + " · <a href=\"" + attr(x[3]) + "\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a></figcaption></figure>";
-    }).join("");
-    map.parentNode.insertBefore(box, map.nextSibling);
   });
 
   // Travel Italian
